@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ma-hatav/beta/
+
+Sitemap: https://rediez.co.il/sitemap.xml
