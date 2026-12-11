@@ -1,5 +1,5 @@
 // shared by every song page - built by dev/song_pages.py, do not edit by hand. The page gives PAGE = {id, bpm, notes, kd, root, game, more}.
-const SEQ=PAGE.seq||null,EXP=a=>SEQ?SEQ.map(i=>a[i]):a;let NOTES=EXP(PAGE.notes),KEY='';   // NOTES = in the order they are played (repeats written out); mark() finds the note on the sheet through SEQ
+let SEQ=PAGE.sh?null:PAGE.seq||null;const EXP=a=>SEQ?SEQ.map(i=>a[i]):a;let NOTES=EXP(PAGE.notes),KEY='';   // NOTES = in the order they are played (repeats written out); mark() finds the note on the sheet through SEQ
 const BPM=PAGE.bpm,KD=PAGE.kd,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;   // RM: the person asked their device for less motion — the page jumps instead of gliding
 const PRESSED=()=>document.querySelectorAll('.ktabs button,.vtabs button,[data-tr]').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));   // screen readers hear which key / version / instrument is chosen
 const LBI="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z\" fill=\"currentColor\"/></svg><span>\u05d4\u05d0\u05d6\u05e0\u05d4</span>",LBS="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\" fill=\"currentColor\"/></svg><span>\u05e2\u05e6\u05d9\u05e8\u05d4</span>",PPI="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\" fill=\"currentColor\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\" fill=\"currentColor\"/></svg><span>\u05d4\u05e4\u05e1\u05e7\u05d4</span>",PRI="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z\" fill=\"currentColor\"/></svg><span>\u05d4\u05de\u05e9\u05da</span>";let AC,BUF=null,srcs=[],tm=[],playing=false;const LB=document.getElementById('listen'),SH=document.getElementById('sheet'),MK=document.createElement('div');MK.className='mark';MK.hidden=true;SH.appendChild(MK);
@@ -8,7 +8,7 @@ async function piano(){if(PAGE.p2&&!piano.fail){try{if(!PIANO.ready())await PIAN
 if(BUF)return BUF;const l=await (await fetch(PAGE.root+'sounds/piano.json')).json();
   BUF=await Promise.all(l.map(u=>new Promise(ok=>{const b=atob(u.includes(',')?u.split(',')[1]:u),a=new Uint8Array(b.length);for(let j=0;j<b.length;j++)a[j]=b.charCodeAt(j);AC.decodeAudioData(a.buffer,ok,()=>ok(null))})));return BUF}
 let ONSET=false;
-function mark(i){const V=[...SH.querySelectorAll('.kv:not([hidden])>div')].find(e=>e.offsetParent)||SH,h=V.querySelectorAll(ONSET?'rect.on':'.nh')[SEQ&&SEQ[i]!=null?SEQ[i]:i];if(!h){MK.hidden=true;return}const r=h.getBoundingClientRect(),sv=h.closest('svg').getBoundingClientRect(),o=SH.getBoundingClientRect();
+function mark(i){const V=[...SH.querySelectorAll('.kv:not([hidden])>div')].find(e=>e.offsetParent)||SH,Q=ONSET&&PAGE.oseq?PAGE.oseq:SEQ,h=V.querySelectorAll(ONSET?'rect.on':'.nh')[Q&&Q[i]!=null?Q[i]:i];if(!h){MK.hidden=true;return}const r=h.getBoundingClientRect(),sv=h.closest('svg').getBoundingClientRect(),o=SH.getBoundingClientRect();
   MK.hidden=false;MK.style.left=(r.left+r.width/2-o.left)+'px';MK.style.top=(sv.top-o.top+sv.height*(PAGE.pn?.25:.12))+'px';MK.style.height=(sv.height*(PAGE.pn?.62:.62))+'px';MK.style.width=(sv.width*.045)+'px';MK.style.marginLeft=(-sv.width*.0225)+'px';
   // keep the line being played near the top, so the next line is always in view
   const sy=h.closest('.sys'),all=[...V.querySelectorAll('.sys')],nx=all[all.indexOf(sy)+1],st=sy.getBoundingClientRect(),end=(nx||sy).getBoundingClientRect().bottom;
@@ -22,8 +22,8 @@ function tick(){if(!playing)return;const t=AC.currentTime;let i=-1;while(i+1<sta
 function pause(){if(!playing)return;paused=!paused;if(paused){AC.suspend();PP.innerHTML=PRI}else{AC.resume();PP.innerHTML=PPI}}
 async function listen(from){from=typeof from==='number'?from:0;if(playing)return stop();if(listen.busy)return;listen.busy=1;if(EAR&&EAR.live)fstop();AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();LB.querySelector('span').textContent='…';
   let B;try{B=await piano()}finally{listen.busy=0}playing=true;paused=false;CUE=0;MK.classList.remove('cue');LB.innerHTML=LBS;LB.classList.add('on');PB.hidden=false;PP.innerHTML=PPI;const beat=60/(BPM*SPD);let t=AC.currentTime+.15,at=0;starts=[];tick.i=-1;
-  if(METRO){const[na,nb]=PAGE.meter.split('/').map(Number),barQ=PAGE.bar||na*4/nb,bq=barQ/(nb===8&&na%3===0&&na>3?na/3:na),pos=NOTES.slice(0,from).reduce((a,n)=>a+n[1],0),end=NOTES.reduce((a,n)=>a+n[1],0);
-    const FX=[];{let ps=0;NOTES.forEach((n,i)=>{ps+=n[1];if(n[2]&&i>=from)FX.push([ps,Math.min(n[1]*.5,2)])})}const xb=q=>FX.reduce((a,[e,x])=>a+(e<=q+1e-6?x:0),0);   // fermatas: the clicks after one wait for it
+  if(METRO&&(!PAGE.pn||H2)){const[na,nb]=PAGE.meter.split('/').map(Number),barQ=PAGE.bar||na*4/nb,bq=barQ/(nb===8&&na%3===0&&na>3?na/3:na),pos=PAGE.pn?PAGE.oq[from]||0:NOTES.slice(0,from).reduce((a,n)=>a+n[1],0),end=PAGE.pn?PAGE.end:NOTES.reduce((a,n)=>a+n[1],0);   // two hands (Mali 11.12): the metronome too, on the piece's own beats
+    const FX=[];if(!PAGE.pn){let ps=0;NOTES.forEach((n,i)=>{ps+=n[1];if(n[2]&&i>=from)FX.push([ps,Math.min(n[1]*.5,2)])})}const xb=q=>FX.reduce((a,[e,x])=>a+(e<=q+1e-6?x:0),0);   // fermatas: the clicks after one wait for it
     let q0=from?Math.ceil((pos-PAGE.pk)/bq-1e-6)*bq+PAGE.pk:PAGE.pk-barQ;   // from the start: one bar to count in (a pickup is played inside it)
     if(!from)t+=(pos-q0)*beat;
     for(let q=q0;q<end-1e-6;q+=bq){const tt=t+(q-pos+xb(q))*beat,up=PAGE.bs?(q<PAGE.pk+1e-6?Math.abs(((q-PAGE.pk)%barQ+barQ)%barQ)<1e-6:PAGE.bs.concat(PAGE.pk).some(b=>Math.abs(b-q)<1e-6)):Math.abs(((q-PAGE.pk)%barQ+barQ)%barQ)<1e-6||Math.abs(((q-PAGE.pk)%barQ+barQ)%barQ-barQ)<1e-6;
@@ -67,7 +67,7 @@ addEventListener('keydown',e=>{const ae=document.activeElement;if(e.code!=='Spac
 // ---- jump (Mali 10.12, PAGE.jp): tap a note → the marker moves there. Nothing playing: listening starts from it ·
 // listening: it goes on from there · following with the mic: it waits for that note. ← / → = one note back / on.
 function hits(){const V=[...SH.querySelectorAll('.kv:not([hidden])>div')].find(e=>e.offsetParent)||SH;return[...V.querySelectorAll(PAGE.pn&&!(EAR&&EAR.live)?'rect.on':'.nh')]}
-function seqOf(v,near){if(!SEQ||PAGE.pn)return v;let b=-1;for(let i=0;i<SEQ.length;i++)if(SEQ[i]===v){if(b<0)b=i;if(i>=near){b=i;break}}return b}   // with repeats a note sounds twice: take the next time it comes
+function seqOf(v,near){const Q=PAGE.pn&&!(EAR&&EAR.live)?PAGE.oseq:SEQ;if(!Q)return v;let b=-1;for(let i=0;i<Q.length;i++)if(Q[i]===v){if(b<0)b=i;if(i>=near){b=i;break}}return b}   // with repeats a note sounds twice: take the next time it comes
 function jumpTo(i){const live=EAR&&EAR.live,n=live||!PAGE.pn?NOTES.length:PAGE.oq.length;if(i<0||i>=n)return;
   if(live){FI=i;lastT=0;MISS=0;mark(i);return}
   if(playing){const wp=paused;stop();listen(i).then(()=>{if(wp)pause()});return}
@@ -196,12 +196,29 @@ FB.addEventListener('click',async()=>{if(EAR&&EAR.live)return fstop();stop();
   FI=PAGE.pn?0:CUE;CUE=0;MK.classList.remove('cue');lastT=0;guard=0;REC=[];MISS=0;MK.classList.add('follow');mark(FI);FB.classList.remove('done');FB.classList.add('on');FB.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>מקשיבים · עצירה</span>';TB.hidden=false;HD.textContent='🎤 …'});
 // a sheet's id = its key, + '~s' for the short version (songs.js sh:8, switch versions); the page opens on the short one
 let SHORT=!!PAGE.sh;const vid=(k,sh)=>(k||PAGE.k0)+(sh?'~s':'');
-async function setKey(k){if(!KD[k])return;await full();stop();if(EAR&&EAR.live){FI=0;setTimeout(()=>mark(0),50)}const[kb,vs]=(k+'~').split('~'),was=SHORT;SHORT=vs==='s';if(PAGE.sh&&was!==SHORT){const lv=PAGE.lv[SHORT?'s':'f'],L=document.querySelector('.lvl');if(L){L.textContent='רמה: '+lv;L.className='lvl lv'+['מתחילים','בינוני','מתקדם'].indexOf(lv)}
+async function setKey(k){if(!KD[k])return;if(H2)await setHands(false);await full();stop();if(EAR&&EAR.live){FI=0;setTimeout(()=>mark(0),50)}const[kb,vs]=(k+'~').split('~'),was=SHORT;SHORT=vs==='s';if(PAGE.sh&&was!==SHORT){const lv=PAGE.lv[SHORT?'s':'f'],L=document.querySelector('.lvl');if(L){L.textContent='רמה: '+lv;L.className='lvl lv'+['מתחילים','בינוני','מתקדם'].indexOf(lv)}
   for(const id of['mono','nonames']){const c=document.getElementById(id);c.checked=SHORT&&lv!=='מתקדם'&&!(id==='mono'&&PAGE.mm&&lv==='בינוני');c.dispatchEvent(new Event('change'))}}   // full version, or any advanced one: no colours and no note names by default (Mali 9.12); the level shown follows the version
-KEY=kb===PAGE.k0?'':kb;NOTES=EXP(KD[k].n);document.querySelectorAll('.kv').forEach(e=>e.hidden=e.dataset.k!==k);document.querySelectorAll('.ktabs button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===kb));document.querySelectorAll('.vtabs button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='s')===SHORT));PRESSED();
+KEY=kb===PAGE.k0?'':kb;SEQ=SHORT?null:PAGE.seq||null;NOTES=EXP(KD[k].n);document.querySelectorAll('.kv').forEach(e=>e.hidden=e.dataset.k!==k);document.querySelectorAll('.ktabs button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===kb));document.querySelectorAll('.vtabs button[data-v]').forEach(b=>b.classList.toggle('on',(b.dataset.v==='s')===SHORT));PRESSED();
   document.getElementById('keyName').textContent=KD[k].key;document.getElementById('noteNames').textContent=KD[k].names;const q=new URLSearchParams();if(KEY)q.set('key',KEY);if(PAGE.sh&&!SHORT)q.set('v','full');history.replaceState(null,'',q.toString()?'?'+q:location.pathname)}
 document.querySelectorAll('[data-k]').forEach(b=>b.tagName==='BUTTON'&&b.addEventListener('click',()=>setKey(vid(b.dataset.k,SHORT))));
-document.querySelectorAll('.vtabs button').forEach(b=>b.addEventListener('click',()=>setKey(vid(KEY,b.dataset.v==='s'))));
+document.querySelectorAll('.vtabs button[data-v]').forEach(b=>b.addEventListener('click',()=>setKey(vid(KEY,b.dataset.v==='s'))));
+// two hands (Mali 11.12, minuet): the same page also shows the piano version with both hands — the melody, its repeats and the mic follow stay the same
+var H2=false;const H2B=document.querySelectorAll('.vtabs button[data-h]'),H2K=['pn','mt','oq','end','oseq','mseq'];
+async function setHands(on){if(!PAGE.h2||on===H2)return;await full();stop();if(EAR&&EAR.live)fstop();if(on&&KEY)await setKey(vid('',SHORT));H2=on;
+  for(const id of['mono','nonames']){const c=document.getElementById(id);if(on)c.dataset.was=c.checked?'1':'';c.checked=on?false:c.dataset.was==='1';c.dispatchEvent(new Event('change'))}   // the piano sheet has no colours or names (Mali 11.12: with colours on it showed nothing) — back to her choice after
+  if(on)Object.assign(PAGE,PAGE.h2);else H2K.forEach(k=>delete PAGE[k]);
+  SEQ=on||!SHORT?PAGE.seq||null:null;NOTES=EXP(KD[vid(KEY,on?false:SHORT)].n);   // two hands = the full melody with its repeats
+  {const lv=PAGE.lv[on?'h':PAGE.sh&&SHORT?'s':'f'],L=document.querySelector('.lvl');if(L&&lv){L.textContent='רמה: '+lv;L.className='lvl lv'+['מתחילים','בינוני','מתקדם'].indexOf(lv)}}
+  if(PAGE.sh)document.querySelectorAll('.vtabs button[data-v]').forEach(b=>b.classList.toggle('on',!on&&(b.dataset.v==='s')===SHORT));const M=document.querySelector('main');M.classList.toggle('pno',on);M.classList.toggle('h2',on);
+  SH.querySelectorAll('.kv').forEach(e=>e.hidden=on?e.dataset.k!=='2h':e.dataset.k!==vid(KEY,SHORT));H2B.forEach(b=>b.classList.toggle('on',(b.dataset.h==='2')===on));PRESSED();
+  const q=new URLSearchParams(location.search);if(on)q.set('v','2h');else q.delete('v');history.replaceState(null,'',q.toString()?'?'+q:location.pathname)}
+H2B.forEach(b=>b.addEventListener('click',()=>setHands(b.dataset.h==='2')));
+if(PAGE.h2&&new URLSearchParams(location.search).get('v')==='2h')setHands(true);
+// safety net (Mali 11.12): never an empty sheet. If the view asked for isn't on the page, the switches that are on are turned off one by one (names, tabs, colours) until notes show; no sheet for the version → the first one
+{const shown=()=>[...SH.querySelectorAll('.kv:not([hidden])')].some(v=>[...v.children].some(e=>e.offsetHeight>0));let tm=0;
+  const fix=()=>{if(shown())return;if(!SH.querySelector('.kv:not([hidden])')){const v=SH.querySelector(`.kv[data-k="${vid(KEY,SHORT)}"]`)||SH.querySelector(`.kv[data-k^="${KEY||PAGE.k0}"]`)||SH.querySelector('.kv');if(v)v.hidden=false;if(shown())return}for(const[id,on]of[['nonames',true],['tabs',true],['mono',true]]){const c=document.getElementById(id);if(c&&c.checked===on&&!c.closest('[hidden]')){c.checked=!on;c.dispatchEvent(new Event('change'));if(shown())return}}
+};
+  new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(fix,350)}).observe(SH,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']})}
 PRESSED();
 {const u=new URLSearchParams(location.search),k=u.get('key'),f=PAGE.sh&&u.get('v')==='full';if(k||f)setKey(vid(k,PAGE.sh&&!f))}
 document.getElementById('closeGame').addEventListener('click',closeGame);
@@ -211,7 +228,7 @@ const ZL=[['s8',1],['s6',1],['s5',1],['wide',1],['s3',1],['narrow',1],['s1',1]],
 let ZI=null,ZH=null,FS=false;const zsaved=()=>{try{const z=localStorage.getItem(ZK());if(z!==null&&ZL[+z])return +z}catch(e){}return null};ZI=zsaved();
 function mergeZ(){if(!ZH)return;const t=document.createElement('template');t.innerHTML=ZH;
   SH.querySelectorAll('.kv').forEach(kv=>{if(kv.querySelector('.s8'))return;const z=[...t.content.querySelectorAll('.kz')].find(e=>e.dataset.k===kv.dataset.k);if(z)kv.append(...z.children)})}
-let ZF=null;const zload=()=>ZF=ZF||fetch(PAGE.more.replace(/\.html$/,'-z.html')).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(h=>{ZH=h;mergeZ()}).catch(e=>{ZF=null;throw e});
+let ZF=null;const zload=()=>ZF=ZF||fetch(PAGE.more.replace(/\.html(\?v=\w+)?$/,'-z.html')+(PAGE.zv?'?v='+PAGE.zv:'')).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(h=>{ZH=h;mergeZ()}).catch(e=>{ZF=null;throw e});
 const ZO=document.getElementById('zOut'),ZN=document.getElementById('zIn'),ZR=document.getElementById('zReset');
 async function zoom(i,keep){i=Math.max(0,Math.min(ZL.length-1,i));
 const[l,w]=ZL[i];if(/^s/.test(l))try{await zload()}catch(e){return}
