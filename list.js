@@ -104,7 +104,7 @@ const G=document.getElementById('gear');if(!G)return;
 const rd=k=>{try{return localStorage.getItem(k)}catch(e){return null}},wr=(k,v)=>{try{if(v==='')localStorage.removeItem(k);else localStorage.setItem(k,v);const t=JSON.parse(localStorage.getItem('rediez-set-t')||'{}');t[k]=Date.now();localStorage.setItem('rediez-set-t',JSON.stringify(t))}catch(e){}};   // when each choice was made: the newest wins between devices ('החשבון שלי')
 const LV=[['','לפי רמת השיר'],['1','תמיד'],['0','בלי']];
 const ROWS=[   // [key, title, hint, choices, default]
- ['הצליל',[['rediez-snd','הצליל בהאזנה','בעמודי השירים ובמשחק. יצירות לפסנתר תמיד בפסנתר.',[['piano','פסנתר'],['recorder','חלילית']],'piano']]],
+ ['הצליל',[['rediez-snd','הצליל בהאזנה','בעמודי השירים ובמשחק. יצירות לפסנתר תמיד בפסנתר.',[['piano','פסנתר'],['recorder','חלילית'],['guitar','גיטרה']],'piano']]],
  ['עמודי השירים',[['rediez-col','צבעים בתווים','',LV,''],['rediez-nm','שמות התווים','',LV,''],
    ['rediez-speed','מהירות ההאזנה','',[['0.7','איטי'],['1','רגיל'],['1.3','מהיר']],'1'],['rediez-metro','מטרונום','',[['0','כבוי'],['1','פועל']],'0']]]];
 const E=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
