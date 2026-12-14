@@ -54,7 +54,7 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 <script>/* the coming holiday first (Mali, 8.12): today's Hebrew date from the browser's own Hebrew calendar. Each holiday stays first until
 3 days after it ends (people are still in the holiday mood), then the next holiday that has songs takes its place; the holidays keep their
 round-the-year order after it (Hanukkah, Purim, Rosh Hashana, Sukkot…), the other groups stay last. The HTML keeps the calendar order (that's what Google reads).
-?date=2027-03-20 shows the page as on that day (for checking). */
+?date=2027-03-20 shows the page as on that day (for checking). Far from any holiday, classical music goes first (see LEAD). */
 (function(){var on=document.getElementById('seasonOn');if(!on||getComputedStyle(on).display=='none')return;
 var M={Tishri:1,Heshvan:2,Kislev:3,Tevet:4,Shevat:5,'Adar I':6,Adar:7,'Adar II':7,Nisan:8,Iyar:9,Sivan:10,Tamuz:11,Av:12,Elul:13};
 var END={'ראש השנה':[1,10],'סוכות ושמחת תורה':[1,23],'חנוכה':[3,30],'ט"ו בשבט':[5,15],'טו בשבט':[5,15],'פורים':[7,15],'פסח':[8,22],'יום העצמאות':[9,5],'ל"ג בעומר':[9,18],'שבועות':[10,7]};
@@ -66,12 +66,20 @@ var t=h[0]==4&&w[0]==3&&w[1]<=25?3*40+30:h[0]*40+h[1];   /* Hanukkah runs into T
 var key=function(el){var e=END[el.getAttribute('data-hol')];if(!e)return null;var v=e[0]*40+e[1];return v>=t?v-t:v-t+600};
 var order=function(els){var hol=[],rest=null;els.forEach(function(el){var k=key(el);if(k===null){if(!rest)rest=el}else hol.push([k,el])});
   if(!hol.length)return;hol.sort(function(a,b){return a[0]-b[0]});var par=hol[0][1].parentNode,at=rest||hol[hol.length-1][1].nextSibling;
-  hol.forEach(function(x){par.insertBefore(x[1],at)})};
+  hol.forEach(function(x){par.insertBefore(x[1],at)});
+  if(far(hol[0][1].getAttribute('data-hol'))){var c=els.filter(function(el){return el.getAttribute('data-hol')=='מוזיקה קלאסית'})[0];if(c)par.insertBefore(c,hol[0][1])}};
+/* between holidays (Mali 14.12): when the next holiday with songs is more than LEAD days away, classical music goes first; about a month
+before that holiday it moves up by itself. Distance = days from the grace-shifted date to the holiday's last day (END), by walking the calendar. */
+var LEAD=35,farC={},far=function(name){if(name in farC)return farC[name];var e=END[name],r=false;
+  if(e&&!(name=='חנוכה'&&t==150)){var g=e[0]*40+e[1],p=h[0]*40+h[1];r=true;
+    for(var i=1;i<=LEAD;i++){var x=hd(new Date(+n+i*864e5)),v=x[0]*40+x[1];if((v>=g&&p<g)||v==g){r=false;break}p=v}
+    if(h[0]*40+h[1]==g)r=false}
+  return farC[name]=r};
 order([].slice.call(document.querySelectorAll('section[data-hol]')));order([].slice.call(document.querySelectorAll('.chips a[data-hol]')))}catch(e){}})();
 </script>
 <section class="ext" aria-labelledby="extH"><h2 id="extH" style="--c:#1f2340">מאגרי תווים נוספים</h2>
 <p class="sub">אתרים טובים שכדאי להכיר</p>
 <ul><li><a href="https://imslp.org/" target="_blank" rel="noopener"><b>IMSLP</b><span>ספרייה ענקית של תווים קלאסיים חופשיים</span><small>imslp.org</small></a></li><li><a href="https://www.8notes.com/" target="_blank" rel="noopener"><b>8notes</b><span>תווים לכלים שונים, הרבה מהם למתחילים</span><small>www.8notes.com</small></a></li><li><a href="https://www.mutopiaproject.org/" target="_blank" rel="noopener"><b>Mutopia Project</b><span>תווים קלאסיים חופשיים, בהדפסה נקייה</span><small>www.mutopiaproject.org</small></a></li><li><a href="https://www.cpdl.org/" target="_blank" rel="noopener"><b>CPDL</b><span>ספרייה חופשית של תווים למקהלות</span><small>www.cpdl.org</small></a></li><li><a href="https://musopen.org/" target="_blank" rel="noopener"><b>Musopen</b><span>תווים והקלטות קלאסיים, חופשיים לשימוש</span><small>musopen.org</small></a></li><li><a href="https://tavisraeli.co.il/" target="_blank" rel="noopener"><b>תווים ישראליים</b><span>תווים לשירים ישראליים מוכרים</span><small>tavisraeli.co.il</small></a></li></ul></section></main>
 <footer><div class="fi"><nav class="fl" aria-label="קישורים"><a href="/">תווים לשירים</a><a href="/ma-hatav/">משחק קריאת תווים</a><a href="/%D7%A6%D7%95%D7%A8-%D7%A7%D7%A9%D7%A8" data-feature="contact">צור קשר</a><a href="/%D7%93%D7%A4%D7%99_%D7%AA%D7%95%D7%95%D7%99%D7%9D/" data-feature="blank">דפי תווים ריקים</a><a href="/%D7%A7%D7%A8%D7%99%D7%90%D7%AA-%D7%AA%D7%95%D7%95%D7%99%D7%9D/" data-feature="learnlink">מדריך קריאת תווים</a><a href="/%D7%AA%D7%95%D7%95%D7%99%D7%9D-%D7%9C%D7%97%D7%9C%D7%99%D7%9C%D7%99%D7%AA/" data-feature="recorder">תווים לחלילית</a><a href="/%D7%98%D7%90%D7%91%D7%99%D7%9D-%D7%9C%D7%92%D7%99%D7%98%D7%A8%D7%94/" data-feature="guitar">טאבים לגיטרה</a><a href="/%D7%9E%D7%98%D7%A8%D7%95%D7%A0%D7%95%D7%9D/" data-feature="metrolink">מטרונום אונליין</a><a href="/%D7%94%D7%A6%D7%94%D7%A8%D7%AA-%D7%A0%D7%92%D7%99%D7%A9%D7%95%D7%AA">הצהרת נגישות</a><a href="/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F" data-feature="legal">תקנון</a><a href="/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA" data-feature="legal">פרטיות</a></nav><p class="fc">© רה דיאז – מדברים מוזיקה · כל הזכויות שמורות</p></div></footer>
-<script src="/list.js?v=01ea5d35" defer></script>
+<script src="/list.js?v=39b6f8b5" defer></script>
 </body></html>
