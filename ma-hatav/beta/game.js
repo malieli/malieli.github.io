@@ -728,7 +728,9 @@ if(LINKED>=0&&on('songkeys')){const k=new URLSearchParams(location.search).get('
 function gameSong(s){return s.gmax?shorten(s,true):s}   // gmax:1 = the game plays up to the middle version, never the full one (Mali 11.12, מוזיקה לילית קטנה)
 function shorten(s,mid){const o=shorten0(s,mid);return mid&&s.smp&&o!==s?simplify(o):o}   // smp:1 = the middle version is simplified
 function shorten0(s,mid){if(!s.sh)return s;const cut=shCut(s,mid&&s.sm?s.sm:s.sh);   // a song with repeats (minuet, Mali 11.12): the short = its first bars, once — no repeat signs, no seq
-  const o={...s,notes:s.notes.slice(0,cut).map((n,i,a)=>{const m=s.seq?{...n,rep:false,rs:false,vo:0}:n;return i===a.length-1?{...m,fin:true,br:false,sec:false,sec2:false,sc:true}:m}),short:mid&&s.sm?'m':true};delete o.seq;return o}
+  const o={...s,notes:s.notes.slice(0,cut).map((n,i,a)=>{const m=s.seq?{...n,rep:false,rs:false,vo:0}:n;return i===a.length-1?(s.shrep&&!mid?{...n,br:false,sec:false,sec2:false,rep:true}:{...m,fin:true,br:false,sec:false,sec2:false,sc:true}):m}),short:mid&&s.sm?'m':true};delete o.seq;
+  if(s.shrep&&!mid){const k=o.notes.map((_,i)=>i);o.seq=[...k,...k]}   // shrep:1 = the short version keeps its repeat sign and is played twice (Mali 14.12, מלך ההרים)
+  return o}
 if(LINKED>=0&&on('versions')&&['short','mid'].includes(new URLSearchParams(location.search).get('v')))SONGS[LINKED]=shorten(SONGS[LINKED],new URLSearchParams(location.search).get('v')==='mid')
 // the song pages generator (dev/song_pages.py) reads the songs and draws their sheets through this
 function simplify(s){const o=[];s.notes.forEach(n=>{if(!n.gr){o.push({...n,wd:false});return}const {gr,...m}=n;o.push({...m,d:gr.d,a:gr.a,b:.25,r:0,so:n.so,sc:false,st:false,tr:false,fe:false,wd:false,sec:false,sec2:false,fin:false,br:false,rep:false});o.push({...m,b:n.b-.25,bar:false,ts:null,so:false,wd:false})});const r={...s,notes:o};signs(r);return r}
