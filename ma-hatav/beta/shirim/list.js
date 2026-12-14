@@ -164,7 +164,8 @@ function track(me){
 }
 // ---- the songs list page: "השירים שלי" on top, the last played first
 const M=document.getElementById('mine');
-if(M){const ids=mine();if(ids.length){M.querySelector('.ml').innerHTML=ids.map(id=>link(M,BY[id])).join('');M.hidden=false}}
+if(M){const ids=mine().slice(0,8);   // the 8 played last (Mali 14.12: not the whole list)
+if(ids.length){M.querySelector('.ml').innerHTML=ids.map(id=>link(M,BY[id])).join('');M.hidden=false}}
 // ---- a song page: the side list
 const box=document.querySelector('.more[data-me]');if(!box)return;
 const me=box.dataset.me,I=SONGS.findIndex(s=>s[0]===me);if(I<0)return;
