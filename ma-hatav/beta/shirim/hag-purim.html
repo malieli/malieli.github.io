@@ -53,7 +53,7 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 <script>/* the coming holiday first (Mali, 8.12): today's Hebrew date from the browser's own Hebrew calendar. Each holiday stays first until
 3 days after it ends (people are still in the holiday mood), then the next holiday that has songs takes its place; the holidays keep their
 round-the-year order after it (Hanukkah, Purim, Rosh Hashana, Sukkot…), the other groups stay last. The HTML keeps the calendar order (that's what Google reads).
-?date=2027-03-20 shows the page as on that day (for checking). */
+?date=2027-03-20 shows the page as on that day (for checking). Far from any holiday, classical music goes first (see LEAD). */
 (function(){var on=document.getElementById('seasonOn');if(!on||getComputedStyle(on).display=='none')return;
 var M={Tishri:1,Heshvan:2,Kislev:3,Tevet:4,Shevat:5,'Adar I':6,Adar:7,'Adar II':7,Nisan:8,Iyar:9,Sivan:10,Tamuz:11,Av:12,Elul:13};
 var END={'ראש השנה':[1,10],'סוכות ושמחת תורה':[1,23],'חנוכה':[3,30],'ט"ו בשבט':[5,15],'טו בשבט':[5,15],'פורים':[7,15],'פסח':[8,22],'יום העצמאות':[9,5],'ל"ג בעומר':[9,18],'שבועות':[10,7]};
@@ -65,7 +65,15 @@ var t=h[0]==4&&w[0]==3&&w[1]<=25?3*40+30:h[0]*40+h[1];   /* Hanukkah runs into T
 var key=function(el){var e=END[el.getAttribute('data-hol')];if(!e)return null;var v=e[0]*40+e[1];return v>=t?v-t:v-t+600};
 var order=function(els){var hol=[],rest=null;els.forEach(function(el){var k=key(el);if(k===null){if(!rest)rest=el}else hol.push([k,el])});
   if(!hol.length)return;hol.sort(function(a,b){return a[0]-b[0]});var par=hol[0][1].parentNode,at=rest||hol[hol.length-1][1].nextSibling;
-  hol.forEach(function(x){par.insertBefore(x[1],at)})};
+  hol.forEach(function(x){par.insertBefore(x[1],at)});
+  if(far(hol[0][1].getAttribute('data-hol'))){var c=els.filter(function(el){return el.getAttribute('data-hol')=='מוזיקה קלאסית'})[0];if(c)par.insertBefore(c,hol[0][1])}};
+/* between holidays (Mali 14.12): when the next holiday with songs is more than LEAD days away, classical music goes first; about a month
+before that holiday it moves up by itself. Distance = days from the grace-shifted date to the holiday's last day (END), by walking the calendar. */
+var LEAD=35,farC={},far=function(name){if(name in farC)return farC[name];var e=END[name],r=false;
+  if(e&&!(name=='חנוכה'&&t==150)){var g=e[0]*40+e[1],p=h[0]*40+h[1];r=true;
+    for(var i=1;i<=LEAD;i++){var x=hd(new Date(+n+i*864e5)),v=x[0]*40+x[1];if((v>=g&&p<g)||v==g){r=false;break}p=v}
+    if(h[0]*40+h[1]==g)r=false}
+  return farC[name]=r};
 order([].slice.call(document.querySelectorAll('section[data-hol]')));order([].slice.call(document.querySelectorAll('.chips a[data-hol]')))}catch(e){}})();
 </script>
 <section class="ext" aria-labelledby="extH"><h2 id="extH" style="--c:#1f2340">מאגרי תווים נוספים</h2>
