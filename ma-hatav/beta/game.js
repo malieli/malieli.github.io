@@ -301,9 +301,10 @@ const pool=()=>ITEMS.slice(0,3+L);
 const TOTAL=20;
 
 const LET={C:0,D:1,E:2,F:3,G:4,A:5,B:6};
-SONGS.forEach(s=>s.notes=s.n.split(',').map(x=>{const t=x.trim().split(' '),MK=['/','||','|:',':|','[1','[2','^','tr','(',')','.','!'],br=t.includes('/'),fe=t.includes('^'),tr=t.includes('tr'),so=t.includes('('),sc=t.includes(')'),st=t.includes('.'),wd=t.includes('!'),gt=t.find(v=>v.startsWith('g:')),gm=gt&&/^([A-G])([#b]?)(\d)$/.exec(gt.slice(2)),sec=t.includes('||'),rs=t.includes('|:'),rep=t.includes(':|'),vo=t.includes('[1')?1:t.includes('[2')?2:0,[nt,b,r]=t.filter(v=>!MK.includes(v)&&!v.startsWith('g:'));const m=/^([A-G])([#b]?)(\d)$/.exec(nt);const gr=gm?{d:LET[gm[1]]+7*(+gm[3]-4),a:gm[2]==='#'?1:gm[2]==='b'?-1:0}:null;
-  return {d:LET[m[1]]+7*(+m[3]-4),a:m[2]==='#'?1:m[2]==='b'?-1:0,b:+b,r:r?+r.slice(1):0,br,fe,tr,so,sc,st,wd,gr,sec,rs,rep,vo}}));   // r = rest after the note, in beats; / = breath mark after the note (end of a phrase); || = end of a part: double bar line, the next part starts a new line;
+SONGS.forEach(s=>s.notes=s.n.split(',').map(x=>{const t=x.trim().split(' '),MK=['/','||','|:',':|','[1','[2','^','tr','(',')','.','!','+'],br=t.includes('/'),fe=t.includes('^'),tr=t.includes('tr'),so=t.includes('('),sc=t.includes(')'),st=t.includes('.'),wd=t.includes('!'),gt=t.find(v=>v.startsWith('g:')),gm=gt&&/^([A-G])([#b]?)(\d)$/.exec(gt.slice(2)),sec=t.includes('||'),rs=t.includes('|:'),rep=t.includes(':|'),vo=t.includes('[1')?1:t.includes('[2')?2:0,ad=t.includes('+'),[nt,b,r]=t.filter(v=>!MK.includes(v)&&!v.startsWith('g:'));const m=/^([A-G])([#b]?)(\d)$/.exec(nt);const gr=gm?{d:LET[gm[1]]+7*(+gm[3]-4),a:gm[2]==='#'?1:gm[2]==='b'?-1:0}:null;
+  return {d:LET[m[1]]+7*(+m[3]-4),a:m[2]==='#'?1:m[2]==='b'?-1:0,b:+b,r:r?+r.slice(1):0,br,fe,tr,so,sc,st,wd,gr,sec,rs,rep,vo,ad}}));   // r = rest after the note, in beats; / = breath mark after the note (end of a phrase); || = end of a part: double bar line, the next part starts a new line;
 // ^ = fermata (hold) on this note (Mali 10.12, לרגו bar 15)
+// + = this note exists only in the advanced version: the plain version adds its length to the note before (shs:1, Mali 14.12, Brahms 'wie-der' A♭.–B♭ → A♭)
 // g:G4 = a grace note (small, before the beat's note — Mali 11.12: in Mozart they are the whole point) · tr = trill on this note · ( = a slur starts here, ) = it ends here · . = staccato dot · ! = staccatissimo wedge (Mali 11.12, מוזיקה לילית קטנה)
 // |: = a repeat starts at this note's bar, :| = repeat back after this note, [1 / [2 = this note opens the 1st / 2nd ending (Mali, 9.12)
 // beam groups: eighths and sixteenths that sit inside the same beat are joined (in 6/8, 3/8, 9/8, 12/8 a beat = dotted quarter, so eighths go in threes)
@@ -726,7 +727,10 @@ const EMBED=LINKED>=0&&new URLSearchParams(location.search).has('embed');
 if(LINKED>=0&&on('songkeys')){const k=new URLSearchParams(location.search).get('key');if(k)SONGS[LINKED]=transpose(SONGS[LINKED],k)}
 // short + full version (switch versions, Mali 9.12): sh:8 in songs.js = the short version is the first 8 bars (the pickup isn't counted); the song page starts on the short one
 function gameSong(s){return s.gmax?shorten(s,true):s}   // gmax:1 = the game plays up to the middle version, never the full one (Mali 11.12, מוזיקה לילית קטנה)
-function shorten(s,mid){const o=shorten0(s,mid);return mid&&s.smp&&o!==s?simplify(o):o}   // smp:1 = the middle version is simplified
+// shs:1 (Mali 14.12, Brahms): the two versions are the same length — 'רגיל' = the plain melody (no grace notes, '+' notes folded into the note before), 'מתקדם' = with the ornaments
+function plain(s){const o=[];s.notes.forEach(n=>{if(n.ad&&o.length){const p=o[o.length-1];o[o.length-1]={...p,b:p.b+n.b,r:n.r,br:p.br||n.br,sc:false,so:false};return}const {gr,...m}=n;o.push(m)});
+  const last=o[o.length-1];if(last)o[o.length-1]={...last,fin:true};const r={...s,notes:o,short:true};delete r.seq;signs(r);return r}
+function shorten(s,mid){if(s.shs&&!mid)return s.sh?plain(s):s;const o=shorten0(s,mid);return mid&&s.smp&&o!==s?simplify(o):o}   // smp:1 = the middle version is simplified
 function shorten0(s,mid){if(!s.sh)return s;const cut=shCut(s,mid&&s.sm?s.sm:s.sh);   // a song with repeats (minuet, Mali 11.12): the short = its first bars, once — no repeat signs, no seq
   const o={...s,notes:s.notes.slice(0,cut).map((n,i,a)=>{const m=s.seq?{...n,rep:false,rs:false,vo:0}:n;return i===a.length-1?(s.shrep&&!mid?{...n,br:false,sec:false,sec2:false,rep:true}:{...m,fin:true,br:false,sec:false,sec2:false,sc:true}):m}),short:mid&&s.sm?'m':true};delete o.seq;
   if(s.shrep&&!mid){const k=o.notes.map((_,i)=>i);o.seq=[...k,...k]}   // shrep:1 = the short version keeps its repeat sign and is played twice (Mali 14.12, מלך ההרים)
