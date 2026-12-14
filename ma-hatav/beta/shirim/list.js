@@ -18,7 +18,7 @@ function lib(){return new Promise((ok,no)=>{if(window.supabase)return ok();const
 async function client(){if(C)return C;await lib();C=C||window.supabase.createClient(URL_,KEY_,{auth:{persistSession:true,storageKey:'ma-hatav-auth'}});return C}
 const hasSession=()=>{const s=J('ma-hatav-auth',null);return !!(s&&s.user&&s.user.email)};   // signed in with an e-mail (not only the anonymous hall-of-fame user)
 // ---- what is saved: a snapshot of this device, and how two snapshots join
-function snap(){const st=J('rediez-set-t',{}),set={};SET.forEach(k=>{const v=ls.get(k);if(v!==null)set[k]={v,t:st[k]||0}});
+function snap(){const st=J('rediez-set-t',{}),set={};SET.forEach(k=>{const v=ls.get(k);if(v!==null&&!(k==='rediez-metro'&&!/^[01]$/.test(v)))set[k]={v,t:st[k]||0}});
   return{v:1,game:J(GK,null),prof:J(GK+'-prof',null),opt:J(OK_,null),inst:ls.get(GK+'-inst'),set,mine:J('rediez-mine',{})}}
 function mergeProf(a,b){if(!a)return b;if(!b)return a;const o={...a};
   ['rounds','best','streak','days','dayBest','perfect'].forEach(k=>o[k]=Math.max(+a[k]||0,+b[k]||0));
@@ -33,7 +33,7 @@ function merge(a,b){if(!b||b.v!==1)return a;const o={v:1};
   return o}
 function apply(o){const w=(k,v)=>ls.set(k,v==null?null:JSON.stringify(v));
   if(o.game)w(GK,o.game);if(o.prof)w(GK+'-prof',o.prof);if(o.opt)w(OK_,o.opt);if(o.inst)ls.set(GK+'-inst',o.inst);
-  const st=J('rediez-set-t',{});Object.entries(o.set||{}).forEach(([k,x])=>{if(SET.includes(k)){ls.set(k,x.v);st[k]=x.t||0}});w('rediez-set-t',st);w('rediez-mine',o.mine||{})}
+  const st=J('rediez-set-t',{});Object.entries(o.set||{}).forEach(([k,x])=>{if(SET.includes(k)&&!(k==='rediez-metro'&&!/^[01]$/.test(x.v))){ls.set(k,x.v);st[k]=x.t||0}});w('rediez-set-t',st);w('rediez-mine',o.mine||{})}
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 // ---- pull, join, write here, push back
 async function sync(why){if(!ON||busy)return false;busy=true;try{const c=await client(),{data:{session}}=await c.auth.getSession();if(!session||!session.user.email)return false;
@@ -132,7 +132,8 @@ V.innerHTML='<div class="setC" role="dialog" aria-modal="true" aria-labelledby="
   (typeof ACCT!=='undefined'?'<h3>החשבון שלי</h3><div class="setR" id="acctBox"></div>':'')+'<p class="foot">נשמר במכשיר הזה.</p></div>';
 document.body.appendChild(V);
 const C=V.firstElementChild,DEF=Object.fromEntries(ROWS.flatMap(r=>r[1]).map(r=>[r[0],r[4]]));
-const cur=k=>{const v=rd(k);return v===null||!V.querySelector(`[data-k="${k}"][data-v="${v}"]`)?DEF[k]:v};
+const OK=Object.fromEntries(ROWS.flatMap(r=>r[1]).map(r=>[r[0],r[3].map(c=>c[0])]));   // allowed values per key (no selector built from a stored value: bug 14.12)
+const cur=k=>{const v=rd(k);return v===null||!OK[k].includes(v)?DEF[k]:v};
 const paint=()=>V.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',cur(b.dataset.k)===b.dataset.v));
 V.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;wr(k,v);paint();
   document.dispatchEvent(new CustomEvent('rediez:set',{detail:{k,v}}))});
