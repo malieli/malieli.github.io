@@ -142,10 +142,12 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 </article>
 </main>
 <footer><div class="fi"><nav class="fl" aria-label="קישורים"><a href="/">תווים לשירים</a><a href="/ma-hatav/">משחק קריאת תווים</a><a href="/%D7%A6%D7%95%D7%A8-%D7%A7%D7%A9%D7%A8" data-feature="contact">צור קשר</a><a href="/%D7%93%D7%A4%D7%99_%D7%AA%D7%95%D7%95%D7%99%D7%9D/" data-feature="blank">דפי תווים ריקים</a><a href="/%D7%A7%D7%A8%D7%99%D7%90%D7%AA-%D7%AA%D7%95%D7%95%D7%99%D7%9D/" data-feature="learnlink">מדריך קריאת תווים</a><a href="/%D7%AA%D7%95%D7%95%D7%99%D7%9D-%D7%9C%D7%97%D7%9C%D7%99%D7%9C%D7%99%D7%AA/" data-feature="recorder">תווים לחלילית</a><a href="/%D7%98%D7%90%D7%91%D7%99%D7%9D-%D7%9C%D7%92%D7%99%D7%98%D7%A8%D7%94/" data-feature="guitar">טאבים לגיטרה</a><a href="/%D7%9E%D7%98%D7%A8%D7%95%D7%A0%D7%95%D7%9D/" data-feature="metrolink">מטרונום אונליין</a><a href="/%D7%94%D7%A6%D7%94%D7%A8%D7%AA-%D7%A0%D7%92%D7%99%D7%A9%D7%95%D7%AA">הצהרת נגישות</a><a href="/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F" data-feature="legal">תקנון</a><a href="/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA" data-feature="legal">פרטיות</a></nav><p class="fc">© רה דיאז – מדברים מוזיקה · כל הזכויות שמורות</p></div></footer>
-<script src="/list.js?v=c8e80b11" defer></script>
+<script src="/list.js?v=01ea5d35" defer></script>
 <script>
 (function(){
-const $=s=>document.querySelector(s),M=$('#met'),KEY='rediez-metro';
+const $=s=>document.querySelector(s),M=$('#met'),KEY='rediez-metronome';
+// own key (bug 14.12): 'rediez-metro' is the song pages' metronome on/off ('0'|'1'); storing this page's JSON there broke the ⚙ sheet. Move an old copy over once.
+try{const o=localStorage.getItem('rediez-metro');if(o&&o[0]==='{'){if(!localStorage.getItem(KEY))localStorage.setItem(KEY,o);localStorage.removeItem('rediez-metro')}}catch(e){}
 const T=[[40,'לַרְגוֹ','רחב ואיטי מאוד','40–60'],[60,'לַרְגֶטוֹ','איטי','60–66'],[66,'אָדָאג׳וֹ','לאט, בנחת','66–76'],[76,'אַנְדַנְטֶה','בקצב הליכה','76–108'],[108,'מוֹדֶרָטוֹ','מתון','108–120'],[120,'אַלֶגְרוֹ','מהיר ועליז','120–156'],[156,'וִיוָואצֶ׳ה','ער ומהיר','156–176'],[176,'פְּרֶסְטוֹ','מהיר מאוד','176–200'],[200,'פְּרֶסְטִיסִימוֹ','הכי מהיר','200+']];
 const DEF=()=>({bpm:90,beats:4,acc:[2,1,1,1],sub:1,snd:'wood',tr:{to:120,step:5,every:4}});let S=DEF();
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.bpm)S=Object.assign(S,o)}catch(e){}
@@ -203,7 +205,7 @@ function ring(){const g=M.querySelector('.marks');let h='';for(let i=0;i<S.beats
 function setBeats(n){n=Math.max(1,Math.min(12,n));while(S.acc.length<n)S.acc.push(1);S.acc.length=n;S.beats=n;if(on&&idx>=n*S.sub)idx=0;ring();save()}
 document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>setBeats(S.beats+(+b.dataset.b))));
 document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{const p=Math.floor(idx/S.sub);S.sub=+b.dataset.s;idx=p*S.sub;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));ring();save()}));
-document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{S.snd=b.dataset.k;document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));save();
+document.querySelectorAll('.snds [data-k]').forEach(b=>b.addEventListener('click',()=>{S.snd=b.dataset.k;document.querySelectorAll('.snds [data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));save();
   if(!on){audio();if(ac.state=='suspended')ac.resume();const t=ac.currentTime+.03,d=.32;click(S.snd,2,t);click(S.snd,1,t+d);click(S.snd,0,t+d*1.5)}}));
 const HAND=M.querySelector('.hand'),ARC=M.querySelector('.arc');
 // ---- turning the dial: drag around the ring band (like a knob), clockwise = faster, a full turn = 100 bpm ----
@@ -229,14 +231,14 @@ function frame(){if(on&&ac){const now=ac.currentTime;while(Q.length&&Q[0].t<=now
 let tr=S.tr;$('#trTo').value=tr.to;$('#trStep').value=tr.step;$('#trEvery').value=tr.every;
 [['#trTo','to',30,250],['#trStep','step',1,30],['#trEvery','every',1,32]].forEach(([id,k,a,b])=>$(id).addEventListener('change',e=>{tr[k]=Math.max(a,Math.min(b,+e.target.value||a));e.target.value=tr[k];save();trStat()}));
 $('#trOn').addEventListener('change',()=>{trBar=0;trStat()});
-function marks(){document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s==S.sub));document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==S.snd));const t=S.tr;$('#trTo').value=t.to;$('#trStep').value=t.step;$('#trEvery').value=t.every}
+function marks(){document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s==S.sub));document.querySelectorAll('.snds [data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==S.snd));const t=S.tr;$('#trTo').value=t.to;$('#trStep').value=t.step;$('#trEvery').value=t.every}
 $('#reset').addEventListener('click',()=>{const p=on;if(p)stop();S=DEF();tr=S.tr;$('#trOn').checked=false;$('#trainer').open=false;marks();ring();setBpm(S.bpm);save();if(p)start()});
-document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s==S.sub));document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==S.snd));
+document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s==S.sub));document.querySelectorAll('.snds [data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==S.snd));
 S.acc.length=S.beats;ring();setBpm(S.bpm);arc(0);requestAnimationFrame(frame);
-let seen=0;try{seen=localStorage.getItem(KEY+'-hint')}catch(e){}
+let seen=0;try{seen=localStorage.getItem('rediez-metro-hint')}catch(e){}
 if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>{if(on||drag)return;const t0=performance.now(),D=1800;
  (function nudge(){const k=Math.min(1,(performance.now()-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,f=.09*Math.sin(Math.PI*e);if(on||drag)return;const[x,y]=pt(f);HAND.setAttribute('cx',x.toFixed(2));HAND.setAttribute('cy',y.toFixed(2));if(k<1)requestAnimationFrame(nudge);else arc(0)})();
- try{localStorage.setItem(KEY+'-hint','1')}catch(e){}},900);
+ try{localStorage.setItem('rediez-metro-hint','1')}catch(e){}},900);
 })();
 </script>
 </body></html>
