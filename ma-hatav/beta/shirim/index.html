@@ -53,7 +53,7 @@ main.rw{max-width:1100px;display:grid;grid-template-columns:190px minmax(0,1fr);
 .side .ms,.tags button{display:flex;align-items:baseline;gap:9px;padding:5px 0;color:#1f2340b3;text-decoration:none;font-size:15px;line-height:1.35;transition:color .15s;background:none;box-shadow:none;border-radius:0}
 .side .ms:before,.tags button:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--c,#1f2340);opacity:.55;transform:translateY(-2px)}
 .side .ms:hover,.tags button:hover{color:#1f2340;background:none;box-shadow:none}.side .ms:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#1f234040}.side .ms b{font-weight:500}
-.tags ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tags a{display:flex;align-items:baseline;gap:9px;padding:5px 0;color:#1f2340b3;text-decoration:none;font-size:15px;line-height:1.35;transition:color .15s}.tags a:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--c,#1f2340);opacity:.55;transform:translateY(-2px)}.tags a[href="./"]:before{background:none;box-shadow:inset 0 0 0 1.5px #1f2340;opacity:.45}.tags a:hover{color:#1f2340}.tags a.on{color:#1f2340;font-weight:600}.tags a.on:before{opacity:1}.tags ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .tags button{width:100%;border:0;font:inherit;font-size:15px;cursor:pointer;text-align:start}.tags button[data-tag="*"]:before{background:none;box-shadow:inset 0 0 0 1.5px #1f2340;opacity:.45}
 .tags button em{margin-inline-start:auto;font-style:normal;font-size:13px}.tags button.on{color:#1f2340;font-weight:600}.tags button.on:before{opacity:1}
 .tbl{margin-top:16px}.state{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 6px;font-size:14px}.state:empty{display:none}.state a{color:#1f2340}
@@ -74,6 +74,7 @@ main.rw{max-width:1100px;display:grid;grid-template-columns:190px minmax(0,1fr);
  .row .tg{grid-area:tg;justify-self:center;align-self:center}.row .tgb{font-size:12px;padding:1px 9px}.row .lv{align-self:center}
  .row{grid-template-columns:minmax(0,1fr) minmax(76px,.6fr) 74px;grid-template-areas:"nm tg lv" "cm tg lv"}.row .lv{justify-self:end}.row .tgb{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* phone: the tag in the middle of the row (Mali 15.12) */
  .top .lvls{justify-content:center}}   /* phone: composer · tag on the second line (Mali 15.12) */
+@media (min-width:821px){.top .lvls[aria-label="חגים נוספים"]{display:none}}   /* holiday pages: the side column already lists the other holidays */
 @media (min-width:1260px){body{position:relative}main.rw{display:block;max-width:860px;padding:22px 18px 40px}.rw>.side{position:absolute;top:104px;bottom:0;right:max(16px,calc(50% - 430px - 230px));width:190px;padding:0}.rw>.side>.sw{position:sticky;top:86px}}   /* = song.css .more (Mali 15.12: same place on both pages) */
 </style></head><body>
 <header class="bar"><a class="brand" href="./"><img src="../../logo-clef.png" alt="" width="38" height="40"><span><b>רה דיאז</b><small>מדברים מוזיקה</small></span></a><nav><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg><span>משחק קריאת תווים</span></a><a href="./" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5H9V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>תווים לשירים</span></a><button type="button" class="gearB" id="gear" data-feature="settings" aria-label="הגדרות" title="הגדרות" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav></header>
@@ -81,10 +82,10 @@ main.rw{max-width:1100px;display:grid;grid-template-columns:190px minmax(0,1fr);
 norm=function(s){return (s||'').replace(/[֑-ׇ"'׳״\-–]/g,'').replace(/\s+/g,' ').toLowerCase().trim()};
 R.forEach(function(li){li._s=norm(li.dataset.s)});
 function run(){var w=norm(q.value).split(' ').filter(Boolean),k=0;
- R.forEach(function(li){var a=li,ok=(tag=='*'||a.dataset.hol===tag)&&w.every(function(x){return li._s.indexOf(x)>=0});li.hidden=!ok;if(ok)k++});
+ R.forEach(function(li){var a=li,ok=(tag=='*'||a.dataset.hol===tag)&&(!lvf||a.dataset.lv===lvf)&&w.every(function(x){return li._s.indexOf(x)>=0});li.hidden=!ok;if(ok)k++});
  document.querySelectorAll('.tbl section[data-hol]').forEach(function(s){s.hidden=!!by||!s.querySelector('li:not([hidden])')});
  document.querySelector('.none').hidden=!!k;
- document.getElementById('shown').textContent=(tag=='*'&&!w.length)?'':k+' שירים'+(tag!='*'?' · '+(tag||'נוספים'):'');
+ document.getElementById('shown').textContent=(tag=='*'&&!w.length&&!lvf)?'':k+' שירים'+(tag!='*'?' · '+(tag||'נוספים'):'');
  document.querySelectorAll('[data-hall]').forEach(function(a){a.hidden=a.dataset.hall!==tag});document.getElementById('untag').hidden=tag=='*'}
 /* a tag inside a row = the same as choosing it in the side column; × in the line above the rows goes back to all songs */
 document.querySelector('.tbl').addEventListener('click',function(e){var b=e.target.closest('.tgb');if(!b)return;e.preventDefault();var t=T.filter(function(x){return x.dataset.tag===b.dataset.tag})[0];if(t&&tag!==b.dataset.tag)t.click();var top=document.querySelector('.tbl').getBoundingClientRect().top;if(top<0)scrollBy({top:top-90,behavior:'smooth'})});
@@ -92,6 +93,11 @@ document.getElementById('untag').addEventListener('click',function(){T[0].click(
 T.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=a.dataset.tag;tag=(t===tag&&t!='*')?'*':t;
  T.forEach(function(b){var on=b.dataset.tag===tag;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});run()})});
 q.addEventListener('input',run);
+/* level buttons that filter inside the page (recorder / guitar pages, Mali 12.12): ?lv=<level>, click again = all */
+var lvf='',LN=document.querySelector('.lvls.rlv');
+function setLv(l){lvf=l||'';if(LN)LN.querySelectorAll('[data-lvf]').forEach(function(a){var on=!!lvf&&a.dataset.lvf===lvf;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});run()}
+if(LN){LN.addEventListener('click',function(e){var a=e.target.closest('[data-lvf]');if(!a)return;e.preventDefault();var l=a.dataset.lvf;if(l===lvf)l='';setLv(l);history.replaceState(null,'',l?'?lv='+encodeURIComponent(l):location.pathname)});
+ setLv(new URLSearchParams(location.search).get('lv')||'')}
 /* sort by a column (Mali 15.12, desktop): 1st click ascending, 2nd descending, 3rd back to the holiday order */
 var by='',dir=1,S=document.getElementById('sorted'),H=[].slice.call(document.querySelectorAll('.thead [data-sort]')),home=R.map(function(li){return li.parentNode});
 H.forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.sort;if(by!==k){by=k;dir=1}else if(dir===1)dir=-1;else by='';
