@@ -37,7 +37,7 @@ async function listen(from){from=typeof from==='number'?from:0;if(playing)return
   if(PAGE.pn){ONSET=true;const off=from?PAGE.oq[from]||0:0;starts=PAGE.oq.map((q,i)=>i<from?-1:t+(q-off)*beat);   // the marker walks every beat that sounds, both hands (Mali 10.12: it waited for the right hand, bar 5)   // a piano piece: both hands (Mali 10.12)
     // schedule a few seconds ahead at a time (not all 450+ notes at once — phones choke on that and the sound breaks up)
     const EV=PAGE.pn.filter(e=>e[1]>=off-1e-6);let k=0;const pump=()=>{if(!playing)return;const lim=AC.currentTime+3;
-      while(k<EV.length){let[m,q,len,v,v0]=EV[k];const at=t+(q-off)*beat;if(at>lim)break;k++;if(MKOFF)v=v0;   // performance marks off: every note at its plain loudness
+      while(k<EV.length){let[m,q,len,v,v0,o]=EV[k];const at=t+(q-off)*beat;if(at>lim)break;k++;if(o===1&&MKOFF||o===2&&!MKOFF)continue;if(MKOFF)v=v0;   // o: 1 = mordent / staccato notes (marks on), 2 = the plain note (marks off) — Mali 15.12   // performance marks off: every note at its plain loudness
         if(B==='p2'){const s=PIANO.note(AC,AC.destination,m,at,len*beat,v);if(s)srcs.push(s);continue}
         const b=B[m-60];if(b){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.85*v,at);g.gain.setTargetAtTime(0,at+Math.max(.3,len*beat*.9),.15);s.start(at);s.stop(at+len*beat+1);srcs.push(s)}}
       if(k<EV.length)tm.push(setTimeout(pump,400))};pump();
@@ -53,7 +53,7 @@ async function listen(from){from=typeof from==='number'?from:0;if(playing)return
 LB.addEventListener('click',()=>listen(CUE));
 // piano pieces: 'סימני ביצוע' shows / hides dynamics, slurs and hairpins, and listening follows them or not (Mali 10.12); remembered for every piece
 const MKB=document.getElementById('marks');let MKOFF=false;try{MKOFF=localStorage.getItem('rediez-marks')==='0'}catch(e){}
-if(MKB&&(PAGE.pn||PAGE.mk)){MKB.checked=!MKOFF;SH.classList.toggle('nomarks',MKOFF);MKB.addEventListener('change',()=>{MKOFF=!MKB.checked;SH.classList.toggle('nomarks',MKOFF);try{localStorage.setItem('rediez-marks',MKOFF?'0':'1')}catch(e){}
+if(MKB&&(PAGE.pn||PAGE.mk||PAGE.hmk)){MKB.checked=!MKOFF;SH.classList.toggle('nomarks',MKOFF);MKB.addEventListener('change',()=>{MKOFF=!MKB.checked;SH.classList.toggle('nomarks',MKOFF);try{localStorage.setItem('rediez-marks',MKOFF?'0':'1')}catch(e){}
   if(playing){const i=Math.max(0,tick.i);stop();listen(i)}})}
 // listening speed: slow / normal / fast (saved for every song page); changing it while the tune plays goes on from the same note
 let SPD=1;try{SPD=+(localStorage.getItem('rediez-speed')||1)||1}catch(e){}
@@ -230,7 +230,7 @@ async function setHands(k){if(k===true)k='2h';if(!k)k='';if(!PAGE.h2||k===H2||(k
   H2K.forEach(x=>delete PAGE[x]);if(on)Object.assign(PAGE,HXD(k));const X=on&&k!=='2h'?HXD(k):null;
   SEQ=X?null:on||!SHORT?PAGE.seq||null:SHORT==='s'?PAGE.sseq||null:null;NOTES=X?X.nt:EXP(KD[vid(KEY,on?'':SHORT)].n);   // two hands = the full melody with its repeats; a variation has its own melody (already in played order)
   {const lv=PAGE.lv[on?(k==='2h'?'h':k):PAGE.sh&&SHORT?SHORT:'f'],L=document.querySelector('.lvl');if(L&&lv){L.textContent='רמה: '+lv;L.className='lvl lv'+['מתחילים','בינוני','מתקדם'].indexOf(lv)}}
-  if(PAGE.sh)document.querySelectorAll('.vtabs button[data-v]').forEach(b=>b.classList.toggle('on',!on&&b.dataset.v===SHORT));const M=document.querySelector('main');M.classList.toggle('pno',on);M.classList.toggle('h2',on);
+  if(PAGE.sh)document.querySelectorAll('.vtabs button[data-v]').forEach(b=>b.classList.toggle('on',!on&&b.dataset.v===SHORT));const M=document.querySelector('main');M.classList.toggle('pno',on);M.classList.toggle('h2',on);M.classList.toggle('hmk',!!(on&&HXD(k).mk));   // a version with performance marks shows the 'סימני ביצוע' switch (Mali 15.12)
   SH.querySelectorAll('.kv').forEach(e=>e.hidden=on?e.dataset.k!==k:e.dataset.k!==vid(KEY,SHORT));H2B.forEach(b=>b.classList.toggle('on',on?HK(b)===k:b.dataset.h===''));PRESSED();
   const q=new URLSearchParams(location.search);if(on)q.set('v',k);else q.delete('v');history.replaceState(null,'',q.toString()?'?'+q:location.pathname)}
 H2B.forEach(b=>b.addEventListener('click',()=>setHands(HK(b))));
