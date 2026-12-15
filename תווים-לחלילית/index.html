@@ -89,7 +89,6 @@ main.rw{max-width:1100px;display:grid;grid-template-columns:190px minmax(0,1fr);
 .fg .bd{fill:#f1e7d6}.fg circle.c{fill:#1f2340}.fg circle.o{fill:#fff;stroke:#1f2340;stroke-width:1.4}.fg b{font-size:15px;direction:rtl}
 @media (max-width:600px){.fgs{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){.fg{transition:none}}
-.game{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:14px 18px;margin:0 0 14px;max-width:520px;box-shadow:0 2px 14px #1f234012;color:inherit;text-decoration:none;transition:transform .25s cubic-bezier(.45,0,.2,1)}.game:hover{transform:translateY(-2px)}.game img{width:46px;height:auto;flex:none}.game b{display:block;font-size:20px;line-height:1.2}.game small{display:block;font-size:14px;opacity:.72;line-height:1.35}.game em{margin-inline-start:auto;font-style:normal;font-weight:700;background:#ffc928;border-radius:999px;padding:8px 16px;white-space:nowrap}@media (max-width:600px){.game{gap:10px;padding:12px 14px}.game img{width:38px}.game b{font-size:18px}.game small{font-size:13px}.game em{padding:7px 12px;font-size:14px}}
 </style><script>
 var RS=null,RL=0;function rload(A){if(RL)return;RL=1;fetch('/ma-hatav/sounds/recorder-ms.json').then(function(r){return r.json()}).then(function(j){return Promise.all(j.d.map(function(u){return fetch(u).then(function(r){return r.arrayBuffer()}).then(function(x){return A.decodeAudioData(x)})})).then(function(b){RS={m:j.m,b:b}})}).catch(function(){})}
 function rplay(A,m){var t=A.currentTime+.02,g=A.createGain();g.connect(A.destination);
