@@ -37,7 +37,7 @@ async function listen(from){from=typeof from==='number'?from:0;if(playing)return
   if(PAGE.pn){ONSET=true;const off=from?PAGE.oq[from]||0:0;starts=PAGE.oq.map((q,i)=>i<from?-1:t+(q-off)*beat);   // the marker walks every beat that sounds, both hands (Mali 10.12: it waited for the right hand, bar 5)   // a piano piece: both hands (Mali 10.12)
     // schedule a few seconds ahead at a time (not all 450+ notes at once — phones choke on that and the sound breaks up)
     const EV=PAGE.pn.filter(e=>e[1]>=off-1e-6);let k=0;const pump=()=>{if(!playing)return;const lim=AC.currentTime+3;
-      while(k<EV.length){let[m,q,len,v,v0]=EV[k];const at=t+(q-off)*beat;if(at>lim)break;k++;if(MKOFF)v=v0;   // performance marks off: every note at its plain loudness
+      while(k<EV.length){let[m,q,len,v,v0,o]=EV[k];const at=t+(q-off)*beat;if(at>lim)break;k++;if(o===1&&MKOFF||o===2&&!MKOFF)continue;if(MKOFF)v=v0;   // o: 1 = mordent / staccato notes (marks on), 2 = the plain note (marks off) — Mali 15.12   // performance marks off: every note at its plain loudness
         if(B==='p2'){const s=PIANO.note(AC,AC.destination,m,at,len*beat,v);if(s)srcs.push(s);continue}
         const b=B[m-60];if(b){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.85*v,at);g.gain.setTargetAtTime(0,at+Math.max(.3,len*beat*.9),.15);s.start(at);s.stop(at+len*beat+1);srcs.push(s)}}
       if(k<EV.length)tm.push(setTimeout(pump,400))};pump();
@@ -53,7 +53,7 @@ async function listen(from){from=typeof from==='number'?from:0;if(playing)return
 LB.addEventListener('click',()=>listen(CUE));
 // piano pieces: 'סימני ביצוע' shows / hides dynamics, slurs and hairpins, and listening follows them or not (Mali 10.12); remembered for every piece
 const MKB=document.getElementById('marks');let MKOFF=false;try{MKOFF=localStorage.getItem('rediez-marks')==='0'}catch(e){}
-if(MKB&&(PAGE.pn||PAGE.mk)){MKB.checked=!MKOFF;SH.classList.toggle('nomarks',MKOFF);MKB.addEventListener('change',()=>{MKOFF=!MKB.checked;SH.classList.toggle('nomarks',MKOFF);try{localStorage.setItem('rediez-marks',MKOFF?'0':'1')}catch(e){}
+if(MKB&&(PAGE.pn||PAGE.mk||PAGE.hmk)){MKB.checked=!MKOFF;SH.classList.toggle('nomarks',MKOFF);MKB.addEventListener('change',()=>{MKOFF=!MKB.checked;SH.classList.toggle('nomarks',MKOFF);try{localStorage.setItem('rediez-marks',MKOFF?'0':'1')}catch(e){}
   if(playing){const i=Math.max(0,tick.i);stop();listen(i)}})}
 // listening speed: slow / normal / fast (saved for every song page); changing it while the tune plays goes on from the same note
 let SPD=1;try{SPD=+(localStorage.getItem('rediez-speed')||1)||1}catch(e){}
@@ -216,24 +216,25 @@ FB.addEventListener('click',async()=>{if(EAR&&EAR.live)return fstop();stop();
   FI=PAGE.pn?0:CUE;CUE=0;MK.classList.remove('cue');lastT=0;guard=0;REC=[];MISS=0;MK.classList.add('follow');mark(FI);FB.classList.remove('done');FB.classList.add('on');FB.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>מקשיבים · עצירה</span>';TB.hidden=false;HD.textContent='🎤 …'});
 // a sheet's id = its key, + '~s' for the short version (songs.js sh:8, switch versions); the page opens on the short one
 let SHORT=PAGE.sh?'s':'';const vid=(k,sh)=>(k||PAGE.k0)+(sh?'~'+sh:'');   // SHORT = the version: 's' short, 'm' middle (songs.js sm, Mali 11.12), '' full
-async function setKey(k){if(!KD[k])return;if(H2)await setHands(false);await full();stop();if(EAR&&EAR.live){FI=0;setTimeout(()=>mark(0),50)}const[kb,vs]=(k+'~').split('~'),was=SHORT;SHORT=vs||'';if(PAGE.sh&&was!==SHORT){const lv=PAGE.lv[SHORT||'f'],L=document.querySelector('.lvl');if(L){L.textContent='רמה: '+lv;L.className='lvl lv'+['מתחילים','בינוני','מתקדם'].indexOf(lv)}
+async function setKey(k){if(!KD[k])return;if(H2)await setHands('');await full();stop();if(EAR&&EAR.live){FI=0;setTimeout(()=>mark(0),50)}const[kb,vs]=(k+'~').split('~'),was=SHORT;SHORT=vs||'';if(PAGE.sh&&was!==SHORT){const lv=PAGE.lv[SHORT||'f'],L=document.querySelector('.lvl');if(L){L.textContent='רמה: '+lv;L.className='lvl lv'+['מתחילים','בינוני','מתקדם'].indexOf(lv)}
   for(const id of['mono','nonames']){const c=document.getElementById(id);c.checked=DEFV[id]=!!SHORT&&lv!=='מתקדם'&&!(id==='mono'&&PAGE.mm&&lv==='בינוני');c.dispatchEvent(new Event('change'))}VP()}   // full version, or any advanced one: no colours and no note names by default (Mali 9.12); the level shown follows the version
 KEY=kb===PAGE.k0?'':kb;SEQ=SHORT==='s'?PAGE.sseq||null:SHORT?null:PAGE.seq||null;NOTES=EXP(KD[k].n);document.querySelectorAll('.kv').forEach(e=>e.hidden=e.dataset.k!==k);document.querySelectorAll('.ktabs button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===kb));document.querySelectorAll('.vtabs button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===SHORT));PRESSED();
   document.getElementById('keyName').textContent=KD[k].key;document.getElementById('noteNames').textContent=KD[k].names;const q=new URLSearchParams();if(KEY)q.set('key',KEY);if(PAGE.sh&&SHORT!=='s')q.set('v',SHORT==='m'?'mid':'full');if(document.getElementById('tabs').checked)q.set('tabs','1');history.replaceState(null,'',q.toString()?'?'+q:location.pathname);PDFL()}
 document.querySelectorAll('[data-k]').forEach(b=>b.tagName==='BUTTON'&&b.addEventListener('click',()=>setKey(vid(b.dataset.k,SHORT))));
 document.querySelectorAll('.vtabs button[data-v]').forEach(b=>b.addEventListener('click',()=>setKey(vid(KEY,b.dataset.v))));
 // two hands (Mali 11.12, minuet): the same page also shows the piano version with both hands — the melody, its repeats and the mic follow stay the same
-var H2=false;const H2B=document.querySelectorAll('.vtabs button[data-h]'),H2K=['pn','mt','oq','end','oseq','mseq'];
-async function setHands(on){if(!PAGE.h2||on===H2)return;await full();stop();if(EAR&&EAR.live)fstop();if(on&&KEY)await setKey(vid('',SHORT));H2=on;
-  for(const id of['mono','nonames']){const c=document.getElementById(id);if(on)c.dataset.was=c.checked?'1':'';c.checked=on?false:c.dataset.was==='1';c.dispatchEvent(new Event('change'))}   // the piano sheet has no colours or names (Mali 11.12: with colours on it showed nothing) — back to her choice after
-  if(on)Object.assign(PAGE,PAGE.h2);else H2K.forEach(k=>delete PAGE[k]);
-  SEQ=on||!SHORT?PAGE.seq||null:SHORT==='s'?PAGE.sseq||null:null;NOTES=EXP(KD[vid(KEY,on?'':SHORT)].n);   // two hands = the full melody with its repeats
-  {const lv=PAGE.lv[on?'h':PAGE.sh&&SHORT?SHORT:'f'],L=document.querySelector('.lvl');if(L&&lv){L.textContent='רמה: '+lv;L.className='lvl lv'+['מתחילים','בינוני','מתקדם'].indexOf(lv)}}
-  if(PAGE.sh)document.querySelectorAll('.vtabs button[data-v]').forEach(b=>b.classList.toggle('on',!on&&b.dataset.v===SHORT));const M=document.querySelector('main');M.classList.toggle('pno',on);M.classList.toggle('h2',on);
-  SH.querySelectorAll('.kv').forEach(e=>e.hidden=on?e.dataset.k!=='2h':e.dataset.k!==vid(KEY,SHORT));H2B.forEach(b=>b.classList.toggle('on',(b.dataset.h==='2')===on));PRESSED();
-  const q=new URLSearchParams(location.search);if(on)q.set('v','2h');else q.delete('v');history.replaceState(null,'',q.toString()?'?'+q:location.pathname)}
-H2B.forEach(b=>b.addEventListener('click',()=>setHands(b.dataset.h==='2')));
-if(PAGE.h2&&new URLSearchParams(location.search).get('v')==='2h')setHands(true);
+var H2='';const H2B=document.querySelectorAll('.vtabs button[data-h]'),H2K=['pn','mt','oq','end','oseq','mseq'],HK=b=>b.dataset.h==='2'?'2h':b.dataset.h;   // H2 = the piano version shown: '' (none), '2h' (two hands) or 'v1'/'v8' (a variation, Mali 15.12)
+const HXD=k=>k==='2h'?PAGE.h2:PAGE.hx&&PAGE.hx[k];
+async function setHands(k){if(k===true)k='2h';if(!k)k='';if(!PAGE.h2||k===H2||(k&&!HXD(k)))return;await full();stop();if(EAR&&EAR.live)fstop();if(k&&KEY)await setKey(vid('',SHORT));const was=H2,on=!!k;H2=k;
+  if(on!==!!was)for(const id of['mono','nonames']){const c=document.getElementById(id);if(on)c.dataset.was=c.checked?'1':'';c.checked=on?false:c.dataset.was==='1';c.dispatchEvent(new Event('change'))}   // the piano sheet has no colours or names (Mali 11.12: with colours on it showed nothing) — back to her choice after
+  H2K.forEach(x=>delete PAGE[x]);if(on)Object.assign(PAGE,HXD(k));const X=on&&k!=='2h'?HXD(k):null;
+  SEQ=X?null:on||!SHORT?PAGE.seq||null:SHORT==='s'?PAGE.sseq||null:null;NOTES=X?X.nt:EXP(KD[vid(KEY,on?'':SHORT)].n);   // two hands = the full melody with its repeats; a variation has its own melody (already in played order)
+  {const lv=PAGE.lv[on?(k==='2h'?'h':k):PAGE.sh&&SHORT?SHORT:'f'],L=document.querySelector('.lvl');if(L&&lv){L.textContent='רמה: '+lv;L.className='lvl lv'+['מתחילים','בינוני','מתקדם'].indexOf(lv)}}
+  if(PAGE.sh)document.querySelectorAll('.vtabs button[data-v]').forEach(b=>b.classList.toggle('on',!on&&b.dataset.v===SHORT));const M=document.querySelector('main');M.classList.toggle('pno',on);M.classList.toggle('h2',on);M.classList.toggle('hmk',!!(on&&HXD(k).mk));   // a version with performance marks shows the 'סימני ביצוע' switch (Mali 15.12)
+  SH.querySelectorAll('.kv').forEach(e=>e.hidden=on?e.dataset.k!==k:e.dataset.k!==vid(KEY,SHORT));H2B.forEach(b=>b.classList.toggle('on',on?HK(b)===k:b.dataset.h===''));PRESSED();
+  const q=new URLSearchParams(location.search);if(on)q.set('v',k);else q.delete('v');history.replaceState(null,'',q.toString()?'?'+q:location.pathname)}
+H2B.forEach(b=>b.addEventListener('click',()=>setHands(HK(b))));
+{const v=new URLSearchParams(location.search).get('v');if(PAGE.h2&&v&&HXD(v))setHands(v)}
 // safety net (Mali 11.12): never an empty sheet. If the view asked for isn't on the page, the switches that are on are turned off one by one (names, tabs, colours) until notes show; no sheet for the version → the first one
 {const shown=()=>[...SH.querySelectorAll('.kv:not([hidden])')].some(v=>[...v.children].some(e=>e.offsetHeight>0));let tm=0;
   const fix=()=>{if(shown())return;if(!SH.querySelector('.kv:not([hidden])')){const v=SH.querySelector(`.kv[data-k="${vid(KEY,SHORT)}"]`)||SH.querySelector(`.kv[data-k^="${KEY||PAGE.k0}"]`)||SH.querySelector('.kv');if(v)v.hidden=false;if(shown())return}for(const[id,on]of[['nonames',true],['tabs',true],['mono',true]]){const c=document.getElementById(id);if(c&&c.checked===on&&!c.closest('[hidden]')){c.checked=!on;c.dispatchEvent(new Event('change'));if(shown())return}}
