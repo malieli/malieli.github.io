@@ -308,7 +308,7 @@ SONGS.forEach(s=>s.notes=s.n.split(',').map(x=>{const t=x.trim().split(' '),MK=[
 // |: = a repeat starts at this note's bar, :| = repeat back after this note, [1 / [2 = this note opens the 1st / 2nd ending (Mali, 9.12)
 // beam groups: eighths and sixteenths that sit inside the same beat are joined (in 6/8, 3/8, 9/8, 12/8 a beat = dotted quarter, so eighths go in threes)
 let grpId=0;
-SONGS.forEach(s=>{let pos=0,cur=null;const[mn,md]=s.m.split('/').map(Number),U=md===8&&mn%3===0?1.5:1;const close=()=>{if(cur&&cur.length>1){const id=++grpId,up=cur.reduce((a,n)=>a+n.d,0)/cur.length<6;cur.forEach(n=>{n.grp=id;n.up=up})}cur=null};
+SONGS.forEach(s=>{let pos=-(s.pk||0),cur=null;const[mn,md]=s.m.split('/').map(Number),U=md===8&&mn%3===0?1.5:1;const close=()=>{if(cur&&cur.length>1){const id=++grpId,up=cur.reduce((a,n)=>a+n.d,0)/cur.length<6;cur.forEach(n=>{n.grp=id;n.up=up})}cur=null};
   s.notes.forEach(n=>{const beat=Math.floor((pos+1e-6)/U),inBeat=n.b<U&&Math.floor((pos+n.b-1e-6)/U)===beat;
     if(inBeat){if(cur&&cur.beat===beat)cur.push(n);else{close();cur=[n];cur.beat=beat}}else close();pos+=n.b;if(n.r)close();pos+=n.r});close()});
 // bar lines: a note that starts a new bar gets one before it; the last note gets the closing double line
@@ -853,7 +853,7 @@ function sheetSVG(s,per=4,W=520,tab=false,nn=false,chd=false){   // chd = draw t
       gl(hk,hx,y,col,'nh');
       if(dot)gl('dot',hx+hw+3,y-(n.d%2?0:S/2));
       if(n.sa!=null){const ak=n.sa<0?'flat':n.sa>0?'sharp':'natural';gl(ak,hx-gw(ak)-2.5,y)}
-      o+=`<text class="nn" x="${f(x)}" y="${yb+28}" font-size="10.5" font-weight="700" text-anchor="middle" fill="${col}">${nm(n)}</text>`;
+      o+=`<text class="nn" x="${f(x)}" y="${f(Math.max(yb+28,yD(n.d)+16))}" font-size="10.5" font-weight="700" text-anchor="middle" fill="${col}">${nm(n)}</text>`;
       if(base>=4)return;
       if(n.grp){(groups[n.grp]=groups[n.grp]||[]).push({...p,hx,hw,base});return}
       const up=n.d<6,sx=up?hx+hw-.6:hx+.6,ey=up?y-35:y+35;ln(sx,up?y-1.7:y+1.7,sx,ey,1.2);
