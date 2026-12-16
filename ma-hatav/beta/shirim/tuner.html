@@ -74,8 +74,8 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 #plist button{width:100%;display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:10px;padding:0 10px;height:44px;text-align:start;font-size:15px!important}
 #plist button:hover,#plist button:focus-visible{background:#f4f7fb}#plist .pn{flex:1;font-weight:600}#plist .pn small{font-weight:400;opacity:.75;font-size:13px}
 #plist .ps{font-size:13px;opacity:.6;letter-spacing:.06em;font-variant-numeric:tabular-nums}#plist .ck{width:18px;height:18px;flex:none;visibility:hidden;color:#1f8a5a}#plist [aria-selected=true] .ck{visibility:visible}#plist [aria-selected=true] .pn{color:#1f2340}
-.a4row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #1f234012;margin-top:6px;padding:10px 10px 4px;font-size:14px;font-weight:600}
-.stepper{display:flex;gap:4px;direction:ltr}.stepper button{width:34px;height:34px;border-radius:10px;border:1.5px solid #1f234022;background:#fff;font-size:18px!important}
+.stepper{display:flex;gap:4px;direction:ltr}.stepper button{font:inherit;color:#1f2340;cursor:pointer;width:34px;height:34px;border-radius:10px;border:1.5px solid #1f234022;background:#fff;font-size:18px}.stepper button:focus-visible{outline:2px solid #2fa6d8;outline-offset:2px}
+.a4bar{margin:14px 4px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}.a4c{display:flex;align-items:center;gap:12px}.a4bar .lbl{font-size:14px;font-weight:600}.a4bar .lbl output{font-variant-numeric:tabular-nums}.a4bar p{margin:0;font-size:13px;opacity:.72;flex:1;min-width:240px;line-height:1.5}
 .mic{--lv:0;box-shadow:0 3px 0 #d9a514,0 0 0 calc(var(--lv)*7px) #ffc92866!important}.tnr:not(.on) .mic{--lv:0}
 .tun .doc{margin-top:30px}.tun .doc ol{padding-inline-start:22px}.tun .doc li{margin:4px 0}
 @media (max-width:760px){.side{display:contents}.pop{top:62px;inset-inline:10px;max-height:calc(100svh - 170px)}.sw{order:-1}.tnr{grid-template-columns:1fr;padding:14px 14px 16px;border-radius:20px;gap:10px}.tun{padding:0 10px 30px}
@@ -110,7 +110,6 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
  <div class="pop" id="pop" hidden>
   <div class="ph">בוחרים כלי מיתר</div>
   <div id="plist" role="listbox" aria-label="כלי מיתר וכיוון"></div>
-  <div class="a4row"><span id="lA4">לה = <output id="a4">440</output> הרץ</span><div class="stepper" role="group" aria-labelledby="lA4"><button type="button" data-a="-1" aria-label="להנמיך את הלה">−</button><button type="button" data-a="1" aria-label="להגביה את הלה">+</button></div></div>
  </div>
  <div class="ctl">
   <div class="zone"><div id="strw"><div class="strs" id="strs" role="group" aria-label="המיתרים, מהנמוך לגבוה"></div><p class="hint" id="strh"></p></div>
@@ -119,6 +118,8 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
  </div>
  </div>
 </section>
+<div class="a4bar"><div class="a4c"><span class="lbl" id="lA4">כיוון לפי לה = <output id="a4">440</output> הרץ</span><div class="stepper" role="group" aria-labelledby="lA4"><button type="button" data-a="-1" aria-label="להנמיך את הלה">−</button><button type="button" data-a="1" aria-label="להגביה את הלה">+</button></div></div>
+<p>רוב הכלים מכוונים כך שהלה מעל דו האמצעי הוא 440 הרץ. משנים רק אם המורה או ההרכב מבקשים, למשל כדי לנגן יחד עם פסנתר שמכוון קצת אחרת.</p></div>
 <article class="doc">
 <h2>איך מכוונים עם הטיונר</h2>
 <ol>
@@ -288,6 +289,7 @@ function reset(){lock=-1;done.clear();shown=false;ema=null;SM.reset();okSince=0;
  $('#needle').style.transform='rotate(0deg)';T.classList.remove('ok','idle');say(on?LISTEN:IDLE)}
 // ---- the switch: strings | chromatic. Tapping the strings side while it is on opens the chooser:
 // 16.12 Mali: the side sheet wasn't good → a list that drops under the switch, one row per instrument + tuning, its strings shown, one tap = chosen.
+// The A4 setting lives under the tuner (Mali: not inside the guitar list — it is for every mode).
 $('#ms').addEventListener('click',()=>{if(S.mode==='s'){pop.hidden?openPop():closePop();return}S.mode='s';save();reset();paint()});
 $('#mc').addEventListener('click',()=>{closePop();if(S.mode==='c')return;S.mode='c';save();reset();paint()});
 const pop=$('#pop'),veil=$('#veil');
