@@ -44,9 +44,11 @@ async function listen(from){from=typeof from==='number'?from:0;if(playing)return
     endT=t+(PAGE.end-off)*beat+.5;raf=requestAnimationFrame(tick);return}
   let q=0;const bar=PAGE.bar||4,down=x=>PAGE.bs?PAGE.bs.concat(PAGE.pk).some(y=>Math.abs(y-x)<1e-6):Math.abs(((x-PAGE.pk)%bar+bar)%bar)<1e-6;
   const TRL=(m,u,t0,d,fn)=>{const n=Math.max(4,2*Math.round(d/.25)),st=d/n;for(let k=0;k<n;k++)fn(k%2?m:u,t0+k*st,st)};   // a trill: upper/main in turn over the whole note, even (an eighth at 120 = 4 × 62ms; Mali 11.12: a bit slower), ends on the main note   // a trill: upper and main note in turn, from the upper one, then the main note to the end (Mali 11.12)
-  NOTES.forEach(([m,len,fe,tu,gm],i)=>{const q0=q;q+=len;if(i<from){starts.push(-1);return}if(fe)len+=Math.min(len*.5,2);
+  const CHON=document.documentElement.classList.contains('chon')&&B!=='rec',CHL=[];if(CHON){let last=-1,qq=0;NOTES.forEach((n,i)=>{if(n[5]){if(last>=0)CHL[last]=qq-CHL[last];last=i;CHL[i]=qq}qq+=n[1]+(n[2]?Math.min(n[1]*.5,2):0)});if(last>=0)CHL[last]=qq-CHL[last]}   // chords (Mali 16.12): each one sounds until the next chord, only while the chords are shown; not with the recorder sound
+  NOTES.forEach(([m,len,fe,tu,gm,ch],i)=>{const q0=q;q+=len;if(i<from){starts.push(-1);return}if(fe)len+=Math.min(len*.5,2);
     if(B==='p2'||B==='rec'||B==='gtr'){starts.push(t+at);const vel=Math.min(1,.62+(down(q0)?.1:Math.abs(q0-Math.round(q0))<1e-6?.03:0)+(len>=2?.05:0)+(i===NOTES.length-1?.04:0));   // a little stress on the bar's first beat and on long notes, like a person playing
       const pn=(mm,a2,d2,vv)=>{const s=B==='rec'?RCD.note(AC,AC.destination,mm+12,a2,d2*.97,vv):B==='gtr'?GTRS.note(AC,AC.destination,mm-12,a2,d2,vv):PIANO.note(AC,AC.destination,mm,a2,d2,vv);if(s)srcs.push(s)},gd=gm?Math.min(.25,len/2)*beat:0;if(gm)pn(gm,t+at,gd,vel);   // a grace note: on the beat, a sixteenth taken from its note (Mali 11.12)
+      if(CHON&&ch)ch.forEach((cm,j)=>pn(B==='gtr'?cm+12:cm,t+at+(B==='gtr'?j*.025:0),CHL[i]*beat*.98,j?.3:.36));   // guitar: a soft strum (the notes a moment apart); written an octave up = the same sound
       if(tu&&!MKOFF)TRL(m,tu,t+at+gd,len*beat-gd,(mm,a2,d2)=>pn(mm,a2,d2,vel*.9));else pn(m,t+at+gd,len*beat-gd,gm?vel*.92:vel);at+=len*beat;return}
     starts.push(t+at);const one=(mm,a2,d2)=>{const b=B[mm-60];if(!b)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.85,a2);g.gain.setTargetAtTime(0,a2+Math.max(d2<.25?.05:.3,d2*.9),d2<.25?.04:.15);s.start(a2);s.stop(a2+d2+1);srcs.push(s)};const gd=gm?Math.min(.25,len/2)*beat:0;if(gm)one(gm,t+at,gd);if(tu&&!MKOFF)TRL(m,tu,t+at+gd,len*beat-gd,one);else one(m,t+at+gd,len*beat-gd);
     at+=len*beat});endT=t+at+.5;raf=requestAnimationFrame(tick)}
@@ -68,7 +70,7 @@ const MT=document.getElementById('metro');if(MT){MT.checked=METRO;MT.addEventLis
   if(playing){const at=Math.max(0,tick.i),wasP=paused;stop();listen(at).then(()=>{if(wasP)pause()})}})}
 PP.addEventListener('click',pause);document.getElementById('ps').addEventListener('click',stop);
 document.addEventListener('rediez:set',e=>{const{k,v}=e.detail;   // the general settings sheet (list.js): follow it right away
-  if(k==='rediez-speed'){SPD=SPS.includes(+v)?+v:1;paintSp()}else if(k==='rediez-metro'){METRO=v==='1';if(MT)MT.checked=METRO}else if(k==='rediez-col'||k==='rediez-nm'){VP();return}else if(k!=='rediez-snd'||PAGE.pn)return;
+  if(k==='rediez-speed'){SPD=SPS.includes(+v)?+v:1;paintSp()}else if(k==='rediez-metro'){METRO=v==='1';if(MT)MT.checked=METRO}else if(k==='rediez-col'||k==='rediez-nm'){VP();return}else if(k==='rediez-ch'){CHD();return}else if(k!=='rediez-snd'||PAGE.pn)return;
   if(playing){const at=Math.max(0,tick.i),wasP=paused;stop();listen(at).then(()=>{if(wasP)pause()})}});
 // space bar: pause / go on while the tune plays; start it when nothing plays
 addEventListener('keydown',e=>{const ae=document.activeElement;if(e.code!=='Space'||e.repeat||ae&&/^(BUTTON|A|INPUT|TEXTAREA|SELECT|IFRAME|SUMMARY)$/.test(ae.tagName)||!G.hidden)return;e.preventDefault();   // not when a button, link or toggle has the focus: there Space presses it (keyboard users, WCAG 2.1.1)
@@ -243,6 +245,7 @@ H2B.forEach(b=>b.addEventListener('click',()=>setHands(HK(b))));
 PRESSED();
 {const u=new URLSearchParams(location.search),k=u.get('key'),uv=u.get('v'),f=PAGE.sh&&(uv==='full'||uv==='mid'&&PAGE.sm);if(k||f)setKey(vid(k,!PAGE.sh?'':uv==='full'?'':uv==='mid'&&PAGE.sm?'m':'s'))}
 VP();   // the visitor's colours / names choice (general settings)
+function CHD(){let v=null;try{v=localStorage.getItem('rediez-ch')}catch(e){}document.documentElement.classList.toggle('chon',v==='1')}CHD();   // chord names above the notes: only when 'אקורדים' is on in the general settings (Mali 16.12, off by default)
 {const c=document.getElementById('tabs');if(c&&!c.checked&&new URLSearchParams(location.search).get('tabs')==='1'&&c.offsetParent){c.checked=true;c.dispatchEvent(new Event('change'))}}   // ?tabs=1 opens the page with the guitar tab on (from the guitar page, Mali 13.12)
 document.getElementById('closeGame').addEventListener('click',closeGame);
 // ---- bigger / smaller notes (switch zoom) and full screen (switch fullscreen) — Mali 9.12 ----
