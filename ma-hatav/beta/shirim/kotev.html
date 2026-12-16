@@ -131,7 +131,7 @@ html.kfs,html.kfs body{overflow:hidden}
 <p>היצירות נשמרות בדפדפן שלכם. מי שמחובר ל'החשבון שלי' (בגלגל השיניים) מקבל אותן גם במכשירים האחרים שלו. בכפתור ההורדה אפשר להדפיס או לשמור כ־PDF, ולהוריד קובץ MusicXML (נפתח ב־MuseScore, Sibelius, פינלה ותוכנות תווים אחרות) או MIDI.</p>
 </article>
 </main>
-<footer><div class="fi"><nav class="fl" aria-label="קישורים"><a href="tavim.html">תווים לשירים</a><a href="../">משחק קריאת תווים</a><a href="contact.html" data-feature="contact">צור קשר</a><a href="blank.html" data-feature="blank">דפי תווים ריקים</a><a href="kriat-tavim.html" data-feature="learnlink">מדריך קריאת תווים</a><a href="halilit.html" data-feature="recorder">תווים לחלילית</a><a href="gitara.html" data-feature="guitar">טאבים לגיטרה</a><a href="metronom.html" data-feature="metrolink">מטרונום אונליין</a><a href="tuner.html" data-feature="tunerlink">טיונר אונליין</a><a href="akordim.html" data-feature="chordslink">טבלת אקורדים לגיטרה</a><a href="access.html">הצהרת נגישות</a><a href="terms.html" data-feature="legal">תקנון</a><a href="privacy.html" data-feature="legal">פרטיות</a></nav><p class="fc">© רה דיאז – מדברים מוזיקה · כל הזכויות שמורות</p></div></footer>
+<footer><div class="fi"><nav class="fl" aria-label="קישורים"><a href="tavim.html">תווים לשירים</a><a href="../">משחק קריאת תווים</a><a href="contact.html" data-feature="contact">צור קשר</a><a href="blank.html" data-feature="blank">דפי תווים ריקים</a><a href="kriat-tavim.html" data-feature="learnlink">מדריך קריאת תווים</a><a href="halilit.html" data-feature="recorder">תווים לחלילית</a><a href="gitara.html" data-feature="guitar">טאבים לגיטרה</a><a href="metronom.html" data-feature="metrolink">מטרונום אונליין</a><a href="tuner.html" data-feature="tunerlink">טיונר אונליין</a><a href="akordim.html" data-feature="chordslink">טבלת אקורדים לגיטרה</a><a href="kotev.html" data-feature="kotevlink">כותב תווים</a><a href="access.html">הצהרת נגישות</a><a href="terms.html" data-feature="legal">תקנון</a><a href="privacy.html" data-feature="legal">פרטיות</a></nav><p class="fc">© רה דיאז – מדברים מוזיקה · כל הזכויות שמורות</p></div></footer>
 <script src="list.js?v=2010d94b" defer></script>
 <script>
 function makePiano(O={}){let M=null,B=null,bus=null,I=null;const live={},W=!!O.wind;
@@ -336,7 +336,7 @@ function toggleDur(s,i){const n=S.v[s][i];n.dur=n.dur===.5?1:n.dur/2;   // doubl
 // ---------- sound: the song pages' piano (MuseScore samples, sounds/piano-ms.json); a soft synthesised tone until it has loaded ----------
 let ac=null,out=null,srcs=[],psP=null;const PS=makePiano();
 function audio(){if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}   // iPhone: sound even with the ring switch on silent
-  ac=new (window.AudioContext||window.webkitAudioContext)();psP=fetch('../../sounds/piano-ms.json').then(r=>r.json()).then(j=>PS.init(ac,j)).catch(()=>{})}
+  ac=new (window.AudioContext||window.webkitAudioContext)();psP=fetch('/ma-hatav/sounds/piano-ms.json').then(r=>r.json()).then(j=>PS.init(ac,j)).catch(()=>{})}
  if(!out){out=ac.createGain();out.gain.value=.5;out.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
 function tone(m,t0,len){audio();const t=t0||ac.currentTime+.01;
  if(PS.ready()){const s=PS.note(ac,ac.destination,m,t,Math.max(.25,len||.6),.75);if(s){srcs.push(s);lightKey(m,t);return}}
