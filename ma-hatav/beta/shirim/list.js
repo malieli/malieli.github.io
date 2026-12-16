@@ -106,7 +106,7 @@ const LV=[['','לפי רמת השיר'],['1','תמיד'],['0','בלי']];
 const ROWS=[   // [key, title, hint, choices, default]
  ['הצליל',[['rediez-snd','הצליל בהאזנה','בעמודי השירים ובמשחק. יצירות לפסנתר תמיד בפסנתר.',[['piano','פסנתר'],['recorder','חלילית'],['guitar','גיטרה']],'piano']]],
  ['עמודי השירים',[['rediez-col','צבעים בתווים','',LV,''],['rediez-nm','שמות התווים','',LV,''],
-   ['rediez-speed','מהירות ההאזנה','',[['0.7','איטי'],['1','רגיל'],['1.3','מהיר']],'1'],['rediez-metro','מטרונום','',[['0','כבוי'],['1','פועל']],'0']]]];
+   ['rediez-speed','מהירות ההאזנה','',[['0.7','איטי'],['1','רגיל'],['1.3','מהיר']],'1'],/*CHORDS*/['rediez-ch','אקורדים','שמות האקורדים מעל התווים, בשירים שיש להם אקורדים.',[['0','בלי'],['1','להציג']],'0'],/*/CHORDS*/['rediez-metro','מטרונום','',[['0','כבוי'],['1','פועל']],'0']]]];
 const E=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const st=document.createElement('style');st.textContent=`
 .setV{position:fixed;inset:0;z-index:50;background:#1f234055;overflow:auto;overscroll-behavior:contain;animation:setF .25s ease both}

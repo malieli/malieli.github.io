@@ -68,7 +68,7 @@ const MT=document.getElementById('metro');if(MT){MT.checked=METRO;MT.addEventLis
   if(playing){const at=Math.max(0,tick.i),wasP=paused;stop();listen(at).then(()=>{if(wasP)pause()})}})}
 PP.addEventListener('click',pause);document.getElementById('ps').addEventListener('click',stop);
 document.addEventListener('rediez:set',e=>{const{k,v}=e.detail;   // the general settings sheet (list.js): follow it right away
-  if(k==='rediez-speed'){SPD=SPS.includes(+v)?+v:1;paintSp()}else if(k==='rediez-metro'){METRO=v==='1';if(MT)MT.checked=METRO}else if(k==='rediez-col'||k==='rediez-nm'){VP();return}else if(k!=='rediez-snd'||PAGE.pn)return;
+  if(k==='rediez-speed'){SPD=SPS.includes(+v)?+v:1;paintSp()}else if(k==='rediez-metro'){METRO=v==='1';if(MT)MT.checked=METRO}else if(k==='rediez-col'||k==='rediez-nm'){VP();return}else if(k==='rediez-ch'){CHD();return}else if(k!=='rediez-snd'||PAGE.pn)return;
   if(playing){const at=Math.max(0,tick.i),wasP=paused;stop();listen(at).then(()=>{if(wasP)pause()})}});
 // space bar: pause / go on while the tune plays; start it when nothing plays
 addEventListener('keydown',e=>{const ae=document.activeElement;if(e.code!=='Space'||e.repeat||ae&&/^(BUTTON|A|INPUT|TEXTAREA|SELECT|IFRAME|SUMMARY)$/.test(ae.tagName)||!G.hidden)return;e.preventDefault();   // not when a button, link or toggle has the focus: there Space presses it (keyboard users, WCAG 2.1.1)
@@ -243,6 +243,7 @@ H2B.forEach(b=>b.addEventListener('click',()=>setHands(HK(b))));
 PRESSED();
 {const u=new URLSearchParams(location.search),k=u.get('key'),uv=u.get('v'),f=PAGE.sh&&(uv==='full'||uv==='mid'&&PAGE.sm);if(k||f)setKey(vid(k,!PAGE.sh?'':uv==='full'?'':uv==='mid'&&PAGE.sm?'m':'s'))}
 VP();   // the visitor's colours / names choice (general settings)
+function CHD(){let v=null;try{v=localStorage.getItem('rediez-ch')}catch(e){}document.documentElement.classList.toggle('chon',v==='1')}CHD();   // chord names above the notes: only when 'אקורדים' is on in the general settings (Mali 16.12, off by default)
 {const c=document.getElementById('tabs');if(c&&!c.checked&&new URLSearchParams(location.search).get('tabs')==='1'&&c.offsetParent){c.checked=true;c.dispatchEvent(new Event('change'))}}   // ?tabs=1 opens the page with the guitar tab on (from the guitar page, Mali 13.12)
 document.getElementById('closeGame').addEventListener('click',closeGame);
 // ---- bigger / smaller notes (switch zoom) and full screen (switch fullscreen) — Mali 9.12 ----
