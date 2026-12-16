@@ -356,7 +356,7 @@ async function play(){if(W.classList.contains('playing')){stop();return}const ks
  timers.push(setTimeout(stopped,(last*bt+.3)*1000))}
 
 // ---------- piano keyboard (shown / hidden by the button) ----------
-function kbRange(){const lo=(S.clef==='g'?60:S.clef==='f'?43:48)+12*kbOct,n=innerWidth<500?1:2;return[lo,lo+12*n]}
+function kbRange(){const o=12*kbOct;return innerWidth<500?[53+o,67+o]:[48+o,72+o]}   // Mali 16.12: opens with middle C in the middle (phone F3–G4, computer C3–C5)
 function keys(){const box=$('#keys');if(!S.kb){box.innerHTML='';return}
  const[lo,hi]=kbRange(),wh=[];for(let m=lo;m<=hi;m++)if(SEMI.includes(m%12))wh.push(m);
  const ww=100/wh.length;let h='';
