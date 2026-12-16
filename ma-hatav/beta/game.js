@@ -822,7 +822,7 @@ function sheetSVG(s,per=4,W=520,tab=false,nn=false,chd=false){   // chd = draw t
     // rests
     [...placed.filter(p=>p.rx).map(p=>[p.rx,p.n.r]),...rests].forEach(([rx,r])=>r>=1?gl('restQuarter',rx-6.7,yD(6)):gl('rest8',rx-6.2,yD(6)));
     // chord names above the staff (Mali 16.12): one height for the whole line, clear of high notes and of 1st/2nd ending brackets
-    if(chd&&placed.some(p=>p.n.ch)){const hi=placed.reduce((m,p)=>Math.min(m,p.y-((p.n.grp?p.n.up:p.n.d<6)?34:8)),y0),yc=Math.max(13,Math.min(y0-(vx.length?24:12),hi-6));
+    if(chd&&placed.some(p=>p.n.ch)){const hi=placed.reduce((m,p)=>Math.min(m,p.y-((p.n.grp?p.n.up:p.n.d<6)?34:8)),y0),yc=Math.max(19,Math.min(y0-(vx.length?24:12),hi-6));   // 19: the line's svg starts at y=6, so a name over A5 isn't cut off
       placed.filter(p=>p.n.ch).forEach(p=>{o+=`<text class="chd" x="${f(p.x-4)}" y="${f(yc)}" font-size="14" font-weight="700" direction="ltr" fill="${INK}" font-family="Rubik,system-ui,sans-serif">${chName(p.n.ch)}</text>`})}
     // breath marks: a comma above the staff, just before the next note
     placed.filter(p=>p.n.br).forEach(p=>{o+=`<text class="br" x="${f(p.xe-7)}" y="${f(y0-7)}" font-size="26" font-weight="700" text-anchor="middle" fill="${INK}" font-family="Georgia,'Times New Roman',serif">,</text>`});
