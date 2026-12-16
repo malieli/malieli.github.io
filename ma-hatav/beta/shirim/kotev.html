@@ -67,12 +67,16 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .keys .w.on{background:#fff4cc}.keys .b.on{background:#d9a514}
 .exw{position:relative;display:flex}.pop{position:absolute;top:50px;inset-inline-start:0;z-index:41;background:#fff;border-radius:14px;box-shadow:0 10px 40px #1f234033,0 0 0 1px #1f234014;padding:6px;min-width:230px;display:flex;flex-direction:column}
 .pop[hidden]{display:none}.pop button{border:0;background:none;text-align:start;border-radius:9px;padding:0 12px;height:42px;font-weight:600;font-size:15px}.pop button:hover{background:#f4f7fb}.pop small{font-weight:400;opacity:.65;font-size:12.5px}
+.sw.hist button{padding:0;width:38px;display:flex;align-items:center;justify-content:center}.sw.hist svg{width:20px;height:20px}.sw.hist button:disabled{opacity:.35;cursor:default}
+.ic .f2,.wr.fs .ic .f1{display:none}.wr.fs .ic .f2{display:inline}
+.wr.fs{position:fixed;inset:0;z-index:50;border-radius:0;box-shadow:none;overflow-y:auto;padding:14px max(14px,env(safe-area-inset-right)) 20px max(14px,env(safe-area-inset-left))}.wr.fs .hint{display:none}.wr.fs .sheet{min-height:calc(100svh - 240px)}
+html.kfs,html.kfs body{overflow:hidden}
 .pv{position:fixed;inset:0;z-index:40;background:#1f23401a}.pv[hidden]{display:none}
 @media print{body>*:not(main),.hero,.ktv>*:not(.wr),.wr>*:not(.sheet),.pv{display:none!important}body,.ktv,.wr{background:#fff!important;box-shadow:none!important;padding:0!important;margin:0!important}.sheet{border:0!important;background:#fff!important}.sheet .sel path,.sheet .sel line{fill:#1f2340;stroke:#1f2340}#ghost{display:none}}
 .hint{margin:10px 2px 0;font-size:13px;opacity:.72;line-height:1.5}
 .ktv .doc{margin-top:30px}.ktv .doc ol{padding-inline-start:22px}.ktv .doc li{margin:4px 0}
 @media (max-width:760px){.ktv{padding:0 10px 30px}.wr{padding:12px 10px 12px;border-radius:20px}.hero .hin{padding:12px 14px 10px}.hero .hin p{font-size:14px;line-height:1.5}.hero h1{font-size:26px;margin:0 0 4px}
- .tb{gap:6px}.tb .sp{display:none}.exw{position:static}.pop{position:fixed;inset-inline:12px;top:auto;bottom:16px;min-width:0;padding:8px}.pop button{height:48px;font-size:16px}.pl{flex:1;justify-content:center;order:5}.sel{flex:1 1 140px}.sel.ts{flex:0 0 auto}.sel.ts select{padding:0 10px 0 26px}.sel select{width:100%;font-size:13px;padding:0 8px 0 26px}.sel svg{left:8px}.sw.acc button{width:34px}.sw button{padding:0 9px}.tb>.ic{width:42px}.sw button{font-size:14px!important}.keys,.keys .w{height:104px}.keys .b{height:64px}.kbn>button{width:28px}}
+ .tb{gap:6px}.tb .sp{display:none}.exw{position:static}.pop{position:fixed;inset-inline:12px;top:auto;bottom:16px;min-width:0;padding:8px}.pop button{height:48px;font-size:16px}.pl{flex:1;justify-content:center;order:5}.sw.hist,#fs{order:5}.sel{flex:1 1 140px}.sel.ts{flex:0 0 auto}.sel.ts select{padding:0 10px 0 26px}.sel select{width:100%;font-size:13px;padding:0 8px 0 26px}.sel svg{left:8px}.sw.acc button{width:34px}.sw button{padding:0 9px}.tb>.ic{width:42px}.sw button{font-size:14px!important}.keys,.keys .w{height:104px}.keys .b{height:64px}.kbn>button{width:28px}}
 </style></head><body>
 <header class="bar"><a class="brand" href="./"><img src="../../logo-clef.png" alt="" width="38" height="40"><span><b>רה דיאז</b><small>מדברים מוזיקה</small></span></a><nav><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg><span>משחק קריאת תווים</span></a><a href="tavim.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5H9V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>תווים לשירים</span></a><button type="button" class="gearB" id="gear" data-feature="settings" aria-label="הגדרות" title="הגדרות" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav></header>
 <section class="hero" aria-labelledby="pageTitle"><div class="hin"><div><h1 id="pageTitle">כותב תווים</h1>
@@ -88,10 +92,12 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
   <div class="sw acc" role="group" aria-label="חצי טון"><button type="button" data-semi="-1" aria-label="חצי טון למטה" title="חצי טון למטה">−</button><button type="button" data-semi="1" aria-label="חצי טון למעלה" title="חצי טון למעלה">+</button></div>
   <span class="sp"></span>
   <button type="button" class="ic" id="kb" aria-pressed="false" aria-label="מקלדת" title="מקלדת"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M7.5 5v8.5M12 5v8.5M16.5 5v8.5M7.5 13.5v5.5M12 13.5v5.5M16.5 13.5v5.5" /><path d="M6.3 5h2.4v8.5H6.3zM10.8 5h2.4v8.5h-2.4zM15.3 5h2.4v8.5h-2.4z" fill="currentColor" stroke="none"/></svg></button>
-  <button type="button" class="ic" id="undo" aria-label="מחיקת התו" title="מחיקת התו"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>
+  <button type="button" class="ic" id="del" aria-label="מחיקת התו הנבחר (או האחרון)" title="מחיקת התו"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10.2 11v5.5M13.8 11v5.5"/></svg></button>
   <span class="exw"><button type="button" class="ic" id="exp" aria-label="הדפסה ושמירה" title="הדפסה ושמירה" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>
    <span class="pop" id="expm" role="menu" hidden><button type="button" role="menuitem" data-x="print">הדפסה / PDF</button><button type="button" role="menuitem" data-x="xml">MusicXML</button><button type="button" role="menuitem" data-x="midi">MIDI</button></span></span>
   <button type="button" class="ic" id="clear" aria-label="דף חדש" title="דף חדש"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg></button>
+  <div class="sw hist" role="group" aria-label="היסטוריה"><button type="button" id="hb" aria-label="ביטול – צעד אחורה" title="צעד אחורה"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" id="hf" aria-label="ביצוע מחדש – צעד קדימה" title="צעד קדימה"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></div>
+  <button type="button" class="ic" id="fs" aria-pressed="false" aria-label="מסך מלא" title="מסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><g class="f1"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></g><g class="f2"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></g></svg></button>
   <button type="button" class="pl" id="play"><span class="i1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="i2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor"/></svg></span><span id="pll">השמעה</span></button>
  </div>
  <div class="sheet" id="sheet" role="img" aria-label="התווים שנכתבו"></div>
@@ -106,12 +112,13 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 <li>בוחרים משקל (4/4, 3/4 או 2/4), בוחרים ערך (שלם, חצי, רבע או שמינית), ולוחצים על החמשה במקום שבו התו צריך לשבת. אפשר גם לפתוח את המקלדת ולנגן את התווים.</li>
 <li>לוחצים במקום שבו התו צריך להיות, גם באמצע תיבה או בתיבה מאוחרת יותר: הרווח לפניו מתמלא בהפסקות. לחיצה על הפסקה כותבת עליה.</li>
 <li>להפסקה לוחצים על כפתור ההפסקה ואז על החמשה. אם תו מסומן, הוא הופך להפסקה.</li>
+<li>החצים המעוגלים מבטלים או מחזירים את הצעדים האחרונים (עד 20). כפתור הפח מוחק את התו הנבחר, או את האחרון. כפתור המסך המלא פורש את כותב התווים על כל המסך.</li>
 <li>הכפתורים − ו־+ מורידים או מעלים את התו בחצי טון (דיאז, במול או בקר). בחלק מהסולמות הם כבר בסימני הסולם.</li>
 <li>לחיצה כפולה על תו מקצרת אותו בחצי (שמינית חוזרת לרבע). תו ארוך שלא נכנס עד סוף התיבה ממשיך בתיבה הבאה עם קשת.</li>
 <li>לוחצים על השמעה כדי לשמוע את מה שנכתב.</li>
 </ol>
 <h2>קיצורים במקלדת המחשב</h2>
-<p>האותיות C עד B כותבות את התו הקרוב לתו הקודם · 1 שלם, 2 חצי, 4 רבע, 8 שמינית, 0 הפסקה · החצים למעלה ולמטה מזיזים את התו הנבחר, ועם Ctrl באוקטבה · − ו־+ חצי טון · Backspace מוחק · רווח משמיע.</p>
+<p>האותיות C עד B כותבות את התו הקרוב לתו הקודם · 1 שלם, 2 חצי, 4 רבע, 8 שמינית, 0 הפסקה · החצים למעלה ולמטה מזיזים את התו הנבחר, ועם Ctrl באוקטבה · − ו־+ חצי טון · Backspace מוחק · Ctrl+Z צעד אחורה, Ctrl+Y צעד קדימה (עד 20 צעדים) · רווח משמיע.</p>
 <p>התווים נשמרים בדפדפן שלכם עד שפותחים דף חדש. בכפתור ההורדה אפשר להדפיס או לשמור כ־PDF, ולהוריד קובץ MusicXML (נפתח ב־MuseScore, Sibelius, פינלה ותוכנות תווים אחרות) או MIDI.</p>
 </article>
 </main>
@@ -167,7 +174,14 @@ const ok=n=>n&&[4,2,1,.5].includes(n.dur)&&(n.r===1||(isFinite(n.d)&&[-1,0,1].in
 const isN=n=>n&&!n.r;   // a note, not a rest
 S.v=[0,1].map(k=>(S.v[k]||[]).filter(ok));if(!['g','f','p'].includes(S.clef))S.clef='g';if(![2,3,4].includes(S.ts))S.ts=4;
 let printing=false,restMode=false,sel=null,act=0,now=new Set(),lay=null,kbOct=0;  // sel = {s,i}; act = the staff new notes go to (piano)
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// undo / redo, 20 steps (Mali 16.12): every save() that changed the music (notes, clef, key, time) keeps the state before it
+const snap=()=>JSON.stringify({v:S.v,clef:S.clef,key:S.key,ts:S.ts});let past=[],fut=[],lastSnap=null;
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const save=()=>{const c=snap();if(lastSnap!==null&&c!==lastSnap){past.push(lastSnap);if(past.length>20)past.shift();fut=[]}lastSnap=c;store();hist()};
+function hist(){const b=$('#hb'),f=$('#hf');if(b)b.disabled=!past.length;if(f)f.disabled=!fut.length}
+function travel(back){const from=back?past:fut,to=back?fut:past;if(!from.length)return;if(W.classList.contains('playing'))stop();
+ to.push(lastSnap);lastSnap=from.pop();const o=JSON.parse(lastSnap);S.v=o.v;S.ts=o.ts;S.key=o.key;sel=null;
+ $('#ts').value=String(S.ts);$('#key').value=String(S.key);setClef(o.clef,false);store();hist();draw()}
 const GRAND=()=>S.clef==='p';
 const staves=()=>GRAND()?[{c:'g',k:0},{c:'f',k:1}]:[{c:S.clef,k:0}];
 const keyAlt=l=>S.key>0?(SHO.slice(0,S.key).includes(l)?1:0):S.key<0?(FLO.slice(0,-S.key).includes(l)?-1:0):0;
@@ -259,7 +273,7 @@ function draw(){
  o+='<g id="ghost"></g>';
  SH.innerHTML=`<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" aria-hidden="true">${o}</svg>`;
  const cnt=S.v[0].length+S.v[1].length;SH.setAttribute('aria-label',cnt?`התווים שנכתבו: ${cnt} תווים`:'דף ריק');
- $('#undo').disabled=!cnt;
+ $('#del').disabled=!cnt;
 }
 
 // ---------- editing ----------
@@ -368,6 +382,7 @@ SH.addEventListener('click',e=>{const n=e.target.closest('.n');
 // ---------- computer keyboard ----------
 document.addEventListener('keydown',e=>{
  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.altKey)return;
+ if((e.ctrlKey||e.metaKey)&&(e.code==='KeyZ'||e.code==='KeyY')){e.preventDefault();travel(e.code==='KeyZ'&&!e.shiftKey);return}
  const L={KeyC:0,KeyD:1,KeyE:2,KeyF:3,KeyG:4,KeyA:5,KeyB:6}[e.code],c=e.ctrlKey||e.metaKey;
  if(L!=null&&!c){e.preventDefault();add(sel?sel.s:act,near(L));return}
  if(e.code==='Digit4'||e.code==='Numpad4'){setDur(1);return}
@@ -401,7 +416,14 @@ $('#key').value=String(S.key);$('#key').onchange=()=>{S.key=+$('#key').value;S.v
 function setRest(v){restMode=v;$('#rest').setAttribute('aria-pressed',v);
  if(v&&sel){const n=S.v[sel.s][sel.i];if(isN(n)){S.v[sel.s][sel.i]={r:1,dur:n.dur};save();draw()}}}   // a chosen note becomes a rest
 $('#rest').onclick=()=>setRest(!restMode);
-$('#play').onclick=play;$('#undo').onclick=del;
+// full screen (Mali 16.12): the writer fills the screen (a CSS layer, so it works on an iPhone too) + the browser's full screen where it exists
+function setFs(v){W.classList.toggle('fs',v);document.documentElement.classList.toggle('kfs',v);$('#fs').setAttribute('aria-pressed',v);$('#fs').setAttribute('aria-label',v?'יציאה ממסך מלא':'מסך מלא');
+ try{if(v&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});if(!v&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+ requestAnimationFrame(()=>{keys();draw()})}
+$('#fs').onclick=()=>setFs(!W.classList.contains('fs'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&W.classList.contains('fs'))setFs(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&W.classList.contains('fs')&&EM.hidden&&!sel)setFs(false)});
+$('#play').onclick=play;$('#del').onclick=del;$('#hb').onclick=()=>travel(true);$('#hf').onclick=()=>travel(false);
 $('#clear').onclick=()=>{if(!S.v[0].length&&!S.v[1].length)return;if(W.classList.contains('playing'))stop();S.v=[[],[]];sel=null;act=0;save();draw()};
 document.addEventListener('pointerdown',()=>{if(!ac)audio()},{once:true,capture:true});   // start loading the piano at the first touch
 
