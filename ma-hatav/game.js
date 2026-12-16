@@ -309,7 +309,7 @@ SONGS.forEach(s=>s.notes=s.n.split(',').map(x=>{const t=x.trim().split(' '),MK=[
 // |: = a repeat starts at this note's bar, :| = repeat back after this note, [1 / [2 = this note opens the 1st / 2nd ending (Mali, 9.12)
 // beam groups: eighths and sixteenths that sit inside the same beat are joined (in 6/8, 3/8, 9/8, 12/8 a beat = dotted quarter, so eighths go in threes)
 let grpId=0;
-SONGS.forEach(s=>{let pos=0,cur=null;const[mn,md]=s.m.split('/').map(Number),U=md===8&&mn%3===0?1.5:1;const close=()=>{if(cur&&cur.length>1){const id=++grpId,up=cur.reduce((a,n)=>a+n.d,0)/cur.length<6;cur.forEach(n=>{n.grp=id;n.up=up})}cur=null};
+SONGS.forEach(s=>{let pos=-(s.pk||0),cur=null;const[mn,md]=s.m.split('/').map(Number),U=md===8&&mn%3===0?1.5:1;const close=()=>{if(cur&&cur.length>1){const id=++grpId,up=cur.reduce((a,n)=>a+n.d,0)/cur.length<6;cur.forEach(n=>{n.grp=id;n.up=up})}cur=null};
   s.notes.forEach(n=>{const beat=Math.floor((pos+1e-6)/U),inBeat=n.b<U&&Math.floor((pos+n.b-1e-6)/U)===beat;
     if(inBeat){if(cur&&cur.beat===beat)cur.push(n);else{close();cur=[n];cur.beat=beat}}else close();pos+=n.b;if(n.r)close();pos+=n.r});close()});
 // bar lines: a note that starts a new bar gets one before it; the last note gets the closing double line
@@ -323,9 +323,9 @@ const onBar=(s,pos)=>{if(s.mc)return pos>1e-6&&barMap(s).at.some(b=>Math.abs(b-p
 SONGS.forEach(s=>{let pos=0,carry=false;s.notes.forEach((n,i)=>{n.bar=carry||onBar(s,pos);if(s.mc&&n.bar)n.ts=barMap(s).ts[pos.toFixed(3)]||null;n.rnext=carry=!!n.r&&onBar(s,pos+n.b);pos+=n.b+n.r});s.notes[s.notes.length-1].fin=true});
 // chords (Mali 16.12, first try on one song): songs.js ch:'| C | G7 | … | C G7@2 | C' = one group per bar (the pickup bar counts, '' = none),
 // a chord sits on the note that starts at its beat (@2 = two beats into the bar). n.ch = {l: letter step 0-6 (C=0), a: ♯/♭, q: the rest of the name ('7', 'm' …)}
-SONGS.forEach(s=>{if(!s.ch)return;const bs=[];let pos=0,bp=0;s.notes.forEach(n=>{if(n.bar||!bs.length){bs.push([]);bp=pos}bs[bs.length-1].push({n,at:pos-bp});pos+=n.b+n.r});
+SONGS.forEach(s=>{if(!s.ch)return;const bs=[];let pos=0,bp=0,prev=null;s.notes.forEach(n=>{if(n.bar||!bs.length){bs.push([]);bp=pos-(prev&&prev.rnext?prev.r:0)}bs[bs.length-1].push({n,at:pos-bp});pos+=n.b+n.r;prev=n});   // a bar that opens with a rest (the rest belongs to the note before it) starts at that rest
   s.ch.split('|').forEach((g,i)=>{const bar=bs[i];if(!bar)return;g.trim().split(/\s+/).filter(Boolean).forEach(c=>{const[nm,at]=c.split('@'),m=/^([A-G])([#b]?)(.*)$/.exec(nm),w=+(at||0),hit=bar.find(x=>x.at>=w-1e-6);
-    if(m&&hit)hit.n.ch={l:LET[m[1]],a:m[2]==='#'?1:m[2]==='b'?-1:0,q:m[3]}})})});
+    if(m&&hit){hit.n.ch={l:LET[m[1]],a:m[2]==='#'?1:m[2]==='b'?-1:0,q:m[3]};if(hit===bar[0]&&hit.at>w+1e-6)hit.n.chpre=hit.at-w}})})});   // chpre: the chord starts on the bar's opening rest, that many beats before its note (Mali 16.12: on the beat)
 const chName=c=>'CDEFGAB'[c.l]+(c.a>0?'♯':c.a<0?'♭':'')+c.q;
 // the chord's notes for listening (Mali 16.12: the player should play the chords): a bass note E2–E♭3 + the chord close together in E3–E♭4, under the melody
 const chTones=c=>{const r=mod(OFF[c.l]+c.a,12),q=c.q,mi=/^m(?!aj)/.test(q),dim=/dim|°/.test(q),iv=[0,mi||dim?3:4,dim?6:/aug|\+/.test(q)?8:7];if(/7/.test(q))iv.push(/maj7/.test(q)?11:dim?9:10);
@@ -790,8 +790,8 @@ function sheetSVG(s,per=4,W=520,tab=false,nn=false,chd=false){   // chd = draw t
     const last=si===sys.length-1||bs[bs.length-1].slice(-1)[0].sec&&!bs[bs.length-1].slice(-1)[0].sec2,lastN=bs[bs.length-1].slice(-1)[0],need=bs.reduce((a,b)=>a+b.reduce((c,n,i)=>c+nw(n)+(i>0&&n.rs?14:0)+(n.rep&&i<b.length-1?11:0),0)+(b[0].ts?TSW:0)+(b[0].sa!=null?AW:0)+(b[b.length-1].rep?10:0)+b.reduce((c,n,i)=>c+(i&&n.sa!=null&&roomy(b[i-1])?DA:0),0),0)+bs.length*10+(carry?26:0)-(lastN.rnext?26:0);   // a rest that opens a bar is counted on the line it sits on
     const FX=bs.filter(b=>b[0].ts).length*TSW,room=x1-x0-head-8-bs.filter(b=>b[0].rs).length*18,k=last&&need<room*.7?1.15:(room-FX)/(need-FX);   // a time signature inside the line keeps its full width (it was squeezed into the next note)   // a short last line keeps natural spacing
     let x=x0+head;const placed=[],bl=[],rests=[],rp=[];
-    const vx=[];bs.forEach(bar=>{x+=5*k;if(bar[0].rs){rp.push([x-3*k,1]);x+=18}const bx0=x-5*k;if(bar[0].ts){tsig(bar[0].ts,x+TSW/2-7);x+=TSW}if(bar[0].sa!=null)x+=AW;if(carry){const r=26*k;rests.push([x+r*.45,carry.r]);x+=r;carry=null}
-      let pd=false;bar.forEach((n,ni)=>{if(ni>0&&n.rs){if(bar[ni-1].rep){rp.push([x-3.5,1]);x+=12}else{rp.push([x,1]);x+=18}}if(pd&&n.sa!=null)x+=DA;pd=roomy(n);const w=(nw(n)-(n.rnext?26:0))*k,r=n.r&&!n.rnext?26*k:0;placed.push({n,x:x+(w-r)*.35+(n.sa!=null?5*k:0)+(n.gr?9*k:0),y:yD(n.d),rx:r?x+w-r*.55:0,xe:x+w});if(n.rnext)carry=n;x+=w;if(n.rep&&ni<bar.length-1){x+=8*k;bl.push([x-5,1.4]);bl.push([x+.5,5]);rp.push([x-10,-1]);x+=2.5}});x+=5*k;
+    const vx=[];bs.forEach(bar=>{x+=5*k;if(bar[0].rs){rp.push([x-3*k,1]);x+=18}const bx0=x-5*k;if(bar[0].ts){tsig(bar[0].ts,x+TSW/2-7);x+=TSW}if(bar[0].sa!=null)x+=AW;let crx=0;if(carry){const r=26*k;crx=x+r*.45;rests.push([crx,carry.r]);x+=r;carry=null}
+      let pd=false;bar.forEach((n,ni)=>{if(ni>0&&n.rs){if(bar[ni-1].rep){rp.push([x-3.5,1]);x+=12}else{rp.push([x,1]);x+=18}}if(pd&&n.sa!=null)x+=DA;pd=roomy(n);const w=(nw(n)-(n.rnext?26:0))*k,r=n.r&&!n.rnext?26*k:0;placed.push({n,cx:ni===0&&n.chpre&&crx?crx:0,x:x+(w-r)*.35+(n.sa!=null?5*k:0)+(n.gr?9*k:0),y:yD(n.d),rx:r?x+w-r*.55:0,xe:x+w});if(n.rnext)carry=n;x+=w;if(n.rep&&ni<bar.length-1){x+=8*k;bl.push([x-5,1.4]);bl.push([x+.5,5]);rp.push([x-10,-1]);x+=2.5}});x+=5*k;
       if(bar.vol)vx.push([bar,bx0,x]);if(bar[bar.length-1].rep){x+=8*k;bl.push([x-5,1.4]);bl.push([x+.5,5]);rp.push([x-10,-1]);x+=2.5}else if(bar[bar.length-1].fin){bl.push([x-5,1.4]);bl.push([x+.5,5]);x+=2.5}else if(bar[bar.length-1].sec){bl.push([x-3.5,1.3]);bl.push([x,1.3])}else bl.push([x,1.4])});
     barNo+=bs.length;
     if(tab){   // guitar tab: 6 lines (high E on top), a fret number on the string for each note, first position
@@ -823,8 +823,8 @@ function sheetSVG(s,per=4,W=520,tab=false,nn=false,chd=false){   // chd = draw t
     // rests
     [...placed.filter(p=>p.rx).map(p=>[p.rx,p.n.r]),...rests].forEach(([rx,r])=>r>=1?gl('restQuarter',rx-6.7,yD(6)):gl('rest8',rx-6.2,yD(6)));
     // chord names above the staff (Mali 16.12): one height for the whole line, clear of high notes and of 1st/2nd ending brackets
-    if(chd&&placed.some(p=>p.n.ch)){const hi=placed.reduce((m,p)=>Math.min(m,p.y-((p.n.grp?p.n.up:p.n.d<6)?34:8)),y0),yc=Math.max(13,Math.min(y0-(vx.length?24:12),hi-6));
-      placed.filter(p=>p.n.ch).forEach(p=>{o+=`<text class="chd" x="${f(p.x-4)}" y="${f(yc)}" font-size="14" font-weight="700" direction="ltr" fill="${INK}" font-family="Rubik,system-ui,sans-serif">${chName(p.n.ch)}</text>`})}
+    if(chd&&placed.some(p=>p.n.ch)){const hi=placed.reduce((m,p)=>Math.min(m,p.y-((p.n.grp?p.n.up:p.n.d<6)?34:8)),y0),yc=Math.max(19,Math.min(y0-(vx.length?24:12),hi-6));   // 19: the line's svg starts at y=6, so a name over A5 isn't cut off
+      placed.filter(p=>p.n.ch).forEach(p=>{o+=`<text class="chd" x="${f((p.cx||p.x)-4)}" y="${f(yc)}" font-size="14" font-weight="700" direction="ltr" fill="${INK}" font-family="Rubik,system-ui,sans-serif">${chName(p.n.ch)}</text>`})}
     // breath marks: a comma above the staff, just before the next note
     placed.filter(p=>p.n.br).forEach(p=>{o+=`<text class="br" x="${f(p.xe-7)}" y="${f(y0-7)}" font-size="26" font-weight="700" text-anchor="middle" fill="${INK}" font-family="Georgia,'Times New Roman',serif">,</text>`});
     // fermata: an arc with a dot above the note
@@ -854,7 +854,7 @@ function sheetSVG(s,per=4,W=520,tab=false,nn=false,chd=false){   // chd = draw t
       gl(hk,hx,y,col,'nh');
       if(dot)gl('dot',hx+hw+3,y-(n.d%2?0:S/2));
       if(n.sa!=null){const ak=n.sa<0?'flat':n.sa>0?'sharp':'natural';gl(ak,hx-gw(ak)-2.5,y)}
-      o+=`<text class="nn" x="${f(x)}" y="${yb+28}" font-size="10.5" font-weight="700" text-anchor="middle" fill="${col}">${nm(n)}</text>`;
+      o+=`<text class="nn" x="${f(x)}" y="${f(Math.max(yb+28,yD(n.d)+16))}" font-size="10.5" font-weight="700" text-anchor="middle" fill="${col}">${nm(n)}</text>`;
       if(base>=4)return;
       if(n.grp){(groups[n.grp]=groups[n.grp]||[]).push({...p,hx,hw,base});return}
       const up=n.d<6,sx=up?hx+hw-.6:hx+.6,ey=up?y-35:y+35;ln(sx,up?y-1.7:y+1.7,sx,ey,1.2);
