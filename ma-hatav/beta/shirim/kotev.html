@@ -90,6 +90,7 @@ html.kfs,html.kfs body{overflow:hidden}
 <main class="ktv">
 <section class="wr" id="wr" aria-label="כותב התווים">
  <div class="tb">
+  <div class="pv" id="pv" hidden></div>   <!-- the veil sits inside the sticky toolbar, so the menus (same stacking layer) stay above it -->
   <div class="sw" role="group" aria-label="מפתח"><button type="button" data-clef="g" aria-pressed="true">מפתח סול</button><button type="button" data-clef="f" aria-pressed="false">מפתח פה</button><button type="button" data-clef="p" aria-pressed="false">פסנתר</button></div>
   <label class="sel ts"><span class="vh">משקל</span><select id="ts"><option value="4">4/4</option><option value="3">3/4</option><option value="2">2/4</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
   <label class="sel"><span class="vh">סולם</span><select id="key"><option value="0">דו מז&#x27;ור / לה מינור</option><option value="1">סול מז&#x27;ור / מי מינור</option><option value="2">רה מז&#x27;ור / סי מינור</option><option value="3">לה מז&#x27;ור / פה♯ מינור</option><option value="-1">פה מז&#x27;ור / רה מינור</option><option value="-2">סי♭ מז&#x27;ור / סול מינור</option><option value="-3">מי♭ מז&#x27;ור / דו מינור</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
@@ -109,7 +110,6 @@ html.kfs,html.kfs body{overflow:hidden}
  </div>
  <input class="ttl" id="ttl" type="text" maxlength="80" placeholder="שם היצירה" aria-label="שם היצירה" autocomplete="off">
  <div class="sheet" id="sheet" role="img" aria-label="התווים שנכתבו"></div>
- <div class="pv" id="pv" hidden></div>
  <div class="kbd" id="kbd" hidden><div class="kbn"><button type="button" id="kl" aria-label="אוקטבה נמוכה יותר"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="keys" id="keys"></div><button type="button" id="kr" aria-label="אוקטבה גבוהה יותר"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
  <p class="hint" id="hint">לחיצה על תו בוחרת אותו: אפשר להזיז אותו, לשנות בחצי טון או למחוק. לחיצה כפולה מקצרת אותו בחצי. כשתו מסומן, לחיצה על המקלדת משנה אותו לצליל שנלחץ.</p>
 </section>
