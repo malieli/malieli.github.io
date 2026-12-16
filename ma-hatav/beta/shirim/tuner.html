@@ -43,10 +43,10 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 
 .doc{line-height:1.7;font-size:17px;padding-bottom:34px}.doc>*{max-width:720px}.doc h2{font-size:21px;margin:26px 0 8px;display:block}.doc h2::before{display:none}.doc ul{padding-inline-start:22px;margin:0}.doc li{margin:4px 0}.doc a{color:#1a6f9a}
 
-.tun{max-width:980px;padding-top:0}.tnr [hidden],.sheet [hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tun{max-width:980px;padding-top:0}.tnr [hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hero .hin{max-width:980px;padding:18px 18px 16px}.hero .hin p{margin:0}.hero h1{margin:0 0 6px}
 .tnr{background:#fff;border-radius:26px;box-shadow:0 2px 18px #1f234012;padding:24px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 44px;align-items:center}.side{display:flex;flex-direction:column;gap:26px}
-.tnr button{font:inherit;color:inherit;cursor:pointer}.tnr button:focus-visible,.sheet button:focus-visible{outline:2px solid #2fa6d8;outline-offset:2px}
+.tnr button{font:inherit;color:inherit;cursor:pointer}.tnr button:focus-visible{outline:2px solid #2fa6d8;outline-offset:2px}
 .sw{display:flex;background:#f4f7fb;border-radius:13px;padding:4px;gap:4px}
 .sw button{flex:1;height:42px;border:0;border-radius:10px;background:transparent;font-weight:700!important;font-size:15px!important;display:flex;align-items:center;justify-content:center;gap:4px;transition:background .2s,color .2s}
 .sw button[aria-pressed=true]{background:#1f2340;color:#fff!important}.sw svg{width:17px;height:17px;opacity:.85}.sw #mc svg{display:none}#ms[aria-pressed=false] svg{display:none}
@@ -67,22 +67,21 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .strs button.done{border-color:#3fb37f;color:#1f8a5a}.strs button.cur{background:#1f2340;color:#fff;border-color:#1f2340}.strs button.lock{box-shadow:0 0 0 3px #ffc928}
 .hint{margin:8px 0 0;font-size:13px;opacity:.75;line-height:1.5;text-align:center}.hint.chr{font-size:14px;margin:0}
 .mic{height:52px;border-radius:26px;border:0!important;background:#ffc928;box-shadow:0 3px 0 #d9a514;font-weight:700!important;font-size:16px!important;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s}.mic:active{transform:translateY(2px);box-shadow:0 1px 0 #d9a514}.mic svg{width:19px;height:19px}
-.veil{position:fixed;inset:0;z-index:50;background:#1f234000;transition:background .22s}.veil.open{background:#1f234073}
-.sheet{position:absolute;top:0;bottom:0;left:0;width:min(340px,88vw);background:#fff;box-shadow:4px 0 30px #1f234030;padding:18px 18px 24px;overflow-y:auto;transform:translateX(-100%);transition:transform .22s cubic-bezier(.2,.7,.3,1);box-sizing:border-box}.veil.open .sheet{transform:none}
-.shh{display:flex;align-items:center;justify-content:space-between}.shh h2{margin:0;font-size:20px}.shx{border:0;background:none;font-size:28px!important;line-height:1;width:40px;height:40px;border-radius:10px;cursor:pointer;color:#1f2340}.shx:hover{background:#1f23400a}
-.sheet h3{font-size:14px;margin:18px 0 8px;opacity:.7}.ig{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
-.sheet button{font:inherit;color:#1f2340;cursor:pointer}.ig button,.seg button{text-align:start;border:1.5px solid #1f234022;background:#fff;border-radius:11px;padding:9px 11px;font-size:15px}
-.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{text-align:center}
-.ig button[aria-pressed=true],.seg button[aria-pressed=true]{background:#1f2340;color:#fff;border-color:#1f2340}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:12px}.lbl{font-weight:700;font-size:15px}.lbl output{font-variant-numeric:tabular-nums}
-.stepper{display:flex;gap:4px;direction:ltr}.stepper button{width:36px;height:36px;border-radius:11px;border:1.5px solid #1f234022;background:#fff;font-size:19px}
-.sheet .hint{text-align:start}
+.tnr,.side{position:relative}.veil{position:fixed;inset:0;z-index:40;background:#1f23401a}
+.pop{position:absolute;top:54px;inset-inline:0;z-index:41;background:#fff;border-radius:16px;box-shadow:0 10px 40px #1f234033,0 0 0 1px #1f234014;padding:8px;opacity:0;transform:translateY(-6px);transition:opacity .16s,transform .16s;max-height:max(300px,calc(100svh - 330px));overflow-y:auto}@media (min-width:761px){#plist button{height:36px!important}}.pop.open{opacity:1;transform:none}
+.pop .ph{font-size:13px;opacity:.65;padding:6px 10px 4px}
+#plist button{width:100%;display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:10px;padding:0 10px;height:44px;text-align:start;font-size:15px!important}
+#plist button:hover,#plist button:focus-visible{background:#f4f7fb}#plist .pn{flex:1;font-weight:600}#plist .pn small{font-weight:400;opacity:.75;font-size:13px}
+#plist .ps{font-size:13px;opacity:.6;letter-spacing:.06em;font-variant-numeric:tabular-nums}#plist .ck{width:18px;height:18px;flex:none;visibility:hidden;color:#1f8a5a}#plist [aria-selected=true] .ck{visibility:visible}#plist [aria-selected=true] .pn{color:#1f2340}
+.a4row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #1f234012;margin-top:6px;padding:10px 10px 4px;font-size:14px;font-weight:600}
+.stepper{display:flex;gap:4px;direction:ltr}.stepper button{width:34px;height:34px;border-radius:10px;border:1.5px solid #1f234022;background:#fff;font-size:18px!important}
+.mic{--lv:0;box-shadow:0 3px 0 #d9a514,0 0 0 calc(var(--lv)*7px) #ffc92866!important}.tnr:not(.on) .mic{--lv:0}
 .tun .doc{margin-top:30px}.tun .doc ol{padding-inline-start:22px}.tun .doc li{margin:4px 0}
-@media (max-width:760px){.side{display:contents}.sw{order:-1}.tnr{grid-template-columns:1fr;padding:14px 14px 16px;border-radius:20px;gap:10px}.tun{padding:0 10px 30px}
+@media (max-width:760px){.side{display:contents}.pop{top:62px;inset-inline:10px;max-height:calc(100svh - 170px)}.sw{order:-1}.tnr{grid-template-columns:1fr;padding:14px 14px 16px;border-radius:20px;gap:10px}.tun{padding:0 10px 30px}
  .hero .hin{padding:12px 14px 10px}.hero .hin p{font-size:14px;line-height:1.5}.hero h1{font-size:26px;margin:0 0 4px}
  .nn{font-size:56px}.nl{font-size:15px}.gauge{width:min(330px,100%,calc((100svh - 530px)*1.7))}.cents{font-size:20px}.st{font-size:15px}
  .strs button{height:54px}.ctl{gap:12px}.hint{margin-top:6px}}
-@media (prefers-reduced-motion:reduce){.gauge .needle,.sheet,.veil{transition:none}}
+@media (prefers-reduced-motion:reduce){.gauge .needle,.pop{transition:none}}
 </style></head><body>
 <header class="bar"><a class="brand" href="./"><img src="../../logo-clef.png" alt="" width="38" height="40"><span><b>רה דיאז</b><small>מדברים מוזיקה</small></span></a><nav><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg><span>משחק קריאת תווים</span></a><a href="tavim.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5H9V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>תווים לשירים</span></a><button type="button" class="gearB" id="gear" data-feature="settings" aria-label="הגדרות" title="הגדרות" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav></header>
 <section class="hero" aria-labelledby="pageTitle"><div class="hin"><div><h1 id="pageTitle">טיונר אונליין</h1>
@@ -102,8 +101,14 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
  </div>
  <div class="side">
  <div class="sw" role="group" aria-label="סוג הטיונר">
-  <button type="button" id="ms" aria-pressed="true" aria-haspopup="dialog"><span id="sname">גיטרה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" id="ms" aria-pressed="true" aria-haspopup="listbox" aria-expanded="false"><span id="sname">גיטרה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button type="button" id="mc" aria-pressed="false">כרומטי – כל כלי</button>
+ </div>
+ <div class="veil" id="veil" hidden></div>
+ <div class="pop" id="pop" hidden>
+  <div class="ph">בוחרים כלי מיתר</div>
+  <div id="plist" role="listbox" aria-label="כלי מיתר וכיוון"></div>
+  <div class="a4row"><span id="lA4">לה = <output id="a4">440</output> הרץ</span><div class="stepper" role="group" aria-labelledby="lA4"><button type="button" data-a="-1" aria-label="להנמיך את הלה">−</button><button type="button" data-a="1" aria-label="להגביה את הלה">+</button></div></div>
  </div>
  <div class="ctl">
   <div id="strw"><div class="strs" id="strs" role="group" aria-label="המיתרים, מהנמוך לגבוה"></div><p class="hint" id="strh"></p></div>
@@ -112,16 +117,10 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
  </div>
  </div>
 </section>
-<div class="veil" id="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
- <div class="shh"><h2 id="shT">כלי מיתר</h2><button type="button" class="shx" id="shx" aria-label="סגירה">×</button></div>
- <div class="ig" id="ilist"></div>
- <div id="tunw"><h3>כיוון</h3><div class="seg" id="tuns"></div></div>
- <h3>הגדרות</h3><div class="opt"><span class="lbl" id="lA4">לה = <output id="a4">440</output> הרץ</span><div class="stepper" role="group" aria-labelledby="lA4"><button type="button" data-a="-1" aria-label="להנמיך את הלה">−</button><button type="button" data-a="1" aria-label="להגביה את הלה">+</button></div></div>
- <p class="hint">רוב הכלים מכוונים ללה 440. משנים רק אם המורה או ההרכב מבקשים.</p></div></div>
 <article class="doc">
 <h2>איך מכוונים עם הטיונר</h2>
 <ol>
-<li>בוחרים גיטרה, או כרומטי לכל כלי אחר. לכלי מיתר אחר – גיטרה בס, יוקללי, כינור, ויולה, צ׳לו או מנדולינה – לוחצים על "גיטרה" ובוחרים.</li>
+<li>בוחרים גיטרה, או כרומטי לכל כלי אחר. לכלי מיתר אחר – גיטרה בס, יוקללי, כינור, ויולה, צ׳לו או מנדולינה – לוחצים על "גיטרה" ובוחרים מהרשימה.</li>
 <li>לוחצים על "התחלת הקשבה" ומאשרים לדפדפן להשתמש במיקרופון.</li>
 <li>מנגנים מיתר אחד ונותנים לו להישמע. הטיונר מזהה לבד איזה מיתר מנגנים.</li>
 <li>המחוג מראה אם הצליל נמוך או גבוה. כשהמחוג באמצע וכל הצבעים ירוקים, המיתר מכוון.</li>
@@ -201,7 +200,7 @@ if (typeof module !== 'undefined') module.exports = { tunerDetect, tunerMidi, tu
 // Online tuner page — UI (Mali 16.12, beta). dev/tuner.py inlines dev/tuner_engine.js + this file into beta/shirim/tuner.html.
 // Mali 16.12 (second look): the GAUGE design (direction A), clean like the first sketch: one switch strings | chromatic,
 // no transposing winds (players know their instrument). Strings = guitar by default; other string instruments and
-// tunings sit in a small sheet behind "גיטרה ▾", so the main screen stays light.
+// tunings sit in a list behind "גיטרה ▾", so the main screen stays light.
 (function(){
 const $=s=>document.querySelector(s),T=$('#tnr'),KEY='rediez-tuner';
 const PCN=['דו','דו♯','רה','מי♭','מי','פה','פה♯','סול','סול♯','לה','סי♭','סי'];
@@ -233,33 +232,35 @@ function play(m){audio();if(ac.state==='suspended')ac.resume();const f=tunerHz(m
  [[1,1],[2,.45],[3,.22],[4,.1]].forEach(([k,a])=>{const o=ac.createOscillator(),h=ac.createGain();h.gain.value=a/1.8;o.frequency.value=f*k;o.connect(h);h.connect(g);o.start(t);o.stop(t+d+.05)});
  deafTill=performance.now()+d*1000+150}   // don't measure our own tone
 // ---- listening ----
-let on=false,stream=null,an=null,buf=null,timer=0,floor=.003,lastHeard=0,shown=false,ema=null,lock=-1,okSince=0;
+let on=false,stream=null,an=null,buf=null,timer=0,floor=.0015,lastHeard=0,shown=false,ema=null,lock=-1,okSince=0;
 const SM=tunerSmoother(),done=new Set(),IDLE='לוחצים על המיקרופון ומנגנים',LISTEN='מנגנים צליל אחד, והטיונר מקשיב';
 async function start(){audio();if(ac.state==='suspended')ac.resume();
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('הדפדפן הזה לא מאפשר מיקרופון. אפשר לכוון לפי האוזן: לחיצה על מיתר משמיעה אותו.');return}
- try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}
  catch(e){say('בלי אישור למיקרופון הטיונר לא שומע. אפשר לאשר בהגדרות הדפדפן.');return}
  const src=ac.createMediaStreamSource(stream);an=ac.createAnalyser();an.fftSize=range()[0]<36?8192:4096;src.connect(an);buf=new Float32Array(an.fftSize);
- on=true;floor=.003;SM.reset();ema=null;T.classList.add('on');$('#micl').textContent='מקשיב… (לחיצה לעצירה)';if(!shown)say(LISTEN);wake(1);timer=setInterval(tick,40)}
+ on=true;floor=.0015;SM.reset();ema=null;T.classList.add('on');$('#micl').textContent='מקשיב… (לחיצה לעצירה)';if(!shown)say(LISTEN);wake(1);timer=setInterval(tick,40)}
 function stop(){on=false;clearInterval(timer);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;T.classList.remove('on','idle');$('#micl').textContent='התחלת הקשבה';wake(0);if(!shown)say(IDLE)}
 $('#mic').addEventListener('click',()=>on?stop():start());
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
 let wl=null;async function wake(x){try{if(x&&'wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}else if(!x&&wl){wl.release();wl=null}}catch(e){}}
 function tick(){if(!on)return;an.getFloatTimeDomainData(buf);let r=0;for(let i=0;i<buf.length;i++)r+=buf[i]*buf[i];r=Math.sqrt(r/buf.length);
- if(r<floor*2.5)floor+=(Math.max(.0015,r)-floor)*.05;   // learn the room's background noise while it is quiet
- const now=performance.now(),loud=r>Math.max(.006,floor*3);
+ if(r<floor*2)floor+=(Math.max(.0008,r)-floor)*.05;   // learn the room's background noise while it is quiet
+ const now=performance.now(),loud=r>Math.max(.0025,floor*2.2);   // 16.12 Mali: a voice wasn't heard — lower threshold + the phone's auto gain on
+ $('#mic').style.setProperty('--lv',Math.min(1,r*25).toFixed(2));   // the mic button glows with what it hears
  if(!loud||now<deafTill){if(now-lastHeard>1400&&shown)T.classList.add('idle');if(!loud)SM.reset();return}
- const [lo,hi]=range(),y=tunerDetect(buf,ac.sampleRate,tunerHz(lo,S.a4),tunerHz(hi,S.a4));if(!y||y.q<.6)return;
+ const [lo,hi]=range(),y=tunerDetect(buf,ac.sampleRate,tunerHz(lo,S.a4),tunerHz(hi,S.a4));if(!y||y.q<.5)return;
  const m=SM.push(tunerMidi(y.f,S.a4));lastHeard=now;T.classList.remove('idle');show(m)}
 // ---- what we show: strings = the nearest string (or the one tapped); chromatic = the nearest note ----
-function show(m){const s=strs();let k=-1,t=Math.round(m);
- if(s){k=lock;if(k<0){k=0;s.forEach((x,j)=>{if(Math.abs(m-x)<Math.abs(m-s[k]))k=j})}t=s[k]}
- const c=(m-t)*100;ema=ema===null||Math.abs(c-ema)>60?c:ema+(c-ema)*.35;shown=true;
+function show(m){const s=strs();let k=-1,t=Math.round(m),away=false;
+ if(s){k=lock;if(k<0){k=0;s.forEach((x,j)=>{if(Math.abs(m-x)<Math.abs(m-s[k]))k=j})}t=s[k];
+  if(lock<0&&Math.abs(m-t)>1){away=true;k=-1;t=Math.round(m)}}   // far from every string: show the note we hear (16.12 — a voice in guitar mode looked dead)
+ const c=(m-t)*100;ema=ema===null||Math.abs(c-ema)>60?c:ema+(c-ema)*.35;shown=true;if(away)T.classList.toggle('ok',false);
  const ce=Math.round(ema),ok=Math.abs(ce)<=4,far=Math.abs(ema)>100;
  $('#nn').textContent=nm(t);$('#nl').textContent=lt(t);
  $('#cn').textContent=(ce>0?'+':ce<0?'−':'')+Math.abs(ce);
  T.classList.toggle('ok',ok);
- say(far?'רחוק מהמיתר: שומעים '+nm(m)+' ('+lt(m)+')':ok?'מכוון':(ce<0?'נמוך':'גבוה')+(Math.abs(ce)<15?' מעט':'')+(s?(ce<0?' – להדק את המיתר':' – לשחרר את המיתר'):''));
+ say(away?(ok?'מכוון – אבל זה לא אחד המיתרים':'לא אחד המיתרים · '+(ce<0?'נמוך':'גבוה')+(Math.abs(ce)<15?' מעט':'')):far?'רחוק מהמיתר: שומעים '+nm(m)+' ('+lt(m)+')':ok?'מכוון':(ce<0?'נמוך':'גבוה')+(Math.abs(ce)<15?' מעט':'')+(s?(ce<0?' – להדק את המיתר':' – לשחרר את המיתר'):''));
  $('#needle').style.transform='rotate('+(Math.max(-50,Math.min(50,ema))*1.2).toFixed(1)+'deg)';
  if(k>=0){if(ok){if(!okSince)okSince=performance.now();if(performance.now()-okSince>600&&!done.has(k)){done.add(k);paintStrs()}}else okSince=0}
  document.querySelectorAll('#strs button').forEach((b,j)=>b.classList.toggle('cur',j===k))}
@@ -283,22 +284,20 @@ function paint(){const i=I(),t=i.tun[S.tun[i.id]||0];
  if(on&&an){const want=range()[0]<36?8192:4096;if(an.fftSize!==want){an.fftSize=want;buf=new Float32Array(want)}}}
 function reset(){lock=-1;done.clear();shown=false;ema=null;SM.reset();okSince=0;$('#nn').textContent='–';$('#nl').textContent='';$('#cn').textContent='';
  $('#needle').style.transform='rotate(0deg)';T.classList.remove('ok','idle');say(on?LISTEN:IDLE)}
-// ---- the switch: strings | chromatic. Tapping the strings side while it is on opens the sheet (other string instruments, tunings, A4) ----
-$('#ms').addEventListener('click',()=>{if(S.mode==='s'){openSheet();return}S.mode='s';save();reset();paint()});
-$('#mc').addEventListener('click',()=>{if(S.mode==='c')return;S.mode='c';save();reset();paint()});
-const V=$('#veil'),SH=$('#sheet');
-function paintSheet(){const i=I();
- $('#ilist').innerHTML=STR.map(x=>'<button type="button" data-i="'+x.id+'" aria-pressed="'+(x.id===S.str)+'">'+x.he+'</button>').join('');
- $('#tunw').hidden=i.tun.length<2;
- $('#tuns').innerHTML=i.tun.map((t,j)=>'<button type="button" data-t="'+j+'" aria-pressed="'+(j===(S.tun[i.id]||0))+'">'+t[0]+'</button>').join('')}
-function openSheet(){paintSheet();V.hidden=false;requestAnimationFrame(()=>V.classList.add('open'));(SH.querySelector('#ilist [aria-pressed=true]')||SH.querySelector('button')).focus()}
-function closeSheet(){V.classList.remove('open');setTimeout(()=>{V.hidden=true},220);$('#ms').focus()}
-$('#shx').addEventListener('click',closeSheet);
-V.addEventListener('click',e=>{if(e.target===V)closeSheet()});
-V.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-$('#ilist').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;S.str=b.dataset.i;save();reset();paint();paintSheet();
- if(I().tun.length<2)closeSheet();else (SH.querySelector('#tuns [aria-pressed=true]')||b).focus()});
-$('#tuns').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tun[S.str]=+b.dataset.t;save();reset();paint();closeSheet()});
+// ---- the switch: strings | chromatic. Tapping the strings side while it is on opens the chooser:
+// 16.12 Mali: the side sheet wasn't good → a list that drops under the switch, one row per instrument + tuning, its strings shown, one tap = chosen.
+$('#ms').addEventListener('click',()=>{if(S.mode==='s'){pop.hidden?openPop():closePop();return}S.mode='s';save();reset();paint()});
+$('#mc').addEventListener('click',()=>{closePop();if(S.mode==='c')return;S.mode='c';save();reset();paint()});
+const pop=$('#pop'),veil=$('#veil');
+const ROWS=[];STR.forEach(x=>x.tun.forEach((t,j)=>ROWS.push({id:x.id,j,he:x.he,tn:x.tun.length>1&&j>0?t[0]:'',s:t[1]})));
+function paintPop(){$('#plist').innerHTML=ROWS.map((r,n)=>{const cur=r.id===S.str&&r.j===(S.tun[r.id]||0);
+ return '<button type="button" role="option" aria-selected="'+cur+'" data-n="'+n+'"><span class="pn">'+r.he+(r.tn?' <small>'+r.tn+'</small>':'')+'</span><span class="ps" dir="ltr">'+r.s.map(m=>PCL[md(m,12)]).join(' ')+'</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'}).join('')}
+function openPop(){paintPop();pop.hidden=false;veil.hidden=false;$('#ms').setAttribute('aria-expanded','true');requestAnimationFrame(()=>pop.classList.add('open'));(pop.querySelector('[aria-selected=true]')||pop.querySelector('button')).focus()}
+function closePop(f){if(pop.hidden)return;pop.classList.remove('open');pop.hidden=true;veil.hidden=true;$('#ms').setAttribute('aria-expanded','false');if(f)$('#ms').focus()}
+veil.addEventListener('click',()=>closePop());
+pop.addEventListener('keydown',e=>{if(e.key==='Escape')closePop(1);
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){const b=[...pop.querySelectorAll('#plist button')],i=b.indexOf(document.activeElement);if(i>=0){e.preventDefault();b[Math.max(0,Math.min(b.length-1,i+(e.key==='ArrowDown'?1:-1)))].focus()}}});
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const r=ROWS[+b.dataset.n];S.str=r.id;S.tun[r.id]=r.j;save();reset();paint();closePop(1)});
 document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{S.a4=Math.max(430,Math.min(450,S.a4+(+b.dataset.a)));save();$('#a4').textContent=S.a4}));
 paint();reset();
 })();
