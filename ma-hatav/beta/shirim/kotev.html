@@ -47,7 +47,7 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .hero .hin{max-width:1080px;padding:18px 18px 16px}.hero .hin p{margin:0}.hero h1{margin:0 0 6px}
 .wr{background:#fff;border-radius:26px;box-shadow:0 2px 18px #1f234012;padding:18px 22px 16px}
 .wr button,.wr select{font:inherit;color:inherit;cursor:pointer}.wr button:focus-visible,.wr select:focus-visible{outline:2px solid #2fa6d8;outline-offset:2px}
-.tb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}.tb .sp{flex:1}
+.tb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 -8px 12px;padding:8px;position:sticky;top:var(--hb,61px);z-index:7;background:#fff;border-radius:0 0 14px 14px}.tb.stuck{box-shadow:0 8px 14px -10px #1f234033}.wr.fs .tb{top:-14px}   /* Mali 16.12: the toolbar stays on screen while writing */.tb .sp{flex:1}
 .sw{display:flex;background:#f4f7fb;border-radius:13px;padding:4px;gap:3px}
 .sw button{height:36px;border:0;border-radius:10px;background:transparent;font-weight:700!important;font-size:14.5px!important;padding:0 13px;transition:background .2s,color .2s;white-space:nowrap}
 .sw button[aria-pressed=true]{background:#1f2340;color:#fff!important}.sw .nt{padding:0;width:36px}.sw .nt svg{width:16px;height:27px;display:block;margin:auto}.sel.ts select{padding:0 12px 0 30px;font-variant-numeric:tabular-nums}.sw.acc button{padding:0;width:38px;font-size:20px!important;font-weight:500!important}
@@ -515,6 +515,9 @@ EM.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)retur
  if(x==='midi')download(midiFile(),fname()+'.mid','audio/midi')});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!EM.hidden)menu(false);if(!LM.hidden)libMenu(false)}});
 let preW='';addEventListener('beforeprint',()=>{preW=SH.style.width;SH.style.width='720px';printing=true;draw()});addEventListener('afterprint',()=>{SH.style.width=preW;printing=false;draw()});   // print only the bars that were written
+// sticky toolbar under the site's sticky header (its height differs on phones); a soft shadow once it sticks
+{const TB=document.querySelector('.tb'),HB=document.querySelector('header.bar');const hb=()=>{if(HB)document.documentElement.style.setProperty('--hb',HB.offsetHeight+'px')};hb();addEventListener('resize',hb);
+ addEventListener('scroll',()=>{TB.classList.toggle('stuck',TB.getBoundingClientRect().top<=(HB?HB.offsetHeight:0)+1)},{passive:true})}
 let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{keys();draw()})});
 setDur(S.dur);setClef(S.clef,false);setKb(!!S.kb);draw();
 })();
