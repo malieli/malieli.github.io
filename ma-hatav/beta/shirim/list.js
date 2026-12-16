@@ -19,21 +19,28 @@ async function client(){if(C)return C;await lib();C=C||window.supabase.createCli
 const hasSession=()=>{const s=J('ma-hatav-auth',null);return !!(s&&s.user&&s.user.email)};   // signed in with an e-mail (not only the anonymous hall-of-fame user)
 // ---- what is saved: a snapshot of this device, and how two snapshots join
 function snap(){const st=J('rediez-set-t',{}),set={};SET.forEach(k=>{const v=ls.get(k);if(v!==null&&!(k==='rediez-metro'&&!/^[01]$/.test(v)))set[k]={v,t:st[k]||0}});
-  return{v:1,game:J(GK,null),prof:J(GK+'-prof',null),opt:J(OK_,null),inst:ls.get(GK+'-inst'),set,mine:J('rediez-mine',{})}}
+  return{v:1,game:J(GK,null),prof:J(GK+'-prof',null),opt:J(OK_,null),inst:ls.get(GK+'-inst'),set,mine:J('rediez-mine',{}),kotev:J('rediez-kotev-lib',null)}}
 function mergeProf(a,b){if(!a)return b;if(!b)return a;const o={...a};
   ['rounds','best','streak','days','dayBest','perfect'].forEach(k=>o[k]=Math.max(+a[k]||0,+b[k]||0));
   o.since=Math.min(+a.since||Date.now(),+b.since||Date.now());o.got=[...new Set([...(a.got||[]),...(b.got||[])])];
   const h=new Map();[...(a.hist||[]),...(b.hist||[])].forEach(x=>h.set(x.t,x));o.hist=[...h.values()].sort((x,y)=>y.t-x.t).slice(0,30);
   const dv=d=>{const[y,m,x]=String(d||'').split('-').map(Number);return(y||0)*1e4+(m||0)*100+(x||0)},later=dv(b.day)>dv(a.day)?b:a;o.day=later.day;o.dayRun=later.dayRun;if(!o.name&&b.name)o.name=b.name;if(!o.av&&b.av)o.av=b.av;return o}
+// the notation writer's pieces (כותב תווים, Mali 16.12): joined by piece id, the newer copy wins; a deleted piece stays deleted (del = id → time)
+function mergeK(a,b){if(!a||!Array.isArray(a.items))return b&&Array.isArray(b.items)?b:a;if(!b||!Array.isArray(b.items))return a;
+  const del={...(b.del||{})};Object.entries(a.del||{}).forEach(([k,t])=>del[k]=Math.max(t,del[k]||0));
+  const m=new Map();[...b.items,...a.items].forEach(x=>{if(!x||!x.id)return;const y=m.get(x.id);if(!y||(x.t||0)>=(y.t||0))m.set(x.id,x)});
+  const items=[...m.values()].filter(x=>!(del[x.id]>=(x.t||0))).sort((x,y)=>(y.t||0)-(x.t||0));
+  return{cur:items.some(x=>x.id===a.cur)?a.cur:(items[0]||{}).id||'',items,del}}
 function merge(a,b){if(!b||b.v!==1)return a;const o={v:1};
   const n=g=>g&&typeof g.L==='number'?(+g.total||0):-1;o.game=n(b.game)>n(a.game)?b.game:a.game;
   o.prof=mergeProf(a.prof,b.prof);const fromB=o.game===b.game&&b.game!==a.game;o.opt=fromB?b.opt||a.opt:a.opt||b.opt;o.inst=a.inst||b.inst;
   o.set={...(b.set||{})};Object.entries(a.set||{}).forEach(([k,x])=>{if(!o.set[k]||(x.t||0)>=(o.set[k].t||0))o.set[k]=x});
   o.mine={...(b.mine||{})};Object.entries(a.mine||{}).forEach(([id,x])=>{const y=o.mine[id];o.mine[id]=!y?x:{t:Math.max(x.t||0,y.t||0),at:Math.max(x.at||0,y.at||0),...((x.l||y.l)?{l:1}:{}),...((x.p||y.p)?{p:1}:{})}});
+  o.kotev=mergeK(a.kotev,b.kotev);
   return o}
 function apply(o){const w=(k,v)=>ls.set(k,v==null?null:JSON.stringify(v));
   if(o.game)w(GK,o.game);if(o.prof)w(GK+'-prof',o.prof);if(o.opt)w(OK_,o.opt);if(o.inst)ls.set(GK+'-inst',o.inst);
-  const st=J('rediez-set-t',{});Object.entries(o.set||{}).forEach(([k,x])=>{if(SET.includes(k)&&!(k==='rediez-metro'&&!/^[01]$/.test(x.v))){ls.set(k,x.v);st[k]=x.t||0}});w('rediez-set-t',st);w('rediez-mine',o.mine||{})}
+  const st=J('rediez-set-t',{});Object.entries(o.set||{}).forEach(([k,x])=>{if(SET.includes(k)&&!(k==='rediez-metro'&&!/^[01]$/.test(x.v))){ls.set(k,x.v);st[k]=x.t||0}});w('rediez-set-t',st);w('rediez-mine',o.mine||{});if(o.kotev)w('rediez-kotev-lib',o.kotev)}
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 // ---- pull, join, write here, push back
 async function sync(why){if(!ON||busy)return false;busy=true;try{const c=await client(),{data:{session}}=await c.auth.getSession();if(!session||!session.user.email)return false;
