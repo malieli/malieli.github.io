@@ -59,7 +59,7 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .pl:active{transform:translateY(2px);box-shadow:0 1px 0 #d9a514}.pl svg{width:18px;height:18px;display:block}.pl .i2,.wr.playing .pl .i1{display:none}.wr.playing .pl .i2{display:block}
 .sheet{direction:ltr;border-radius:14px;background:#fbfcfe;border:1px solid #1f234012;min-height:160px;touch-action:manipulation;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .sheet svg{display:block}.sheet .n{cursor:pointer}.sheet .sel path,.sheet .sel line{fill:#2f7fd0;stroke:#2f7fd0}.sheet .now path,.sheet .now line{fill:#d9a514;stroke:#d9a514}
-.kbd{margin-top:12px}.kbn{display:flex;gap:6px;align-items:stretch;direction:ltr}
+.kbd{margin-top:12px;position:sticky;bottom:0;z-index:6;background:#fff;padding:8px 0 max(8px,env(safe-area-inset-bottom));box-shadow:0 -10px 14px -10px #1f234022}   /* Mali 16.12: the keyboard stays stuck to the bottom of the screen while the sheet scrolls */.kbn{display:flex;gap:6px;align-items:stretch;direction:ltr}
 .kbn>button{width:34px;border-radius:10px;border:1.5px solid #1f234022;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;padding:0}.kbn>button svg{width:18px;height:18px}
 .keys{position:relative;flex:1;height:118px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .keys .w{position:absolute;top:0;height:118px;border:1px solid #c9cfda;border-radius:0 0 7px 7px;background:#fff;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:11.5px;color:#1f234099}
