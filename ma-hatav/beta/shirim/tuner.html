@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>טיונר אונליין – טיונר לגיטרה, יוקללי, כינור וכל כלי</title>
-<meta name="description" content="טיונר אונליין חינמי דרך המיקרופון: לגיטרה, גיטרה בס, יוקללי, כינור, ויולה וצ׳לו, ומצב כרומטי לכל כלי. מכוונים לפי המחוג או לפי האוזן.">
+<title>טיונר אונליין – כיוון גיטרה וכלי נגינה בחינם</title>
+<meta name="description" content="טיונר אונליין חינמי לכיוון גיטרה, יוקללי, כינור וכלי נגינה נוספים באמצעות המיקרופון. כיוון ישירות מהדפדפן, ללא הורדה או התקנה.">
 <link rel="canonical" href="https://rediez.co.il/ma-hatav/shirim/tuner.html">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-clef-32.png"><link rel="apple-touch-icon" href="../../apple-touch-icon-clef.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -75,7 +75,7 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 #plist button:hover,#plist button:focus-visible{background:#f4f7fb}#plist .pn{flex:1;font-weight:600}#plist .pn small{font-weight:400;opacity:.75;font-size:13px}
 #plist .ps{font-size:13px;opacity:.6;letter-spacing:.06em;font-variant-numeric:tabular-nums}#plist .ck{width:18px;height:18px;flex:none;visibility:hidden;color:#1f8a5a}#plist [aria-selected=true] .ck{visibility:visible}#plist [aria-selected=true] .pn{color:#1f2340}
 .stepper{display:flex;gap:4px;direction:ltr}.stepper button{font:inherit;color:#1f2340;cursor:pointer;width:34px;height:34px;border-radius:10px;border:1.5px solid #1f234022;background:#fff;font-size:18px}.stepper button:focus-visible{outline:2px solid #2fa6d8;outline-offset:2px}
-.a4bar{margin:14px 4px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}.a4c{display:flex;align-items:center;gap:12px}.a4bar .lbl{font-size:14px;font-weight:600}.a4bar .lbl output{font-variant-numeric:tabular-nums}.a4bar p{margin:0;font-size:13px;opacity:.72;flex:1;min-width:240px;line-height:1.5}
+.a4bar{border-top:1px solid #1f234012;padding-top:12px;display:flex;flex-direction:column;gap:4px}.a4c{display:flex;align-items:center;justify-content:space-between;gap:12px}.a4bar .lbl{font-size:14px;font-weight:600}.a4bar .lbl output{font-variant-numeric:tabular-nums}.a4bar p{margin:0;font-size:12.5px;opacity:.72;line-height:1.5}
 .mic{--lv:0;box-shadow:0 3px 0 #d9a514,0 0 0 calc(var(--lv)*7px) #ffc92866!important}.tnr:not(.on) .mic{--lv:0}
 .tun .doc{margin-top:30px}.tun .doc ol{padding-inline-start:22px}.tun .doc li{margin:4px 0}
 @media (max-width:760px){.side{display:contents}.pop{top:62px;inset-inline:10px;max-height:calc(100svh - 170px)}.sw{order:-1}.tnr{grid-template-columns:1fr;padding:14px 14px 16px;border-radius:20px;gap:10px}.tun{padding:0 10px 30px}
@@ -87,52 +87,55 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 </style></head><body>
 <header class="bar"><a class="brand" href="./"><img src="../../logo-clef.png" alt="" width="38" height="40"><span><b>רה דיאז</b><small>מדברים מוזיקה</small></span></a><nav><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg><span>משחק קריאת תווים</span></a><a href="tavim.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5H9V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>תווים לשירים</span></a><button type="button" class="gearB" id="gear" data-feature="settings" aria-label="הגדרות" title="הגדרות" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav></header>
 <section class="hero" aria-labelledby="pageTitle"><div class="hin"><div><h1 id="pageTitle">טיונר אונליין</h1>
-<p>טיונר חינמי שעובד ישר מהדפדפן, דרך המיקרופון: לגיטרה, ליוקללי, לכינור ולכל כלי אחר.</p></div></div></section>
+<p>טיונר חינמי לכיוון כלי נגינה באמצעות המיקרופון, ישירות מהדפדפן וללא צורך בהתקנת תוכנה. מתאים לגיטרה, גיטרה בס, יוקללי, כינור, ויולה, צ׳לו, מנדולינה וכלי נגינה נוספים.</p></div></div></section>
 <main class="tun">
 <section class="tnr" id="tnr" aria-labelledby="pageTitle">
  <div class="disp">
   <div class="nn" id="nn">–</div>
   <div class="nl" id="nl" dir="ltr"></div>
-  <svg class="gauge" viewBox="0 0 320 190" role="img" aria-label="מחוג הכיוון: באמצע = מכוון, שמאלה = נמוך, ימינה = גבוה">
+  <svg class="gauge" viewBox="0 0 320 190" role="img" aria-label="מחוג הכיוון: שמאלה – הצליל נמוך מדי, במרכז – הצליל מכוון, ימינה – הצליל גבוה מדי">
    <path id="track" class="track" d=""/><path id="green" class="green" d=""/><g id="ticks" class="ticks"></g>
    <text x="24" y="186" class="sym">♭</text><text x="288" y="186" class="sym">♯</text>
    <g id="needle" class="needle"><line x1="160" y1="175" x2="160" y2="48"/></g><circle cx="160" cy="175" r="9" class="hub"/>
   </svg>
   <div class="cents"><span id="cn" dir="ltr"></span> <small>סנט</small></div>
-  <p class="st" id="st" aria-live="polite">לוחצים על המיקרופון ומנגנים</p>
+  <p class="st" id="st" aria-live="polite">מפעילים את המיקרופון ומתחילים לנגן</p>
  </div>
  <div class="side">
  <div class="sw" role="group" aria-label="סוג הטיונר">
   <button type="button" id="ms" aria-pressed="true" aria-haspopup="listbox" aria-expanded="false"><span id="sname">גיטרה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <button type="button" id="mc" aria-pressed="false">כרומטי – כל כלי</button>
+  <button type="button" id="mc" aria-pressed="false">כרומטי – לכל כלי נגינה</button>
  </div>
  <div class="veil" id="veil" hidden></div>
  <div class="pop" id="pop" hidden>
-  <div class="ph">בוחרים כלי מיתר</div>
-  <div id="plist" role="listbox" aria-label="כלי מיתר וכיוון"></div>
+  <div class="ph">בחירת כלי נגינה</div>
+  <div id="plist" role="listbox" aria-label="בחירת כלי נגינה"></div>
  </div>
  <div class="ctl">
   <div class="zone"><div id="strw"><div class="strs" id="strs" role="group" aria-label="המיתרים, מהנמוך לגבוה"></div><p class="hint" id="strh"></p></div>
   <p class="hint chr" id="chrw" hidden>מנגנים או שרים צליל אחד, והטיונר מראה איזה תו זה ועד כמה הוא מדויק.</p></div>
-  <button type="button" class="mic" id="mic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micl">התחלת הקשבה</span></button>
+  <button type="button" class="mic" id="mic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micl">הפעלת הטיונר</span></button>
+  <div class="a4bar"><div class="a4c"><span class="lbl" id="lA4">תדר ייחוס – לה (A4): <output id="a4">440</output> הרץ</span><div class="stepper" role="group" aria-labelledby="lA4"><button type="button" data-a="-1" aria-label="להנמיך את תדר הייחוס">−</button><button type="button" data-a="1" aria-label="להגביה את תדר הייחוס">+</button></div></div>
+  <p>תדר הכיוון המקובל הוא 440 הרץ לצליל לה שמעל דו האמצעי. ניתן לשנות את התדר בהתאם לצורך, למשל בעת נגינה בהרכב או עם כלי נגינה המכוון לתדר אחר.</p></div>
  </div>
  </div>
 </section>
-<div class="a4bar"><div class="a4c"><span class="lbl" id="lA4">כיוון לפי לה = <output id="a4">440</output> הרץ</span><div class="stepper" role="group" aria-labelledby="lA4"><button type="button" data-a="-1" aria-label="להנמיך את הלה">−</button><button type="button" data-a="1" aria-label="להגביה את הלה">+</button></div></div>
-<p>רוב הכלים מכוונים כך שהלה מעל דו האמצעי הוא 440 הרץ. משנים רק אם המורה או ההרכב מבקשים, למשל כדי לנגן יחד עם פסנתר שמכוון קצת אחרת.</p></div>
 <article class="doc">
-<h2>איך מכוונים עם הטיונר</h2>
+<h2>איך מכוונים כלי נגינה בעזרת הטיונר?</h2>
 <ol>
-<li>בוחרים גיטרה, או כרומטי לכל כלי אחר. לכלי מיתר אחר – גיטרה בס, יוקללי, כינור, ויולה, צ׳לו או מנדולינה – לוחצים על "גיטרה" ובוחרים מהרשימה.</li>
-<li>לוחצים על "התחלת הקשבה" ומאשרים לדפדפן להשתמש במיקרופון.</li>
-<li>מנגנים מיתר אחד ונותנים לו להישמע. הטיונר מזהה לבד איזה מיתר מנגנים.</li>
-<li>המחוג מראה אם הצליל נמוך או גבוה. כשהמחוג באמצע וכל הצבעים ירוקים, המיתר מכוון.</li>
+<li>בוחרים את כלי הנגינה הרצוי מהרשימה, או במצב כרומטי לכיוון כל כלי נגינה.</li>
+<li>לוחצים על "הפעלת הטיונר" ומאפשרים לדפדפן גישה למיקרופון.</li>
+<li>מנגנים צליל אחד בכל פעם ומאפשרים לו להדהד. הטיונר מזהה את גובה הצליל באופן אוטומטי.</li>
+<li>בודקים את מיקום המחוג ומכוונים את הכלי בהתאם. כשהמחוג במרכז והחיווי ירוק, הצליל מכוון.</li>
 </ol>
-<h2>כיוון לפי האוזן</h2>
-<p>אפשר לכוון גם בלי מיקרופון: לוחצים על מיתר, שומעים אותו, ומכוונים את הכלי עד שהשניים נשמעים אותו דבר. כשהצלילים קרובים אבל לא זהים, שומעים מעין "גלים", וככל שמתקרבים הגלים נעשים איטיים עד שהם נעלמים.</p>
-<h2>מה זה סנט</h2>
-<p>סנט הוא חלק מאה של חצי טון. סטייה של כמה סנטים כמעט לא שומעים, אבל כמה מיתרים שכל אחד מהם סוטה קצת יחד נשמעים מזייפים. לכן הטיונר מראה ירוק רק כשהצליל קרוב מאוד לתו.</p>
-<p>רוצים לתרגל אחרי הכיוון? יש <a href="metronom.html">מטרונום אונליין</a> ו<a href="./">תווים לשירים</a>.</p>
+<h2>כיוון לפי השמיעה</h2>
+<p>אפשר לכוון את כלי הנגינה גם ללא שימוש במיקרופון. לוחצים על המיתר הרצוי, מאזינים לצליל הייחוס ומכוונים את הכלי עד ששני הצלילים נשמעים זהים בגובהם.</p>
+<p>כאשר שני צלילים קרובים בגובהם אך אינם זהים, ניתן לשמוע מעין פעימות (שינויים מחזוריים בעוצמת הצליל). ככל שמתקרבים לכיוון מדויק, הפעימות נעשות איטיות עד שהן נעלמות.</p>
+<h2>מהו סנט (Cent)&rlm;?</h2>
+<p>סנט הוא יחידת מידה מוזיקלית למדידת ההפרש בין גובהם של שני צלילים. חצי טון בסולם המושווה שווה ל־100 סנטים, וטון שלם שווה ל־200 סנטים.</p>
+<p>סטייה של סנטים בודדים עשויה להיות קשה לזיהוי בשמיעה, אך כשמנגנים כמה צלילים יחד, הבדלים קטנים בכיוון עשויים להיות מורגשים. הטיונר מאפשר לזהות את הסטייה ולדייק את הכיוון.</p>
+<h2>הכלי מכוון? אפשר להתחיל לנגן</h2>
+<p>לתרגול קצב ונגינה תוכלו להיעזר גם ב<a href="metronom.html">מטרונום אונליין</a> וב<a href="./">מאגר התווים לשירים</a> של רה דיאז.</p>
 </article>
 </main>
 <footer><div class="fi"><nav class="fl" aria-label="קישורים"><a href="tavim.html">תווים לשירים</a><a href="../">משחק קריאת תווים</a><a href="contact.html" data-feature="contact">צור קשר</a><a href="blank.html" data-feature="blank">דפי תווים ריקים</a><a href="kriat-tavim.html" data-feature="learnlink">מדריך קריאת תווים</a><a href="halilit.html" data-feature="recorder">תווים לחלילית</a><a href="gitara.html" data-feature="guitar">טאבים לגיטרה</a><a href="metronom.html" data-feature="metrolink">מטרונום אונליין</a><a href="access.html">הצהרת נגישות</a><a href="terms.html" data-feature="legal">תקנון</a><a href="privacy.html" data-feature="legal">פרטיות</a></nav><p class="fc">© רה דיאז – מדברים מוזיקה · כל הזכויות שמורות</p></div></footer>
@@ -236,14 +239,14 @@ function play(m){audio();if(ac.state==='suspended')ac.resume();const f=tunerHz(m
  deafTill=performance.now()+d*1000+150}   // don't measure our own tone
 // ---- listening ----
 let on=false,stream=null,an=null,buf=null,timer=0,floor=.0015,lastHeard=0,shown=false,ema=null,lock=-1,okSince=0;
-const SM=tunerSmoother(),done=new Set(),IDLE='לוחצים על המיקרופון ומנגנים',LISTEN='מנגנים צליל אחד, והטיונר מקשיב';
+const SM=tunerSmoother(),done=new Set(),IDLE='מפעילים את המיקרופון ומתחילים לנגן',LISTEN='מנגנים צליל אחד, והטיונר מקשיב';
 async function start(){audio();if(ac.state==='suspended')ac.resume();
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('הדפדפן הזה לא מאפשר מיקרופון. אפשר לכוון לפי האוזן: לחיצה על מיתר משמיעה אותו.');return}
  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}
  catch(e){say('בלי אישור למיקרופון הטיונר לא שומע. אפשר לאשר בהגדרות הדפדפן.');return}
  const src=ac.createMediaStreamSource(stream);an=ac.createAnalyser();an.fftSize=range()[0]<36?8192:4096;src.connect(an);buf=new Float32Array(an.fftSize);
- on=true;floor=.0015;SM.reset();ema=null;T.classList.add('on');$('#micl').textContent='מקשיב… (לחיצה לעצירה)';if(!shown)say(LISTEN);wake(1);timer=setInterval(tick,40)}
-function stop(){on=false;clearInterval(timer);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;T.classList.remove('on','idle');$('#micl').textContent='התחלת הקשבה';wake(0);if(!shown)say(IDLE)}
+ on=true;floor=.0015;SM.reset();ema=null;T.classList.add('on');$('#micl').textContent='עצירת הטיונר';if(!shown)say(LISTEN);wake(1);timer=setInterval(tick,40)}
+function stop(){on=false;clearInterval(timer);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;T.classList.remove('on','idle');$('#micl').textContent='הפעלת הטיונר';wake(0);if(!shown)say(IDLE)}
 $('#mic').addEventListener('click',()=>on?stop():start());
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
 let wl=null;async function wake(x){try{if(x&&'wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}else if(!x&&wl){wl.release();wl=null}}catch(e){}}
@@ -279,7 +282,7 @@ function paintStrs(){const s=strs(),box=$('#strs');$('#strw').hidden=!s;$('#chrw
  box.style.setProperty('--n',s.length);
  box.innerHTML=s.map((x,j)=>'<button type="button" class="'+(done.has(j)?'done ':'')+(j===lock?'lock':'')+'" aria-pressed="'+(j===lock)+'"><b>'+PCL[md(x,12)]+'</b><small>'+nm(x)+'</small><span class="vh"> – מיתר '+lt(x)+(done.has(j)?', מכוון':'')+'</span></button>').join('');
  box.querySelectorAll('button').forEach((b,j)=>b.addEventListener('click',()=>{lock=lock===j?-1:j;play(s[j]);paintStrs()}));
- $('#strh').textContent=lock<0?'המיתר ששומעים נדלק לבד · לחיצה על מיתר משמיעה אותו':'הטיונר מכוון רק למיתר הזה · לחיצה נוספת מחזירה לזיהוי אוטומטי'}
+ $('#strh').textContent=lock<0?'הטיונר מזהה אוטומטית את המיתר המתנגן ומסמן אותו. לחיצה על אחד המיתרים משמיעה את צליל הייחוס שלו.':'הטיונר מכוון רק למיתר הזה. לחיצה נוספת מחזירה לזיהוי האוטומטי.'}
 function paint(){const i=I(),t=i.tun[S.tun[i.id]||0];
  $('#sname').textContent=i.he+(i.tun.length>1&&(S.tun[i.id]||0)>0?' · '+t[0]:'');
  $('#ms').setAttribute('aria-pressed',S.mode==='s');$('#mc').setAttribute('aria-pressed',S.mode==='c');
@@ -289,7 +292,7 @@ function reset(){lock=-1;done.clear();shown=false;ema=null;SM.reset();okSince=0;
  $('#needle').style.transform='rotate(0deg)';T.classList.remove('ok','idle');say(on?LISTEN:IDLE)}
 // ---- the switch: strings | chromatic. Tapping the strings side while it is on opens the chooser:
 // 16.12 Mali: the side sheet wasn't good → a list that drops under the switch, one row per instrument + tuning, its strings shown, one tap = chosen.
-// The A4 setting lives under the tuner (Mali: not inside the guitar list — it is for every mode).
+// The A4 setting sits inside the tuner card, under the start button (Mali 16.12: part of the tuner, not inside the guitar list).
 $('#ms').addEventListener('click',()=>{if(S.mode==='s'){pop.hidden?openPop():closePop();return}S.mode='s';save();reset();paint()});
 $('#mc').addEventListener('click',()=>{closePop();if(S.mode==='c')return;S.mode='c';save();reset();paint()});
 const pop=$('#pop'),veil=$('#veil');
