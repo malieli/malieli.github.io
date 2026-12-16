@@ -326,6 +326,9 @@ SONGS.forEach(s=>{if(!s.ch)return;const bs=[];let pos=0,bp=0;s.notes.forEach(n=>
   s.ch.split('|').forEach((g,i)=>{const bar=bs[i];if(!bar)return;g.trim().split(/\s+/).filter(Boolean).forEach(c=>{const[nm,at]=c.split('@'),m=/^([A-G])([#b]?)(.*)$/.exec(nm),w=+(at||0),hit=bar.find(x=>x.at>=w-1e-6);
     if(m&&hit)hit.n.ch={l:LET[m[1]],a:m[2]==='#'?1:m[2]==='b'?-1:0,q:m[3]}})})});
 const chName=c=>'CDEFGAB'[c.l]+(c.a>0?'♯':c.a<0?'♭':'')+c.q;
+// the chord's notes for listening (Mali 16.12: the player should play the chords): a bass note E2–E♭3 + the chord close together in E3–E♭4, under the melody
+const chTones=c=>{const r=mod(OFF[c.l]+c.a,12),q=c.q,mi=/^m(?!aj)/.test(q),dim=/dim|°/.test(q),iv=[0,mi||dim?3:4,dim?6:/aug|\+/.test(q)?8:7];if(/7/.test(q))iv.push(/maj7/.test(q)?11:dim?9:10);
+  return [r+36>=40?r+36:r+48,...iv.map(i=>{const v=48+mod(r+i,12);return v<52?v+12:v}).sort((x,y)=>x-y)]};
 // play order with the repeats: s.seq = indices of s.notes in the order they are played (only for a song with :|)
 SONGS.forEach(s=>{const N=s.notes;if(!N.some(n=>n.rep))return;const seq=[],done=new Set();let i=0,second=false,guard=0;
   const from=i=>{for(let j=i;j>=0;j--){if(N[j].rs)return j;if(j<i&&N[j].rep)return j+1}return 0};
@@ -740,7 +743,7 @@ function shorten0(s,mid){if(!s.sh)return s;const cut=shCut(s,mid&&s.sm?s.sm:s.sh
 if(LINKED>=0&&on('versions')&&['short','mid'].includes(new URLSearchParams(location.search).get('v')))SONGS[LINKED]=shorten(SONGS[LINKED],new URLSearchParams(location.search).get('v')==='mid')
 // the song pages generator (dev/song_pages.py) reads the songs and draws their sheets through this
 function simplify(s){const o=[];s.notes.forEach(n=>{if(!n.gr){o.push({...n,wd:false});return}const {gr,...m}=n;o.push({...m,d:gr.d,a:gr.a,b:.25,r:0,so:n.so,sc:false,st:false,tr:false,fe:false,wd:false,sec:false,sec2:false,fin:false,br:false,rep:false});o.push({...m,b:n.b-.25,bar:false,ts:null,so:false,wd:false})});const r={...s,notes:o};signs(r);return r}
-window.tavli={songs:SONGS,sheet:(s,per,W,tab,nn)=>sheetSVG(s,per,W,tab,nn,true),transpose:(s,k)=>transpose(s,k),shorten:(s,m)=>shorten(s,m)};
+window.tavli={songs:SONGS,sheet:(s,per,W,tab,nn)=>sheetSVG(s,per,W,tab,nn,true),chord:c=>chTones(c),transpose:(s,k)=>transpose(s,k),shorten:(s,m)=>shorten(s,m)};
 const SPB=$('sheetPrint'),SHB=$('sheetHear');
 const setHear=on=>{SHB.innerHTML=on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="currentColor"/></svg><span>עצירה</span>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.5" fill="currentColor"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.5" fill="currentColor"/></svg><span>האזנה</span>';SHB.setAttribute('aria-label',on?'לעצור את השיר':'להאזין לשיר')};
 const printSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>';
