@@ -71,8 +71,14 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .ic .f2,.wr.fs .ic .f1{display:none}.wr.fs .ic .f2{display:inline}
 .wr.fs{position:fixed;inset:0;z-index:50;border-radius:0;box-shadow:none;overflow-y:auto;padding:14px max(14px,env(safe-area-inset-right)) 20px max(14px,env(safe-area-inset-left))}.wr.fs .hint{display:none}.wr.fs .sheet{min-height:calc(100svh - 240px)}
 html.kfs,html.kfs body{overflow:hidden}
+.ttl{display:block;width:100%;border:0;border-bottom:1.5px solid transparent;background:none;font-family:inherit;font-size:21px;font-weight:700;line-height:1.3;color:#1f2340;padding:4px 2px 6px;margin:0 0 8px;text-align:center}
+.ttl::placeholder{color:#1f234055}.ttl:hover{border-bottom-color:#1f234018}.ttl:focus{outline:none;border-bottom-color:#2fa6d8}
+.pop.lib{min-width:300px;max-height:min(70svh,520px);overflow-y:auto}.pop .nw{display:flex;align-items:center;gap:9px;color:#1f2340}.pop .nw svg{width:20px;height:20px}
+.pop .lh{font-size:12.5px;opacity:.6;padding:8px 12px 2px}.li{display:flex;align-items:center;gap:4px;border-radius:9px}.li:hover{background:#f4f7fb}
+.li .op{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:auto!important;padding:7px 12px!important;min-width:0}.li .op b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.li .op small{font-weight:400}
+.li.cur .op b::after{content:' ✓';color:#1f8a5a}.li .rm{width:38px!important;flex:none;display:flex;align-items:center;justify-content:center;padding:0!important;opacity:.55}.li .rm svg{width:18px;height:18px}.li .rm.sure{width:auto!important;padding:0 10px!important;opacity:1;color:#c0392b;font-size:13.5px!important}
 .pv{position:fixed;inset:0;z-index:40;background:#1f23401a}.pv[hidden]{display:none}
-@media print{body>*:not(main),.hero,.ktv>*:not(.wr),.wr>*:not(.sheet),.pv{display:none!important}body,.ktv,.wr{background:#fff!important;box-shadow:none!important;padding:0!important;margin:0!important}.sheet{border:0!important;background:#fff!important}.sheet .sel path,.sheet .sel line{fill:#1f2340;stroke:#1f2340}#ghost{display:none}}
+@media print{body>*:not(main),.hero,.ktv>*:not(.wr),.wr>*:not(.sheet):not(.ttl),.pv{display:none!important}.ttl:placeholder-shown{display:none}body,.ktv,.wr{background:#fff!important;box-shadow:none!important;padding:0!important;margin:0!important}.sheet{border:0!important;background:#fff!important}.sheet .sel path,.sheet .sel line{fill:#1f2340;stroke:#1f2340}#ghost{display:none}}
 .hint{margin:10px 2px 0;font-size:13px;opacity:.72;line-height:1.5}
 .ktv .doc{margin-top:30px}.ktv .doc ol{padding-inline-start:22px}.ktv .doc li{margin:4px 0}
 @media (max-width:760px){.ktv{padding:0 10px 30px}.wr{padding:12px 10px 12px;border-radius:20px}.hero .hin{padding:12px 14px 10px}.hero .hin p{font-size:14px;line-height:1.5}.hero h1{font-size:26px;margin:0 0 4px}
@@ -95,11 +101,13 @@ html.kfs,html.kfs body{overflow:hidden}
   <button type="button" class="ic" id="del" aria-label="מחיקת התו הנבחר (או האחרון)" title="מחיקת התו"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10.2 11v5.5M13.8 11v5.5"/></svg></button>
   <span class="exw"><button type="button" class="ic" id="exp" aria-label="הדפסה ושמירה" title="הדפסה ושמירה" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>
    <span class="pop" id="expm" role="menu" hidden><button type="button" role="menuitem" data-x="print">הדפסה / PDF</button><button type="button" role="menuitem" data-x="xml">MusicXML</button><button type="button" role="menuitem" data-x="midi">MIDI</button></span></span>
-  <button type="button" class="ic" id="clear" aria-label="דף חדש" title="דף חדש"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg></button>
+  <span class="exw"><button type="button" class="ic" id="lib" aria-label="היצירות שלי" title="היצירות שלי" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4.2l2 2.2H19a1.5 1.5 0 0 1 1.5 1.5v9.3A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"/></svg></button>
+   <span class="pop lib" id="libm" role="dialog" aria-label="היצירות שלי" hidden><button type="button" class="nw" id="newp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg><span>יצירה חדשה</span></button><span class="lh">היצירות שלי</span><span id="libl"></span></span></span>
   <div class="sw hist" role="group" aria-label="היסטוריה"><button type="button" id="hb" aria-label="ביטול – צעד אחורה" title="צעד אחורה"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" id="hf" aria-label="ביצוע מחדש – צעד קדימה" title="צעד קדימה"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></div>
   <button type="button" class="ic" id="fs" aria-pressed="false" aria-label="מסך מלא" title="מסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><g class="f1"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></g><g class="f2"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></g></svg></button>
   <button type="button" class="pl" id="play"><span class="i1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="i2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor"/></svg></span><span id="pll">השמעה</span></button>
  </div>
+ <input class="ttl" id="ttl" type="text" maxlength="80" placeholder="שם היצירה" aria-label="שם היצירה" autocomplete="off">
  <div class="sheet" id="sheet" role="img" aria-label="התווים שנכתבו"></div>
  <div class="pv" id="pv" hidden></div>
  <div class="kbd" id="kbd" hidden><div class="kbn"><button type="button" id="kl" aria-label="אוקטבה נמוכה יותר"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="keys" id="keys"></div><button type="button" id="kr" aria-label="אוקטבה גבוהה יותר"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
@@ -112,6 +120,7 @@ html.kfs,html.kfs body{overflow:hidden}
 <li>בוחרים משקל (4/4, 3/4 או 2/4), בוחרים ערך (שלם, חצי, רבע או שמינית), ולוחצים על החמשה במקום שבו התו צריך לשבת. אפשר גם לפתוח את המקלדת ולנגן את התווים.</li>
 <li>לוחצים במקום שבו התו צריך להיות, גם באמצע תיבה או בתיבה מאוחרת יותר: הרווח לפניו מתמלא בהפסקות. לחיצה על הפסקה כותבת עליה.</li>
 <li>להפסקה לוחצים על כפתור ההפסקה ואז על החמשה. אם תו מסומן, הוא הופך להפסקה.</li>
+<li>כותבים שם ליצירה מעל התווים. כל יצירה נשמרת לבד בדפדפן, ובכפתור התיקייה (היצירות שלי) פותחים יצירה חדשה או חוזרים ליצירה קודמת.</li>
 <li>החצים המעוגלים מבטלים או מחזירים את הצעדים האחרונים (עד 20). כפתור הפח מוחק את התו הנבחר, או את האחרון. כפתור המסך המלא פורש את כותב התווים על כל המסך.</li>
 <li>הכפתורים − ו־+ מורידים או מעלים את התו בחצי טון (דיאז, במול או בקר). בחלק מהסולמות הם כבר בסימני הסולם.</li>
 <li>לחיצה כפולה על תו מקצרת אותו בחצי (שמינית חוזרת לרבע). תו ארוך שלא נכנס עד סוף התיבה ממשיך בתיבה הבאה עם קשת.</li>
@@ -119,7 +128,7 @@ html.kfs,html.kfs body{overflow:hidden}
 </ol>
 <h2>קיצורים במקלדת המחשב</h2>
 <p>האותיות C עד B כותבות את התו הקרוב לתו הקודם · 1 שלם, 2 חצי, 4 רבע, 8 שמינית, 0 הפסקה · החצים למעלה ולמטה מזיזים את התו הנבחר, ועם Ctrl באוקטבה · − ו־+ חצי טון · Backspace מוחק · Ctrl+Z צעד אחורה, Ctrl+Y צעד קדימה (עד 20 צעדים) · רווח משמיע.</p>
-<p>התווים נשמרים בדפדפן שלכם עד שפותחים דף חדש. בכפתור ההורדה אפשר להדפיס או לשמור כ־PDF, ולהוריד קובץ MusicXML (נפתח ב־MuseScore, Sibelius, פינלה ותוכנות תווים אחרות) או MIDI.</p>
+<p>היצירות נשמרות בדפדפן שלכם, במכשיר הזה. בכפתור ההורדה אפשר להדפיס או לשמור כ־PDF, ולהוריד קובץ MusicXML (נפתח ב־MuseScore, Sibelius, פינלה ותוכנות תווים אחרות) או MIDI.</p>
 </article>
 </main>
 <footer><div class="fi"><nav class="fl" aria-label="קישורים"><a href="tavim.html">תווים לשירים</a><a href="../">משחק קריאת תווים</a><a href="contact.html" data-feature="contact">צור קשר</a><a href="blank.html" data-feature="blank">דפי תווים ריקים</a><a href="kriat-tavim.html" data-feature="learnlink">מדריך קריאת תווים</a><a href="halilit.html" data-feature="recorder">תווים לחלילית</a><a href="gitara.html" data-feature="guitar">טאבים לגיטרה</a><a href="metronom.html" data-feature="metrolink">מטרונום אונליין</a><a href="tuner.html" data-feature="tunerlink">טיונר אונליין</a><a href="akordim.html" data-feature="chordslink">טבלת אקורדים לגיטרה</a><a href="access.html">הצהרת נגישות</a><a href="terms.html" data-feature="legal">תקנון</a><a href="privacy.html" data-feature="legal">פרטיות</a></nav><p class="fc">© רה דיאז – מדברים מוזיקה · כל הזכויות שמורות</p></div></footer>
@@ -163,7 +172,7 @@ const MG={"gClef":{"p":"M376 415C374 427 376 428 382 434C490 535 572 662 572 815
 // Pitch model: d = octave*7 + letter (C=0 … B=6), C4 = 28; a = alteration (-1, 0, 1); dur in beats (4 / 2 / 1 / .5); a rest = {r:1,dur}.
 // Staves: S.v[0] = the single staff (treble or bass) or the piano's right hand; S.v[1] = the piano's left hand.
 (function(){
-const $=s=>document.querySelector(s),W=$('#wr'),SH=$('#sheet'),KEY='rediez-kotev';
+const PV=document.querySelector('#pv'),TRASH_SVG=(document.querySelector('#del svg')||{}).outerHTML||'✕',$=s=>document.querySelector(s),W=$('#wr'),SH=$('#sheet'),KEY='rediez-kotev';
 let SP=12;                                         // one staff space in px (9.5 on phones)
 const SEMI=[0,2,4,5,7,9,11],HEB=['דו','רה','מי','פה','סול','לה','סי'];
 const SHO=[3,0,4,1,5,2,6],FLO=[6,2,5,1,4,0,3];     // order of sharps (F C G D A E B) / flats (B E A D G C F)
@@ -176,7 +185,17 @@ S.v=[0,1].map(k=>(S.v[k]||[]).filter(ok));if(!['g','f','p'].includes(S.clef))S.c
 let printing=false,restMode=false,sel=null,act=0,now=new Set(),lay=null,kbOct=0;  // sel = {s,i}; act = the staff new notes go to (piano)
 // undo / redo, 20 steps (Mali 16.12): every save() that changed the music (notes, clef, key, time) keeps the state before it
 const snap=()=>JSON.stringify({v:S.v,clef:S.clef,key:S.key,ts:S.ts});let past=[],fut=[],lastSnap=null;
-function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+// my pieces (Mali 16.12: a name for the piece, keep each page, move between them; a new page must not just wipe the old one)
+// localStorage 'rediez-kotev-lib' = {cur, items:[{id, title, t (last change), m:{clef,key,ts,v}}]}; the open piece is saved on every change
+const LK='rediez-kotev-lib';let LIBD={cur:'',items:[]};
+try{const o=JSON.parse(localStorage.getItem(LK));if(o&&Array.isArray(o.items))LIBD=o}catch(e){}
+LIBD.items=LIBD.items.filter(x=>x&&x.id&&x.m&&Array.isArray(x.m.v));
+const music=()=>({clef:S.clef,key:S.key,ts:S.ts,v:S.v});
+const curItem=()=>LIBD.items.find(x=>x.id===LIBD.cur);
+if(!curItem()){const it={id:'p'+Date.now().toString(36),title:'',t:Date.now(),m:music()};LIBD.items.unshift(it);LIBD.cur=it.id}   // the page written so far becomes the first piece
+else{const m=curItem().m;S.clef=m.clef;S.key=m.key;S.ts=m.ts;S.v=[0,1].map(k=>(m.v[k]||[]).filter(ok))}
+function store(){const it=curItem();if(it){const m=JSON.stringify(music());if(JSON.stringify(it.m)!==m){it.m=JSON.parse(m);it.t=Date.now()}}
+ try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(LK,JSON.stringify(LIBD))}catch(e){}}
 const save=()=>{const c=snap();if(lastSnap!==null&&c!==lastSnap){past.push(lastSnap);if(past.length>20)past.shift();fut=[]}lastSnap=c;store();hist()};
 function hist(){const b=$('#hb'),f=$('#hf');if(b)b.disabled=!past.length;if(f)f.disabled=!fut.length}
 function travel(back){const from=back?past:fut,to=back?fut:past;if(!from.length)return;if(W.classList.contains('playing'))stop();
@@ -424,7 +443,27 @@ $('#fs').onclick=()=>setFs(!W.classList.contains('fs'));
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&W.classList.contains('fs'))setFs(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&W.classList.contains('fs')&&EM.hidden&&!sel)setFs(false)});
 $('#play').onclick=play;$('#del').onclick=del;$('#hb').onclick=()=>travel(true);$('#hf').onclick=()=>travel(false);
-$('#clear').onclick=()=>{if(!S.v[0].length&&!S.v[1].length)return;if(W.classList.contains('playing'))stop();S.v=[[],[]];sel=null;act=0;save();draw()};
+function loadPiece(it){if(W.classList.contains('playing'))stop();LIBD.cur=it.id;const m=it.m;S.v=[0,1].map(k=>(m.v[k]||[]).filter(ok));S.ts=m.ts||4;S.key=m.key||0;
+ past=[];fut=[];lastSnap=null;sel=null;act=0;$('#ts').value=String(S.ts);$('#key').value=String(S.key);$('#ttl').value=it.title||'';setClef(m.clef||'g',false);hist();draw()}
+function newPiece(){const it={id:'p'+Date.now().toString(36),title:'',t:Date.now(),m:{clef:S.clef==='p'?'p':S.clef,key:0,ts:S.ts,v:[[],[]]}};LIBD.items.unshift(it);loadPiece(it);setTimeout(()=>$('#ttl').focus(),60)}
+const LM=$('#libm');let sure='';
+const when=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return `${d.getDate()}.${d.getMonth()+1} · ${z(d.getHours())}:${z(d.getMinutes())}`};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function libList(){const its=[...LIBD.items].sort((a,b)=>b.t-a.t);
+ $('#libl').innerHTML=its.map(it=>{const n=it.m.v[0].filter(isN).length+it.m.v[1].filter(isN).length;
+  return `<span class="li${it.id===LIBD.cur?' cur':''}"><button type="button" class="op" data-id="${esc(it.id)}"><b>${esc(it.title||'ללא שם')}</b><small>${when(it.t)} · ${n} תווים</small></button>`+
+   `<button type="button" class="rm${sure===it.id?' sure':''}" data-rm="${esc(it.id)}" aria-label="מחיקת היצירה">${sure===it.id?'למחוק?':TRASH_SVG}</button></span>`}).join('')}
+function libMenu(v){LM.hidden=!v;PV.hidden=!v;$('#lib').setAttribute('aria-expanded',v);sure='';if(v)libList()}
+$('#lib').onclick=()=>libMenu(LM.hidden);
+$('#newp').onclick=()=>{libMenu(false);newPiece()};
+LM.addEventListener('click',e=>{const o=e.target.closest('[data-id]'),r=e.target.closest('[data-rm]');
+ if(o){const it=LIBD.items.find(x=>x.id===o.dataset.id);libMenu(false);if(it&&it.id!==LIBD.cur)loadPiece(it);return}
+ if(r){const id=r.dataset.rm;if(sure!==id){sure=id;libList();return}   // a second tap deletes ("למחוק?")
+  LIBD.items=LIBD.items.filter(x=>x.id!==id);sure='';
+  if(id===LIBD.cur){const nx=[...LIBD.items].sort((a,b)=>b.t-a.t)[0];if(nx)loadPiece(nx);else newPiece()}store();libList()}});
+$('#ttl').value=(curItem()||{}).title||'';
+$('#ttl').addEventListener('input',()=>{const it=curItem();if(it){it.title=$('#ttl').value;it.t=Date.now();store()}});
+$('#ttl').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 document.addEventListener('pointerdown',()=>{if(!ac)audio()},{once:true,capture:true});   // start loading the piano at the first touch
 
 // ---------- print / MusicXML / MIDI (Mali 16.12) ----------
@@ -448,7 +487,7 @@ function musicxml(){
   SC.forEach((B,j)=>{if(j)m+=`<backup><duration>${S.ts*DIV}</duration></backup>`;B[b].forEach(e=>m+=note(e,j+1))});
   if(b===nb-1)m+='<barline location="right"><bar-style>light-heavy</bar-style></barline>';m+='</measure>'}
  return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">\n`+
-  `<score-partwise version="4.0"><identification><encoding><software>rediez.co.il – כותב תווים</software></encoding></identification>`+
+  `<score-partwise version="4.0"><work><work-title>${esc(($('#ttl').value||'').trim())}</work-title></work><identification><encoding><software>rediez.co.il – כותב תווים</software></encoding></identification>`+
   `<part-list><score-part id="P1"><part-name>${grand?'Piano':'Music'}</part-name></score-part></part-list><part id="P1">${m}</part></score-partwise>\n`}
 function midiFile(){   // format 0, one track, 480 ticks a quarter, the same tempo as the player (92)
  const PPQ=480,ev=[];staves().forEach(({k})=>{let p=0;S.v[k].forEach(n=>{if(isN(n)){const m=midi(n);ev.push([Math.round(p*PPQ),0x90,m,80],[Math.round((p+n.dur)*PPQ)-1,0x80,m,0])}p+=n.dur})});
@@ -458,15 +497,16 @@ function midiFile(){   // format 0, one track, 480 ticks a quarter, the same tem
  let last=0;ev.forEach(([t,c,m,v])=>{tr.push(...vlq(Math.max(0,t-last)),c,m,v);last=Math.max(last,t)});tr.push(0,0xFF,0x2F,0);
  const L=tr.length,h=[77,84,104,100,0,0,0,6,0,0,0,1,PPQ>>8,PPQ&255,77,84,114,107,L>>>24&255,L>>16&255,L>>8&255,L&255];
  return new Uint8Array([...h,...tr])}
+function fname(){const t=($('#ttl').value||'').trim().replace(/[^\p{L}\p{N} _.-]+/gu,'').replace(/\s+/g,' ').slice(0,60);return t||'rediez-notes'}
 function download(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
-const EM=$('#expm'),PV=$('#pv');
+const EM=$('#expm');
 function menu(v){EM.hidden=!v;PV.hidden=!v;$('#exp').setAttribute('aria-expanded',v)}
-$('#exp').onclick=()=>menu(EM.hidden);PV.onclick=()=>menu(false);
+$('#exp').onclick=()=>menu(EM.hidden);PV.onclick=()=>{menu(false);libMenu(false)};
 EM.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;menu(false);const x=b.dataset.x;
  if(x==='print'){sel=null;draw();setTimeout(()=>print(),50)}
- if(x==='xml')download(musicxml(),'rediez-notes.musicxml','application/vnd.recordare.musicxml+xml');
- if(x==='midi')download(midiFile(),'rediez-notes.mid','audio/midi')});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!EM.hidden)menu(false)});
+ if(x==='xml')download(musicxml(),fname()+'.musicxml','application/vnd.recordare.musicxml+xml');
+ if(x==='midi')download(midiFile(),fname()+'.mid','audio/midi')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!EM.hidden)menu(false);if(!LM.hidden)libMenu(false)}});
 let preW='';addEventListener('beforeprint',()=>{preW=SH.style.width;SH.style.width='720px';printing=true;draw()});addEventListener('afterprint',()=>{SH.style.width=preW;printing=false;draw()});   // print only the bars that were written
 let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{keys();draw()})});
 setDur(S.dur);setClef(S.clef,false);setKb(!!S.kb);draw();
