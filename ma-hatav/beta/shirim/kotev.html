@@ -93,6 +93,7 @@ html.kfs,html.kfs body{overflow:hidden}
   <div class="pv" id="pv" hidden></div>   <!-- the veil sits inside the sticky toolbar, so the menus (same stacking layer) stay above it -->
   <div class="sw" role="group" aria-label="מפתח"><button type="button" data-clef="g" aria-pressed="true"><span class="lg">מפתח </span>סול</button><button type="button" data-clef="f" aria-pressed="false"><span class="lg">מפתח </span>פה</button><button type="button" data-clef="p" aria-pressed="false">פסנתר</button></div>
   <label class="sel ts"><span class="vh">משקל</span><select id="ts"><option value="4">4/4</option><option value="3">3/4</option><option value="2">2/4</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
+  <label class="sel nbs"><span class="vh">מספר תיבות</span><select id="nb" title="מספר התיבות ביצירה (איפה היא נגמרת)"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
   <label class="sel"><span class="vh">סולם</span><select id="key"><option value="0">דו מז&#x27;ור / לה מינור</option><option value="1">סול מז&#x27;ור / מי מינור</option><option value="2">רה מז&#x27;ור / סי מינור</option><option value="3">לה מז&#x27;ור / פה♯ מינור</option><option value="-1">פה מז&#x27;ור / רה מינור</option><option value="-2">סי♭ מז&#x27;ור / סול מינור</option><option value="-3">מי♭ מז&#x27;ור / דו מינור</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
   <div class="sw" role="group" aria-label="ערך התו"><button type="button" class="nt" data-dur="4" aria-pressed="false" aria-label="שלם" title="שלם"><svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="10" cy="20" rx="6.6" ry="4.4" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button type="button" class="nt" data-dur="2" aria-pressed="false" aria-label="חצי" title="חצי"><svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="7" cy="27" rx="5" ry="3.4" transform="rotate(-22 7 27)" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11.6 26V3" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="nt" data-dur="1" aria-pressed="true" aria-label="רבע" title="רבע"><svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="7" cy="27" rx="5.6" ry="4" transform="rotate(-22 7 27)" fill="currentColor"/><path d="M11.8 26V3" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="nt" data-dur="0.5" aria-pressed="false" aria-label="שמינית" title="שמינית"><svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="7" cy="27" rx="5.6" ry="4" transform="rotate(-22 7 27)" fill="currentColor"/><path d="M11.8 26V3" stroke="currentColor" stroke-width="1.8"/><path d="M11.8 3c1 4 6 6 6 11.5c0 2.5-.8 4.5-1.8 6c.4-4-1.5-7-4.2-8.2" fill="currentColor"/></svg></button></div>
   <button type="button" class="ic" id="rest" aria-pressed="false" aria-label="הפסקה" title="הפסקה"><svg viewBox="-150 -420 560 840" aria-hidden="true"><path transform="scale(1,-1)" fill="currentColor" d="M78 -38C94 -58 108 -77 121 -98C123 -102 127 -110 127 -112C127 -113 127 -115 126 -116C124 -120 120 -121 115 -121C111 -121 103 -119 99 -118C98 -118 96 -118 95 -118L87 -115C35 -115 1 -162 1 -211C1 -261 44 -310 117 -366C125 -372 135 -375 143 -375C150 -375 157 -373 158 -369C159 -366 160 -364 160 -362C160 -353 152 -345 144 -338C131 -338 120 -311 118 -302C115 -294 114 -285 114 -276C114 -235 135 -203 177 -203C206 -203 239 -214 256 -220L257 -221C261 -222 263 -222 265 -222C268 -222 270 -221 270 -218C270 -206 244 -173 233 -161C195 -115 164 -78 164 -22C164 -21 164 -20 164 -19L165 -12C165 -11 165 -10 165 -9C169 49 205 97 231 138C234 143 235 148 235 153C235 163 231 172 231 172C231 172 83 348 66 365C61 370 54 373 48 373C38 373 28 366 28 352C28 347 29 342 32 336C36 325 93 274 93 202C93 165 78 122 33 75C23 65 19 54 19 46C19 32 29 22 29 22Z"/></svg></button>
@@ -119,7 +120,7 @@ html.kfs,html.kfs body{overflow:hidden}
 <ol>
 <li>בוחרים מפתח סול, מפתח פה, או פסנתר (שתי חמשות: יד ימין למעלה ויד שמאל למטה), ובוחרים סולם. סימני הסולם מופיעים לבד בתחילת כל שורה.</li>
 <li>בוחרים משקל (4/4, 3/4 או 2/4), בוחרים ערך (שלם, חצי, רבע או שמינית), ולוחצים על החמשה במקום שבו התו צריך לשבת. אפשר גם לפתוח את המקלדת ולנגן את התווים.</li>
-<li>לוחצים במקום שבו התו צריך להיות, גם באמצע תיבה או בתיבה מאוחרת יותר: הרווח לפניו מתמלא בהפסקות. לחיצה על הפסקה כותבת עליה. תו שלם ממלא את כל התיבה, וחצי מתחיל בפעמה הראשונה או השלישית. תו חדש אף פעם לא מקצר תו שכבר כתוב: הוא נכתב אחריו.</li>
+<li>לוחצים במקום שבו התו צריך להיות, גם באמצע תיבה או בתיבה מאוחרת יותר: הרווח לפניו מתמלא בהפסקות. לחיצה על הפסקה כותבת עליה. בבחירת מספר התיבות קובעים איפה היצירה נגמרת (קו סיום כפול); מי שכותב אחריו, הסוף זז איתו. תו שלם ממלא את כל התיבה, וחצי מתחיל בפעמה הראשונה או השלישית. תו חדש אף פעם לא מקצר תו שכבר כתוב: הוא נכתב אחריו.</li>
 <li>להפסקה לוחצים על כפתור ההפסקה ואז על החמשה. אם תו מסומן, הוא הופך להפסקה.</li>
 <li>כותבים שם ליצירה מעל התווים. כל יצירה נשמרת לבד בדפדפן, ובכפתור התיקייה (היצירות שלי) פותחים יצירה חדשה או חוזרים ליצירה קודמת.</li>
 <li>החצים המעוגלים מבטלים או מחזירים את הצעדים האחרונים (עד 20). כפתור התו עם ה־× מוחק את התו האחרון. תו מסומן באמצע הופך בו להפסקה, כדי שהתווים שאחריו יישארו במקומם. בתיקייה, ליד כל יצירה, אפשר למחוק את כל היצירה. כפתור המסך המלא פורש את כותב התווים על כל המסך.</li>
@@ -179,31 +180,30 @@ const PV=document.querySelector('#pv'),$=s=>document.querySelector(s),W=$('#wr')
 let SP=12;                                         // one staff space in px (9.5 on phones)
 const SEMI=[0,2,4,5,7,9,11],HEB=['דו','רה','מי','פה','סול','לה','סי'];
 const SHO=[3,0,4,1,5,2,6],FLO=[6,2,5,1,4,0,3];     // order of sharps (F C G D A E B) / flats (B E A D G C F)
-const MINBARS=8;                                   // empty bars ahead, so the page looks like a sheet to fill (Mali: "חסר תיבות")
 let S={clef:'g',key:0,ts:4,dur:1,kb:false,v:[[],[]]};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o){if(Array.isArray(o.notes)&&!o.v)o.v=[o.notes,[]];delete o.notes;if(Array.isArray(o.v))S=Object.assign(S,o)}}catch(e){}
 const ok=n=>n&&[4,2,1,.5].includes(n.dur)&&(n.r===1||(isFinite(n.d)&&[-1,0,1].includes(n.a)));
 const isN=n=>n&&!n.r;   // a note, not a rest
-S.v=[0,1].map(k=>(S.v[k]||[]).filter(ok));if(!['g','f','p'].includes(S.clef))S.clef='g';if(![2,3,4].includes(S.ts))S.ts=4;
+S.v=[0,1].map(k=>(S.v[k]||[]).filter(ok));if(!['g','f','p'].includes(S.clef))S.clef='g';if(![2,3,4].includes(S.ts))S.ts=4;if(!(S.nb>=1&&S.nb<=64))S.nb=8;   // nb = the piece's length in bars, its end barline (Mali 17.12)
 let printing=false,restMode=false,sel=null,act=0,now=new Set(),lay=null,kbOct=0;  // sel = {s,i}; act = the staff new notes go to (piano)
 // undo / redo, 20 steps (Mali 16.12): every save() that changed the music (notes, clef, key, time) keeps the state before it
-const snap=()=>JSON.stringify({v:S.v,clef:S.clef,key:S.key,ts:S.ts});let past=[],fut=[],lastSnap=null;
+const snap=()=>JSON.stringify({v:S.v,clef:S.clef,key:S.key,ts:S.ts,nb:S.nb});let past=[],fut=[],lastSnap=null;
 // my pieces (Mali 16.12: a name for the piece, keep each page, move between them; a new page must not just wipe the old one)
 // localStorage 'rediez-kotev-lib' = {cur, items:[{id, title, t (last change), m:{clef,key,ts,v}}]}; the open piece is saved on every change
 const LK='rediez-kotev-lib';let LIBD={cur:'',items:[]};
 try{const o=JSON.parse(localStorage.getItem(LK));if(o&&Array.isArray(o.items))LIBD=o}catch(e){}
 LIBD.items=LIBD.items.filter(x=>x&&x.id&&x.m&&Array.isArray(x.m.v));LIBD.del=LIBD.del||{};   // del = deleted piece ids (so the account sync doesn't bring them back)
-const music=()=>({clef:S.clef,key:S.key,ts:S.ts,v:S.v});
+const music=()=>({clef:S.clef,key:S.key,ts:S.ts,nb:S.nb,v:S.v});
 const curItem=()=>LIBD.items.find(x=>x.id===LIBD.cur);
 if(!curItem()){const it={id:'p'+Date.now().toString(36),title:'',t:Date.now(),m:music()};LIBD.items.unshift(it);LIBD.cur=it.id}   // the page written so far becomes the first piece
-else{const m=curItem().m;S.clef=m.clef;S.key=m.key;S.ts=m.ts;S.v=[0,1].map(k=>(m.v[k]||[]).filter(ok))}
+else{const m=curItem().m;S.clef=m.clef;S.key=m.key;S.ts=m.ts;S.nb=m.nb||8;S.v=[0,1].map(k=>(m.v[k]||[]).filter(ok))}
 function store(){const it=curItem();if(it){const m=JSON.stringify(music());if(JSON.stringify(it.m)!==m){it.m=JSON.parse(m);it.t=Date.now()}}
  try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(LK,JSON.stringify(LIBD))}catch(e){}}
 const save=()=>{const c=snap();if(lastSnap!==null&&c!==lastSnap){past.push(lastSnap);if(past.length>20)past.shift();fut=[]}lastSnap=c;store();hist()};
 function hist(){const b=$('#hb'),f=$('#hf');if(b)b.disabled=!past.length;if(f)f.disabled=!fut.length}
 function travel(back){const from=back?past:fut,to=back?fut:past;if(!from.length)return;if(W.classList.contains('playing'))stop();
- to.push(lastSnap);lastSnap=from.pop();const o=JSON.parse(lastSnap);S.v=o.v;S.ts=o.ts;S.key=o.key;sel=null;
- $('#ts').value=String(S.ts);$('#key').value=String(S.key);setClef(o.clef,false);store();hist();draw()}
+ to.push(lastSnap);lastSnap=from.pop();const o=JSON.parse(lastSnap);S.v=o.v;S.ts=o.ts;S.key=o.key;S.nb=o.nb||8;sel=null;
+ $('#ts').value=String(S.ts);nbSel();$('#key').value=String(S.key);setClef(o.clef,false);store();hist();draw()}
 const GRAND=()=>S.clef==='p';
 const staves=()=>GRAND()?[{c:'g',k:0},{c:'f',k:1}]:[{c:S.clef,k:0}];
 const keyAlt=l=>S.key>0?(SHO.slice(0,S.key).includes(l)?1:0):S.key<0?(FLO.slice(0,-S.key).includes(l)?-1:0):0;
@@ -228,7 +228,7 @@ function draw(){
  // events per staff: a note longer than what is left of the bar is split into tied pieces
  const EV=ST.map(({k})=>{const ev=[];let pos=0;S.v[k].forEach((n,i)=>{let left=n.dur;while(left>1e-9){const room=BAR-(pos%BAR),p=[4,2,1,.5].find(v=>v<=Math.min(left,room)+1e-9)||.5;   // a piece that can be written (whole, half, quarter, eighth)
   ev.push({n,i,k,dur:p,pos,tie:left-p>1e-9,tied:left<n.dur});pos+=p;left-=p}});return{ev,end:pos}});
- const ends=EV.map(e=>e.end),BPR=ph?2:4;let nb=Math.max(printing?1:MINBARS,...ends.map(e=>Math.floor(e/BAR+1e-9)+1));if(!printing)nb=Math.ceil(nb/BPR)*BPR;   // whole rows: 4 bars a row (2 on a phone), 8 bars on a new page (Mali 17.12)
+ const ends=EV.map(e=>e.end),BPR=ph?2:4,nb=Math.max(S.nb,...ends.map(e=>Math.ceil(e/BAR-1e-9)));   // 4 bars a row (2 on a phone); the page ends at the piece's last bar (Mali 17.12)
  // one x for every onset in a bar, shared by both staves (+ each staff's "next note" place)
  const bars=[];for(let b=0;b<nb;b++){const on=new Map();
   EV.forEach(({ev})=>ev.forEach(e=>{if(Math.floor(e.pos/BAR+1e-9)===b){const p=+e.pos.toFixed(3);on.set(p,Math.min(on.has(p)&&on.get(p)>0?on.get(p):9,e.dur))}}));
@@ -257,7 +257,7 @@ function draw(){
    const bx=x0-SP*1.1,m=(ly+bot)/2;o+=`<path d="M${bx+SP*.9},${ly} C${bx},${ly+SP*1.5} ${bx+SP*1.1},${m-SP*1.5} ${bx},${m} C${bx+SP*1.1},${m+SP*1.5} ${bx},${bot-SP*1.5} ${bx+SP*.9},${bot}" fill="none" stroke="#1f2340" stroke-width="2"/>`}
   let bx=base;
   row.forEach(bi=>{
-   const B=bars[bi];
+   const B=bars[bi];if(!printing||bi)o+=`<text x="${(bx+3).toFixed(1)}" y="${(ly-SP*.9).toFixed(1)}" font-size="${ph?10:11}" fill="#1f234080" direction="ltr">${bi+1}</text>`;   // bar numbers (Mali 17.12)
    ST.forEach((s,j)=>{
     const sy=SY[j],c=s.c,accSt={},G=[];
     EV[j].ev.filter(e=>Math.floor(e.pos/BAR+1e-9)===bi).forEach(e=>{
@@ -288,7 +288,8 @@ function draw(){
    const A=[[bx+SP*1.3,bi*BAR]];Object.keys(B.X).map(Number).sort((a,b)=>a-b).forEach(p=>{if(p>bi*BAR+1e-9)A.push([bx+B.X[p],p])});A.push([bx+B.w-SP*.5,(bi+1)*BAR]);
    lay.bars[bi]={ri,bx,w:B.w,A};   // x <-> time inside the bar, for a tap anywhere
    bx+=B.w;
-   o+=ln(bx,ly,bx,bot,1.3);
+   if(bi===nb-1)o+=ln(bx-SP*.7,ly,bx-SP*.7,bot,1.3)+`<rect x="${(bx-SP*.42).toFixed(1)}" y="${ly}" width="${(SP*.42).toFixed(1)}" height="${(bot-ly).toFixed(1)}" fill="#1f2340"/>`;   // the end of the piece
+   else o+=ln(bx,ly,bx,bot,1.3);
   });
  });
  o+='<g id="ghost"></g>';
@@ -449,6 +450,10 @@ function setClef(c,user){
   sel=null;act=0}
  S.clef=c;document.querySelectorAll('[data-clef]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.clef===c));kbOct=0;save();keys();draw()}
 document.querySelectorAll('[data-clef]').forEach(b=>b.onclick=()=>setClef(b.dataset.clef,true));
+// number of bars = where the piece ends (a final double barline there); writing past it moves the end along (Mali 17.12)
+function nbSel(){const e=$('#nb');if(!e)return;const L=[2,4,6,8,12,16,20,24,32,48,64];if(!L.includes(S.nb))L.push(S.nb);L.sort((a,b)=>a-b);
+ e.innerHTML=L.map(n=>`<option value="${n}">${n} תיבות</option>`).join('');e.value=String(S.nb)}
+nbSel();$('#nb').onchange=()=>{S.nb=+$('#nb').value;save();draw()};
 $('#ts').value=String(S.ts);$('#ts').onchange=()=>{S.ts=+$('#ts').value;save();draw()};   // time signature (Mali 16.12: 'צריך אפשרות לבחור קצב')
 $('#key').value=String(S.key);$('#key').onchange=()=>{S.key=+$('#key').value;S.v.forEach(a=>a.forEach(n=>{if(isN(n))n.a=keyAlt(L7(n.d))}));save();draw()};
 function setRest(v){restMode=v;$('#rest').setAttribute('aria-pressed',v);
@@ -462,9 +467,9 @@ $('#fs').onclick=()=>setFs(!W.classList.contains('fs'));
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&W.classList.contains('fs'))setFs(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&W.classList.contains('fs')&&EM.hidden&&!sel)setFs(false)});
 $('#play').onclick=play;$('#del').onclick=del;$('#hb').onclick=()=>travel(true);$('#hf').onclick=()=>travel(false);
-function loadPiece(it){if(W.classList.contains('playing'))stop();LIBD.cur=it.id;const m=it.m;S.v=[0,1].map(k=>(m.v[k]||[]).filter(ok));S.ts=m.ts||4;S.key=m.key||0;
- past=[];fut=[];lastSnap=null;sel=null;act=0;$('#ts').value=String(S.ts);$('#key').value=String(S.key);$('#ttl').value=it.title||'';setClef(m.clef||'g',false);hist();draw()}
-function newPiece(){const it={id:'p'+Date.now().toString(36),title:'',t:Date.now(),m:{clef:S.clef==='p'?'p':S.clef,key:0,ts:S.ts,v:[[],[]]}};LIBD.items.unshift(it);loadPiece(it);setTimeout(()=>$('#ttl').focus(),60)}
+function loadPiece(it){if(W.classList.contains('playing'))stop();LIBD.cur=it.id;const m=it.m;S.v=[0,1].map(k=>(m.v[k]||[]).filter(ok));S.ts=m.ts||4;S.key=m.key||0;S.nb=m.nb||8;
+ past=[];fut=[];lastSnap=null;sel=null;act=0;$('#ts').value=String(S.ts);nbSel();$('#key').value=String(S.key);$('#ttl').value=it.title||'';setClef(m.clef||'g',false);hist();draw()}
+function newPiece(){const it={id:'p'+Date.now().toString(36),title:'',t:Date.now(),m:{clef:S.clef==='p'?'p':S.clef,key:0,ts:S.ts,nb:8,v:[[],[]]}};LIBD.items.unshift(it);loadPiece(it);setTimeout(()=>$('#ttl').focus(),60)}
 const LM=$('#libm');let sure='';
 const when=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return `${d.getDate()}.${d.getMonth()+1} · ${z(d.getHours())}:${z(d.getMinutes())}`};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
