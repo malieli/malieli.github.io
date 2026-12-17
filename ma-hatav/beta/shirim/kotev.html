@@ -73,9 +73,20 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 html.kfs,html.kfs body{overflow:hidden}
 .ttl{display:block;width:100%;border:0;border-bottom:1.5px solid transparent;background:none;font-family:inherit;font-size:21px;font-weight:700;line-height:1.3;color:#1f2340;padding:4px 2px 6px;margin:0 0 8px;text-align:center}
 .slg{cursor:pointer}.slg.on .sll{stroke:#2f7fd0;stroke-width:2}.sheet.slurring{touch-action:none;cursor:crosshair}.sheet.slurring .n{cursor:grab}.pop.shp{min-width:320px;max-width:min(92vw,400px);padding:14px 16px;font-size:15px;line-height:1.55}.shp b.t{display:block;font-size:16px;margin-bottom:2px}.shp small{display:block;opacity:.72;font-size:13px;margin-bottom:10px}
+.mode{display:flex;gap:2px;width:max-content;margin:0 0 12px auto;background:#1f23400d;border-radius:999px;padding:3px}.mode button{border:0;background:none;border-radius:999px;padding:6px 14px;font:600 14px Rubik,system-ui,sans-serif;color:#1f2340b3;cursor:pointer}.mode button[aria-pressed=true]{background:#fff;color:#1f2340;box-shadow:0 1px 3px #1f234029}
+.wr.view .mode{display:none}.wr.ro .tb,.wr.ro #kbd,.wr.ro #hint{display:none!important}.wr.ro .ttl{pointer-events:none}.wr.ro .ttl:placeholder-shown{display:none}.vtools[hidden]{display:none}
+.vtools{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}.vtools .player{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 1px 3px #1f234014,inset 0 0 0 1px #1f23401f}
+#vlisten{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;font:600 17px Rubik,system-ui,sans-serif;color:#1f2340;cursor:pointer;text-align:start}#vlisten svg{width:48px;height:48px;padding:14px;border-radius:50%;background:#ffc928;flex:none}#vlisten:hover svg{background:#ffbf00}#vlisten.on svg{background:#1f2340;color:#fff}
+.vtools .rate{border:0;border-radius:999px;background:#1f2340;color:#fff;font:600 13px Rubik,system-ui,sans-serif;padding:6px 10px;min-width:50px;cursor:pointer;flex:none}
+.vtools .ib{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;height:40px;border:0;border-radius:999px;background:#1f23400d;color:#1f2340;cursor:pointer;flex:none;padding:0 10px;font:500 14px Rubik,system-ui,sans-serif}.vtools .ib:hover{background:#1f23401a}.vtools .ib svg{width:19px;height:19px;flex:none}.vtools .ib input{position:absolute;opacity:0;pointer-events:none}.vtools .ib:has(input:checked),.vtools .fsb[aria-pressed=true]{background:#2fa6d8;color:#fff}
+.vtools .cfg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.vtools .chip{display:inline-flex;align-items:center;gap:7px;font-size:14px;padding:6px 4px;border-radius:999px;cursor:pointer;color:#1f2340b3;user-select:none}.vtools .chip input{position:absolute;opacity:0;pointer-events:none}
+.vtools .chip i{width:28px;height:16px;border-radius:9px;background:#1f234026;position:relative;flex:none}.vtools .chip i::after{content:"";position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:right .15s;box-shadow:0 1px 2px #0003}.vtools .chip input:checked+i{background:#2fa6d8}.vtools .chip input:checked+i::after{right:14px}
+.vtools .vend{display:inline-flex;align-items:center;gap:8px;margin-inline-start:auto}.vtools .zm{display:inline-flex;align-items:center;background:#1f23400d;border-radius:999px;padding:2px}.vtools .zm button{width:34px;height:34px;border:0;border-radius:50%;background:none;color:#1f2340;font:600 20px/1 Rubik,system-ui,sans-serif;cursor:pointer}.vtools .zm button:disabled{opacity:.35;cursor:default}.vtools .zm button.zr{width:auto;border-radius:999px;padding:0 8px;font:500 13px Rubik,system-ui,sans-serif;color:#1f2340b3}.vtools .zm button.zr:disabled{opacity:1}.vtools .zm button.zr:not(:disabled){color:#2fa6d8;font-weight:600}.vtools .fsb{height:38px}
+.vtools .kact{display:flex;gap:6px;justify-content:flex-end}.vtools .kprint{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:7px 14px;font:500 14px Rubik,system-ui,sans-serif;color:#1f2340;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 1px #1f23401f}.vtools .kprint svg{width:18px;height:18px}
+@media (max-width:600px){.vtools .vend{margin-inline-start:0;flex:0 0 100%;justify-content:center}.vtools .cfg{justify-content:center}}
 .nbw{align-items:center}.nbw span{padding:0 6px;font-weight:600;font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.nbw button{font-size:19px!important;width:34px;padding:0!important}.nbw button:disabled{opacity:.35}.endb{cursor:ew-resize;touch-action:none}.shp .acct label.upd,.shp .acct>small:not(.mail),.shp .acct b.t:has(+small:not(.mail)){display:none!important}.shp .acct{margin-top:4px}.shp .lnk{display:block;direction:ltr;text-align:left;font-size:14px;background:#f4f7fb;border-radius:10px;padding:9px 11px;margin:4px 0 10px;word-break:break-all;user-select:all}
 .shp .row{display:flex;gap:8px;flex-wrap:wrap}.shp .row button{font:inherit;font-size:15px;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid #1f234024;background:#fff;color:#1f2340;cursor:pointer}.shp .row button.go{background:#ffc928;border-color:#ffc928}.shp .msg{min-height:1.2em;font-size:14px;margin-top:8px}.shp .msg.bad{color:#b3261e}
-.kview .hero p,.kview article.doc{display:none!important}.wr.loading .sheet,.wr.loading .ttl{visibility:hidden}.wr.view .tb>*:not(.pl):not(#fs):not(.exx){display:none!important}.wr.view #kbd,.wr.view #hint{display:none!important}.wr.view .ttl{pointer-events:none}.wr.view .ttl:placeholder-shown{display:none}.wr.view .sheet{cursor:default}
+.kview .hero p,.kview article.doc{display:none!important}.wr.loading .sheet,.wr.loading .ttl{visibility:hidden}.wr.view .sheet{cursor:default}
 .ttl.sub{font-size:15px;font-weight:500;color:#1f2340b0;margin:-10px 0 10px;padding:2px 2px 4px}.ttl::placeholder{color:#1f234055}.ttl:hover{border-bottom-color:#1f234018}.ttl:focus{outline:none;border-bottom-color:#2fa6d8}
 .pop.lib{min-width:300px;max-height:min(70svh,520px);overflow-y:auto}.pop .nw{display:flex;align-items:center;gap:9px;color:#1f2340}.pop .nw svg{width:20px;height:20px}
 .pop .lh{font-size:12.5px;opacity:.6;padding:8px 12px 2px}.li{display:flex;align-items:center;gap:4px;border-radius:9px}.li:hover{background:#f4f7fb}
@@ -93,6 +104,12 @@ html.kfs,html.kfs body{overflow:hidden}
 <p>כותבים מנגינה קצרה ישירות על החמשה, שומעים אותה, ומתקנים. לוחצים על הקו או על הרווח שבו התו צריך לשבת, או מנגנים אותה על המקלדת. אפשר לחזור לכל תו, לשנות, למחוק, ולשמור את היצירה להמשך.</p></div></div></section>
 <main class="ktv">
 <section class="wr" id="wr" aria-label="כותב התווים">
+ <div class="mode" id="mode" role="group" aria-label="מצב"><button type="button" data-m="e" aria-pressed="true">עריכה</button><button type="button" data-m="v" aria-pressed="false">צפייה</button></div>
+ <div class="vtools" id="vtools" hidden>
+  <div class="player"><button type="button" id="vlisten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg><span>האזנה</span></button><button type="button" class="rate" id="vrate" dir="ltr" aria-label="מהירות ההאזנה" title="מהירות ההאזנה">1×</button><label class="ib" title="מטרונום"><input type="checkbox" id="vmetro" aria-label="מטרונום"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l4 18H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 15l5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="1.6"/></svg></label></div>
+  <div class="cfg"><label class="chip"><input type="checkbox" id="vcol"><i></i>צבעים</label><label class="chip"><input type="checkbox" id="vnm"><i></i>שמות התווים</label><span class="vend"><span class="zm" role="group" aria-label="גודל התווים"><button type="button" id="vzo" aria-label="תווים קטנים יותר" title="תווים קטנים יותר">−</button><button type="button" class="zr" id="vzr" disabled>גודל</button><button type="button" id="vzi" aria-label="תווים גדולים יותר" title="תווים גדולים יותר">+</button></span><button type="button" class="ib fsb" id="vfs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>מסך מלא</span></button></span></div>
+  <div class="kact"><button type="button" class="kprint" id="vprint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>הדפסה</span></button><button type="button" class="kprint" id="vpdf" title="שמירה כ־PDF (בחלון ההדפסה בוחרים 'שמירה כ־PDF')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PDF</span></button></div>
+ </div>
  <div class="tb">
   <div class="pv" id="pv" hidden></div>   <!-- the veil sits inside the sticky toolbar, so the menus (same stacking layer) stay above it -->
   <div class="sw" role="group" aria-label="מפתח"><button type="button" data-clef="g" aria-pressed="true"><span class="lg">מפתח </span>סול</button><button type="button" data-clef="f" aria-pressed="false"><span class="lg">מפתח </span>פה</button><button type="button" data-clef="p" aria-pressed="false">פסנתר</button></div>
@@ -206,7 +223,12 @@ const music=()=>({clef:S.clef,key:S.key,ts:S.ts,nb:S.nb,v:S.v});
 const curItem=()=>LIBD.items.find(x=>x.id===LIBD.cur);
 if(!curItem()){const it={id:'p'+Date.now().toString(36),title:'',t:Date.now(),m:music()};LIBD.items.unshift(it);LIBD.cur=it.id}   // the page written so far becomes the first piece
 else{const m=curItem().m;S.clef=m.clef;S.key=m.key;S.ts=m.ts;S.nb=m.nb||8;S.v=[0,1].map(k=>(m.v[k]||[]).filter(ok))}
-let VIEW=false;   // a shared piece opened from its link (?p=…): read-only, nothing is saved into this visitor's pieces
+let VIEW=false,LOOK=false;const RO=()=>VIEW||LOOK;   // LOOK = the writer's own view mode (Mali 17.12: צפייה / עריכה); RO = read-only (either)
+// view options, like the song pages (Mali 17.12): colours, note names, size, speed, metronome
+let VO={col:false,nm:false,z:1,rate:1,met:false};try{VO=Object.assign(VO,JSON.parse(localStorage.getItem('rediez-kotev-view'))||{})}catch(e){}
+const voSave=()=>{try{localStorage.setItem('rediez-kotev-view',JSON.stringify(VO))}catch(e){}};
+const NCOL=['#e5483f','#f28c28','#f2c21b','#3fae5a','#2fa6d8','#7e57c2','#e35d9c'];   // the game's note colours (דו … סי)
+   // a shared piece opened from its link (?p=…): read-only, nothing is saved into this visitor's pieces
 function store(local){if(VIEW)return;const it=curItem();if(it){const m=JSON.stringify(music());if(JSON.stringify(it.m)!==m){it.m=JSON.parse(m);it.t=Date.now()}}if(!local&&typeof cloudSoon==='function')cloudSoon();
  try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(LK,JSON.stringify(LIBD))}catch(e){}}
 const save=()=>{const c=snap();if(lastSnap!==null&&c!==lastSnap){past.push(lastSnap);if(past.length>20)past.shift();fut=[]}lastSnap=c;store();hist()};
@@ -233,9 +255,9 @@ function spell(m,dir){const o=Math.floor(m/12)-1,s=((m%12)+12)%12,i=SEMI.indexOf
 
 // ---------- drawing ----------
 function draw(){
- const ph=innerWidth<600;SP=ph?9.5:12;
+ const ph=innerWidth<600;SP=(ph?9.5:12)*(RO()&&!printing?VO.z:1);const NM=RO()&&VO.nm,CO=RO()&&VO.col;
  const BAR=S.ts,Wd=SH.clientWidth||700,QW=SP*(ph?3:4.4),EW=SP*(ph?2.5:3.2),ST=staves(),GAP=SP*7,top=SP*4.2;
- const sh=ST.length*SP*4+(ST.length-1)*GAP,LH=sh+SP*(ph?6.4:7.5);
+ const sh=ST.length*SP*4+(ST.length-1)*GAP,LH=sh+SP*(ph?6.4:7.5)+(NM?SP*1.8:0);
  // events per staff: a note longer than what is left of the bar is split into tied pieces
  const EV=ST.map(({k})=>{const ev=[];let pos=0;S.v[k].forEach((n,i)=>{let left=n.dur;while(left>1e-9){const room=BAR-(pos%BAR),p=[4,2,1,.5].find(v=>v<=Math.min(left,room)+1e-9)||.5;   // a piece that can be written (whole, half, quarter, eighth)
   ev.push({n,i,k,dur:p,pos,tie:left-p>1e-9,tied:left<n.dur});pos+=p;left-=p}});return{ev,end:pos}});
@@ -280,7 +302,7 @@ function draw(){
      for(let d=TOP(c)-10;d>=n.d;d-=2)g+=ln(nx-SP*.45,yOf(d,c,sy),nx+SP*1.63,yOf(d,c,sy),1.3);
      const prev=(n.d in accSt)?accSt[n.d]:keyAlt(L7(n.d));
      if(!e.tied&&n.a!==prev){g+=gl(n.a===1?'sharp':n.a===-1?'flat':'natural',nx-SP*1.3,y);accSt[n.d]=n.a}
-     const hd=e.dur>=4?'nhWhole':e.dur>=2?'nhHalf':'nhBlack';g+=gl(hd,nx,y)+`<rect x="${(nx-SP*.8).toFixed(1)}" y="${(y-SP*1.3).toFixed(1)}" width="${(SP*2.8).toFixed(1)}" height="${(SP*2.6).toFixed(1)}" fill="transparent"/>`;
+     const hd=e.dur>=4?'nhWhole':e.dur>=2?'nhHalf':'nhBlack';g+=(CO?`<g fill="${NCOL[L7(n.d)]}">${gl(hd,nx,y)}</g>`:gl(hd,nx,y))+(NM&&!e.tied?`<text x="${(nx+SP*.6).toFixed(1)}" y="${Math.max(sy+SP*6.5,y+SP*2.3).toFixed(1)}" text-anchor="middle" font-size="${(SP*1.05).toFixed(1)}" font-weight="600" fill="${CO?NCOL[L7(n.d)]:'#1f2340b0'}">${HEB[L7(n.d)]}${n.a===1?'♯':n.a===-1?'♭':''}</text>`:'')+`<rect x="${(nx-SP*.8).toFixed(1)}" y="${(y-SP*1.3).toFixed(1)}" width="${(SP*2.8).toFixed(1)}" height="${(SP*2.6).toFixed(1)}" fill="transparent"/>`;
      G.push({e,x:nx,y,up:n.d<MID(c),g,whole:e.dur>=4});const hk=s.k+':'+e.i;if(!e.tied)HP[hk]={x:nx,y,up:n.d<MID(c),ri};if(!e.tie)HE[hk]={x:nx,y,up:n.d<MID(c),ri};
     });
     // beams: two eighths inside the same beat (not tied)
@@ -299,7 +321,7 @@ function draw(){
    const A=[[bx+SP*1.3,bi*BAR]];Object.keys(B.X).map(Number).sort((a,b)=>a-b).forEach(p=>{if(p>bi*BAR+1e-9)A.push([bx+B.X[p],p])});A.push([bx+B.w-SP*.5,(bi+1)*BAR]);
    lay.bars[bi]={ri,bx,w:B.w,A};   // x <-> time inside the bar, for a tap anywhere
    bx+=B.w;
-   if(bi===nb-1)o+=ln(bx-SP*.7,ly,bx-SP*.7,bot,1.3)+`<rect x="${(bx-SP*.42).toFixed(1)}" y="${ly}" width="${(SP*.42).toFixed(1)}" height="${(bot-ly).toFixed(1)}" fill="#1f2340"/>`+(printing||VIEW?'':`<rect class="endb" x="${(bx-SP*1.6).toFixed(1)}" y="${(ly-SP).toFixed(1)}" width="${(SP*2.6).toFixed(1)}" height="${(bot-ly+SP*2).toFixed(1)}" fill="transparent"><title>גוררים קדימה או אחורה כדי להוסיף או להוריד תיבות</title></rect>`);   // the end of the piece; drag it (Mali 17.12)
+   if(bi===nb-1)o+=ln(bx-SP*.7,ly,bx-SP*.7,bot,1.3)+`<rect x="${(bx-SP*.42).toFixed(1)}" y="${ly}" width="${(SP*.42).toFixed(1)}" height="${(bot-ly).toFixed(1)}" fill="#1f2340"/>`+(printing||RO()?'':`<rect class="endb" x="${(bx-SP*1.6).toFixed(1)}" y="${(ly-SP).toFixed(1)}" width="${(SP*2.6).toFixed(1)}" height="${(bot-ly+SP*2).toFixed(1)}" fill="transparent"><title>גוררים קדימה או אחורה כדי להוסיף או להוריד תיבות</title></rect>`);   // the end of the piece; drag it (Mali 17.12)
    else o+=ln(bx,ly,bx,bot,1.3);
   });
  });
@@ -380,15 +402,18 @@ function tone(m,t0,len){audio();const t=t0||ac.currentTime+.01;
  [[1,1],[2,.35],[3,.12],[4,.05]].forEach(([k,v])=>{const o=ac.createOscillator(),h=ac.createGain();h.gain.value=v/1.5;o.frequency.value=f*k;o.connect(h);h.connect(g);o.start(t);o.stop(t+L+.4)});
  lightKey(m,t)}
 let timers=[];
-function stopped(){now=new Set();W.classList.remove('playing');$('#pll').textContent='השמעה';draw()}
+function stopped(){now=new Set();W.classList.remove('playing');$('#pll').textContent='השמעה';vlab(false);draw()}
 function stop(){timers.forEach(clearTimeout);timers=[];srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];if(ac)PS.hush(ac);if(out){out.disconnect();out=null}stopped()}
 async function play(){if(W.classList.contains('playing')){stop();return}const ks=staves().map(s=>s.k);if(!ks.some(k=>S.v[k].length))return;
  audio();if(!PS.ready()){W.classList.add('playing');await Promise.race([psP,new Promise(r=>setTimeout(r,4000))]);if(!W.classList.contains('playing'))return}   // wait for the piano samples (once)
- srcs=[];const bt=60/92,t0=ac.currentTime+.12;let last=0;
- W.classList.add('playing');$('#pll').textContent='עצירה';
+ srcs=[];const bt=60/92/(RO()?VO.rate:1),t0=ac.currentTime+.12;let last=0;
+ W.classList.add('playing');$('#pll').textContent='עצירה';vlab(true);
  ks.forEach(k=>{let p=0;S.v[k].forEach((n,i)=>{const t=t0+p*bt;if(isN(n))tone(midi(n),t,n.dur*bt*.92);const key=k+':'+i;
   timers.push(setTimeout(()=>{now.add(key);draw()},(t-t0+.12)*1000));timers.push(setTimeout(()=>{now.delete(key);draw()},(t-t0+.12+n.dur*bt*.9)*1000));p+=n.dur});last=Math.max(last,p)});
+ if(RO()&&VO.met)for(let b=0;b<last-1e-9;b++)click(t0+b*bt,b%S.ts===0);   // the metronome: a click on every beat, the bar's first one stronger
  timers.push(setTimeout(stopped,(last*bt+.3)*1000))}
+function click(t,strong){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=strong?1760:1320;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(strong?.32:.2,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.08);srcs.push(o)}
+function vlab(on){const b=$('#vlisten');if(!b)return;b.classList.toggle('on',on);b.querySelector('span').textContent=on?'עצירה':'האזנה'}
 
 // ---------- piano keyboard (shown / hidden by the button) ----------
 function kbRange(){const o=12*kbOct;return innerWidth<500?[53+o,67+o]:[48+o,72+o]}   // Mali 16.12: opens with middle C in the middle (phone F3–G4, computer C3–C5)
@@ -416,7 +441,7 @@ function at(e){if(!lay)return null;const r=SH.getBoundingClientRect(),y=e.client
  const BAR=S.ts,b0=B.i*BAR,step=S.dur>=1?1:.5;t=b0+Math.min(BAR-step,Math.max(0,Math.floor((t-b0)/step+.3)*step));
  return{k,j:best.j,c,d:clamp(Math.round(TOP(c)-(y-best.sy)/(SP/2)),c),t,sy:best.sy,bar:B}}
 function tX(B,t){const A=B.A;for(let q=0;q+1<A.length;q++){const[x1,t1]=A[q],[x2,t2]=A[q+1];if(t>=t1-1e-9&&t<=t2+1e-9)return x1+(x2-x1)*(t-t1)/Math.max(1e-9,t2-t1)}return A[0][0]}
-SH.addEventListener('pointermove',e=>{const g=$('#ghost');if(!g)return;if(VIEW||slurMode||e.pointerType==='touch'||(sel&&!sel.auto)||e.target.closest('.n')||e.target.closest('.slg')){g.innerHTML='';return}
+SH.addEventListener('pointermove',e=>{const g=$('#ghost');if(!g)return;if(RO()||slurMode||e.pointerType==='touch'||(sel&&!sel.auto)||e.target.closest('.n')||e.target.closest('.slg')){g.innerHTML='';return}
  const a=at(e);if(!a)return;const ft=fit(a.k,a.t,S.dur),fb=lay.bars[Math.floor(ft/S.ts+1e-9)];if(!fb){g.innerHTML='';return}const p={x:tX(fb,ft)},sy=a.sy,T=TOP(a.c),y=sy+(T-a.d)*SP/2;let h='';
  if(restMode){g.innerHTML=`<g fill="#1f2340" opacity=".32">${restGl(S.dur,p.x,sy)}</g>`;return}
  for(let k=T+2;k<=a.d;k+=2)h+=ln(p.x-SP*.45,sy+(T-k)*SP/2,p.x+SP*1.63,sy+(T-k)*SP/2,1.2,'#1f234055');
@@ -429,7 +454,7 @@ let lastTap={key:'',t:0},offT=0;
 // a tap on a slur chooses it (blue): the delete button / Backspace removes it; a double tap removes it at once (Mali 17.12)
 let lastSl={key:'',t:0};
 function unslur(k,a,b){const arr=S.v[k];if(arr[a])delete arr[a].sl;if(arr[b])delete arr[b].se;selSl=null;save();draw()}
-SH.addEventListener('click',e=>{if(VIEW||skipClick||e.target.closest('.endb'))return;const sg=e.target.closest('.slg');
+SH.addEventListener('click',e=>{if(RO()||skipClick||e.target.closest('.endb'))return;const sg=e.target.closest('.slg');
  if(sg){const k=+sg.dataset.k,a=+sg.dataset.a,b=+sg.dataset.b,key=k+':'+a+':'+b,t=performance.now();
   if(lastSl.key===key&&t-lastSl.t<400){lastSl={key:'',t:0};unslur(k,a,b);return}
   lastSl={key,t};selSl={k,a,b};sel=null;draw();return}
@@ -446,7 +471,7 @@ SH.addEventListener('click',e=>{if(VIEW||skipClick||e.target.closest('.endb'))re
  const a=at(e);if(a)place(a.k,a.t,restMode?{r:1,dur:S.dur}:{d:a.d,a:keyAlt(L7(a.d)),dur:S.dur})});
 
 // ---------- computer keyboard ----------
-document.addEventListener('keydown',e=>{if(VIEW&&e.key!==' ')return;
+document.addEventListener('keydown',e=>{if(RO()&&e.key!==' ')return;
  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.altKey)return;
  if((e.ctrlKey||e.metaKey)&&(e.code==='KeyZ'||e.code==='KeyY')){e.preventDefault();travel(e.code==='KeyZ'&&!e.shiftKey);return}
  const L={KeyC:0,KeyD:1,KeyE:2,KeyF:3,KeyG:4,KeyA:5,KeyB:6}[e.code],c=e.ctrlKey||e.metaKey;
@@ -491,7 +516,7 @@ function nbSel(){const v=$('#nbv');if(!v)return;const n=Math.max(S.nb,wb());v.te
 function setNb(n,keep){n=Math.min(64,Math.max(wb(),n));if(n===Math.max(S.nb,wb())&&S.nb===n)return;S.nb=n;if(!keep)save();draw();nbSel()}
 nbSel();$('#nbm').onclick=()=>setNb(Math.max(S.nb,wb())-1);$('#nbp').onclick=()=>setNb(Math.max(S.nb,wb())+1);
 let endDrag=false,skipClick=false;
-SH.addEventListener('pointerdown',e=>{if(VIEW||!e.target.closest('.endb'))return;endDrag=true;e.preventDefault();e.stopPropagation()});
+SH.addEventListener('pointerdown',e=>{if(RO()||!e.target.closest('.endb'))return;endDrag=true;e.preventDefault();e.stopPropagation()});
 SH.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.endb'))e.preventDefault()},{passive:false});   // no scrolling while the end is dragged
 // col 0 = the end of the row above, so the only bar of a row can go too (Mali 17.12)
 addEventListener('pointermove',e=>{if(!endDrag||!lay||!lay.geo)return;const G=lay.geo,r=SH.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
@@ -596,6 +621,24 @@ EM.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)retur
  if(x==='midi')download(midiFile(),fname()+'.mid','audio/midi')});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!EM.hidden)menu(false);if(!LM.hidden)libMenu(false);if(!SM.hidden)shareMenu(false)}});
 
+// ---------- view mode: the writer's own צפייה / עריכה switch, and the shared-link page (Mali 17.12) ----------
+// looks like a song page: listen (speed, metronome), colours, note names, size, full screen, print / PDF; nothing can be edited
+const ZS=[.8,.9,1,1.15,1.3,1.5,1.75];
+function vtools(){$('#vtools').hidden=!RO();$('#vcol').checked=VO.col;$('#vnm').checked=VO.nm;$('#vmetro').checked=VO.met;$('#vrate').textContent=(VO.rate===1?'1':VO.rate)+'×';
+ const zi=ZS.indexOf(VO.z);$('#vzo').disabled=zi<=0;$('#vzi').disabled=zi>=ZS.length-1;$('#vzr').disabled=VO.z===1;$('#vfs').setAttribute('aria-pressed',W.classList.contains('fs'))}
+function setLook(v){if(W.classList.contains('playing'))stop();LOOK=v;W.classList.toggle('ro',RO());document.querySelectorAll('#mode [data-m]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='v')===v));
+ sel=null;selSl=null;if(slurMode)setSlur(false);if(restMode)setRest(false);$('#ttl').readOnly=$('#sub').readOnly=RO();vtools();draw()}
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setLook(b.dataset.m==='v')});
+$('#vlisten').onclick=play;
+$('#vrate').onclick=()=>{const R_=[1,.75,.5];VO.rate=R_[(R_.indexOf(VO.rate)+1)%R_.length];voSave();vtools();if(W.classList.contains('playing')){stop();play()}};
+$('#vmetro').onchange=e=>{VO.met=e.target.checked;voSave()};
+$('#vcol').onchange=e=>{VO.col=e.target.checked;voSave();draw()};
+$('#vnm').onchange=e=>{VO.nm=e.target.checked;voSave();draw()};
+const zoom=d=>{const i=ZS.indexOf(VO.z);VO.z=d===0?1:ZS[Math.min(ZS.length-1,Math.max(0,(i<0?2:i)+d))];voSave();vtools();draw()};
+$('#vzo').onclick=()=>zoom(-1);$('#vzi').onclick=()=>zoom(1);$('#vzr').onclick=()=>zoom(0);
+$('#vfs').onclick=()=>{setFs(!W.classList.contains('fs'));vtools()};
+$('#vprint').onclick=$('#vpdf').onclick=()=>{sel=null;draw();setTimeout(()=>print(),50)};
+
 // ---------- my pieces in the cloud + sharing (Mali 17.12) ----------
 // Signed in to 'החשבון שלי' → every piece is a row of Supabase public.pieces (dev/supabase-pieces.sql; RLS: own rows only):
 // id = 8 random letters (item.rid, also the share link), piece = {lid,title,sub,t,m}, shared = can be opened by its link.
@@ -657,16 +700,16 @@ function shareShow(it){const L=shLink(it.rid),T=(it.title||'').trim()||'יציר
 
 // a shared piece opened from its link
 const PID=new URLSearchParams(location.search).get('p');
-if(PID&&/^[A-Za-z0-9]{8}$/.test(PID)){VIEW=true;W.classList.add('view','loading');document.documentElement.classList.add('kview');   // view only (Mali 17.12): no editing, no copy button, no editor texts
+if(PID&&/^[A-Za-z0-9]{8}$/.test(PID)){VIEW=true;W.classList.add('view','ro','loading');document.documentElement.classList.add('kview');   // view only (Mali 17.12): no editing, no copy button, no editor texts
  $('#ttl').readOnly=$('#sub').readOnly=true;$('#ttl').value='';$('#sub').value='';
  S.v=[[],[]];S.nb=8;draw();
  (async()=>{let p=null;try{const SBU='https://orxehylrjaegqfxiurzd.supabase.co',SBK='sb_publishable_-zf5H0Z4Gzu2qb8bM8q5qw_B8cmSLuo';   // the public key (same as game.js); a plain fetch, no supabase-js to load for a visitor
    const r=await fetch(SBU+'/rest/v1/rpc/get_shared_piece',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify({pid:PID})});if(r.ok)p=await r.json()}catch(e){console.warn(e)}
-  if(!p||!p.m||!Array.isArray(p.m.v)){VIEW=false;W.classList.remove('view','loading');document.documentElement.classList.remove('kview');$('#ttl').readOnly=$('#sub').readOnly=false;history.replaceState(null,'',location.pathname);
+  if(!p||!p.m||!Array.isArray(p.m.v)){VIEW=false;W.classList.remove('view','ro','loading');$('#vtools').hidden=true;document.documentElement.classList.remove('kview');$('#ttl').readOnly=$('#sub').readOnly=false;history.replaceState(null,'',location.pathname);
    const it=curItem()||{};loadPiece(it.m?it:{m:music()});alert('לא מצאנו את היצירה מהקישור. אולי היא נמחקה.');return}
   const m=p.m;S.v=[0,1].map(k=>(m.v[k]||[]).filter(ok));S.ts=[2,3,4].includes(m.ts)?m.ts:4;S.key=m.key|0;S.nb=m.nb>=1&&m.nb<=64?m.nb:8;
   $('#ttl').value=p.title||'';$('#sub').value=p.sub||'';if(p.title)document.title=p.title+' – כותב תווים';
-  W.classList.remove('loading');sel=null;setClef(['g','f','p'].includes(m.clef)?m.clef:'g',false);draw();
+  W.classList.remove('loading');vtools();sel=null;setClef(['g','f','p'].includes(m.clef)?m.clef:'g',false);draw();
 })()}
 let preW='';addEventListener('beforeprint',()=>{preW=SH.style.width;SH.style.width='720px';printing=true;draw()});addEventListener('afterprint',()=>{SH.style.width=preW;printing=false;draw()});   // print only the bars that were written
 // sticky toolbar under the site's sticky header (its height differs on phones); a soft shadow once it sticks
