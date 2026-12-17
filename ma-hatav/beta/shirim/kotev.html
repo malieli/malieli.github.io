@@ -323,7 +323,13 @@ function place(k,t,item){
  S.v[k]=out;sel=null;act=k;if(isN(item))tone(midi(item));save();draw();
 }
 const cur=()=>sel?sel:S.v[act].length?{s:act,i:S.v[act].length-1}:null;   // the chosen note, else the last one written
-function del(){const c=cur();if(!c)return;S.v[c.s].splice(c.i,1);sel=sel&&c.i<S.v[c.s].length?{s:c.s,i:c.i}:null;save();draw()}
+// delete (Mali 17.12): a chosen note becomes a rest of the same length, so the notes after it keep their place (no 'domino');
+// a chosen rest is removed only at the end of the line; with nothing chosen the last thing written is removed (backspace while writing)
+function del(){const c=cur();if(!c)return;const arr=S.v[c.s],n=arr[c.i];
+ if(sel&&isN(n)){arr[c.i]={r:1,dur:n.dur}}
+ else if(sel&&c.i<arr.length-1)return;
+ else{arr.splice(c.i,1);while(sel&&arr.length&&!isN(arr[arr.length-1])&&c.i>=arr.length)arr.pop();sel=null}
+ save();draw()}
 function move(step,semi){const c=cur();if(!c)return;const n=S.v[c.s][c.i];if(!isN(n))return;
  if(semi){const p=spell(midi(n)+step);n.d=p.d;n.a=p.a}else{n.d+=step;n.a=keyAlt(L7(n.d))}
  if(sel)sel=c;tone(midi(n));save();draw()}
