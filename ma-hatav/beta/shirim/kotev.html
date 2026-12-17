@@ -493,8 +493,9 @@ nbSel();$('#nbm').onclick=()=>setNb(Math.max(S.nb,wb())-1);$('#nbp').onclick=()=
 let endDrag=false,skipClick=false;
 SH.addEventListener('pointerdown',e=>{if(VIEW||!e.target.closest('.endb'))return;endDrag=true;e.preventDefault();e.stopPropagation()});
 SH.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.endb'))e.preventDefault()},{passive:false});   // no scrolling while the end is dragged
+// col 0 = the end of the row above, so the only bar of a row can go too (Mali 17.12)
 addEventListener('pointermove',e=>{if(!endDrag||!lay||!lay.geo)return;const G=lay.geo,r=SH.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
- const row=Math.max(0,Math.floor((y-G.top+G.LH*.3)/G.LH)),col=Math.min(G.BPR,Math.max(1,Math.round((x-G.base)/G.bw)));setNb(row*G.BPR+col,true)});
+ const row=Math.max(0,Math.floor((y-G.top+G.LH*.3)/G.LH)),col=Math.min(G.BPR,Math.max(0,Math.round((x-G.base)/G.bw)));setNb(row*G.BPR+col,true)});
 addEventListener('pointerup',()=>{if(!endDrag)return;endDrag=false;skipClick=true;setTimeout(()=>skipClick=false,50);save();nbSel()});
 $('#ts').value=String(S.ts);$('#ts').onchange=()=>{S.ts=+$('#ts').value;save();draw()};   // time signature (Mali 16.12: 'צריך אפשרות לבחור קצב')
 $('#key').value=String(S.key);$('#key').onchange=()=>{S.key=+$('#key').value;S.v.forEach(a=>a.forEach(n=>{if(isN(n))n.a=keyAlt(L7(n.d))}));save();draw()};
