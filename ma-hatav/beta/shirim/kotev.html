@@ -73,7 +73,7 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 html.kfs,html.kfs body{overflow:hidden}
 .ttl{display:block;width:100%;border:0;border-bottom:1.5px solid transparent;background:none;font-family:inherit;font-size:21px;font-weight:700;line-height:1.3;color:#1f2340;padding:4px 2px 6px;margin:0 0 8px;text-align:center}
 .slg{cursor:pointer}.slg.on .sll{stroke:#2f7fd0;stroke-width:2}.sheet.slurring{touch-action:none;cursor:crosshair}.sheet.slurring .n{cursor:grab}.pop.shp{min-width:320px;max-width:min(92vw,400px);padding:14px 16px;font-size:15px;line-height:1.55}.shp b.t{display:block;font-size:16px;margin-bottom:2px}.shp small{display:block;opacity:.72;font-size:13px;margin-bottom:10px}
-.shp .lnk{display:block;direction:ltr;text-align:left;font-size:14px;background:#f4f7fb;border-radius:10px;padding:9px 11px;margin:4px 0 10px;word-break:break-all;user-select:all}
+.shp .acct label.upd,.shp .acct>small:not(.mail),.shp .acct b.t:has(+small:not(.mail)){display:none!important}.shp .acct{margin-top:4px}.shp .lnk{display:block;direction:ltr;text-align:left;font-size:14px;background:#f4f7fb;border-radius:10px;padding:9px 11px;margin:4px 0 10px;word-break:break-all;user-select:all}
 .shp .row{display:flex;gap:8px;flex-wrap:wrap}.shp .row button{font:inherit;font-size:15px;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid #1f234024;background:#fff;color:#1f2340;cursor:pointer}.shp .row button.go{background:#ffc928;border-color:#ffc928}.shp .msg{min-height:1.2em;font-size:14px;margin-top:8px}.shp .msg.bad{color:#b3261e}
 .kview .hero p,.kview article.doc{display:none!important}.wr.loading .sheet,.wr.loading .ttl{visibility:hidden}.wr.view .tb>*:not(.pl):not(#fs):not(.exx){display:none!important}.wr.view #kbd,.wr.view #hint{display:none!important}.wr.view .ttl{pointer-events:none}.wr.view .ttl:placeholder-shown{display:none}.wr.view .sheet{cursor:default}
 .ttl.sub{font-size:15px;font-weight:500;color:#1f2340b0;margin:-10px 0 10px;padding:2px 2px 4px}.ttl::placeholder{color:#1f234055}.ttl:hover{border-bottom-color:#1f234018}.ttl:focus{outline:none;border-bottom-color:#2fa6d8}
@@ -622,7 +622,7 @@ function shareStart(){
  if(!acc()){SB.innerHTML=SHT+'<div class="msg bad">השליחה לא זמינה כרגע.</div>';return}
  if(!S.v[0].some(isN)&&!S.v[1].some(isN)){SB.innerHTML=SHT+'<small>עוד אין תווים ביצירה. כותבים קודם, ואז שולחים.</small>';return}
  if(acc().signedIn())return shareNow();
- SB.innerHTML=SHT+'<small>כדי לשלוח יצירה צריך להתחבר עם מייל (בלי סיסמה). היצירות שלך יישמרו בחשבון, ומי שמקבל את הקישור לא צריך להתחבר.</small><div class="acbox"></div>';
+ SB.innerHTML=SHT+'<small>כדי לשלוח צריך להתחבר עם מייל.</small><div class="acbox"></div>';
  acc().mount(SB.querySelector('.acbox'));shPoll=setInterval(()=>{if(acc().signedIn()){clearInterval(shPoll);shareNow()}},800)}
 async function setShared(it,v){const c=await acc().client();if(!it.rid)it.rid=rid();
  const r=await c.from('pieces').upsert({...rowOf(it),shared:v});if(r.error)throw r.error;it.up=1;it.shared=v;store(true)}
