@@ -268,7 +268,7 @@ function draw(){
    const bx=x0-SP*1.1,m=(ly+bot)/2;o+=`<path d="M${bx+SP*.9},${ly} C${bx},${ly+SP*1.5} ${bx+SP*1.1},${m-SP*1.5} ${bx},${m} C${bx+SP*1.1},${m+SP*1.5} ${bx},${bot-SP*1.5} ${bx+SP*.9},${bot}" fill="none" stroke="#1f2340" stroke-width="2"/>`}
   let bx=base;
   row.forEach(bi=>{
-   const B=bars[bi];if(!printing||bi)o+=`<text x="${(bx+3).toFixed(1)}" y="${(ly-SP*.9).toFixed(1)}" font-size="${ph?10:11}" fill="#1f234080" direction="ltr">${bi+1}</text>`;   // bar numbers (Mali 17.12)
+   const B=bars[bi];if(bi&&bi===row[0])o+=`<text x="${(x0+2).toFixed(1)}" y="${(ly-SP*.9).toFixed(1)}" font-size="${ph?10:11}" fill="#1f234080" direction="ltr">${bi+1}</text>`;   // bar numbers at the start of each row, from the second row on, as in printed music (Mali 17.12)
    ST.forEach((s,j)=>{
     const sy=SY[j],c=s.c,accSt={},G=[];
     EV[j].ev.filter(e=>Math.floor(e.pos/BAR+1e-9)===bi).forEach(e=>{
@@ -309,8 +309,9 @@ function draw(){
   return `<path d="${d}" fill="none" stroke="transparent" stroke-width="14"/><path class="sll" d="${d}" fill="none" stroke="#1f2340" stroke-width="1.4" stroke-linecap="round"/>`};
  ST.forEach(({k})=>{let st=null;S.v[k].forEach((n,i)=>{if(!isN(n))return;
   if(n.se&&st!==null){const A=HP[k+':'+st],B=HE[k+':'+i];if(A&&B){const below=A.up,cx=SP*.6,on=selSl&&selSl.k===k&&selSl.a===st&&selSl.b===i;o+=`<g class="slg${on?' on':''}" data-k="${k}" data-a="${st}" data-b="${i}">`;
-    if(A.ri===B.ri)o+=arc(A.x+cx,B.x+cx,below,A.y,B.y);
-    else{o+=arc(A.x+cx,Wd-14,below,A.y,A.y);o+=arc(head+SP*1.5,B.x+cx,below,B.y,B.y)}o+='</g>'}st=null}
+    const sa=S.v[k][st].se?SP*.5:0,eb=n.sl?SP*.5:0;   // a note that ends one slur and starts the next: the two slurs don't touch (Mali 17.12)
+    if(A.ri===B.ri)o+=arc(A.x+cx+sa,B.x+cx-eb,below,A.y,B.y);
+    else{o+=arc(A.x+cx+sa,Wd-14,below,A.y,A.y);o+=arc(head+SP*1.5,B.x+cx-eb,below,B.y,B.y)}o+='</g>'}st=null}
   if(n.sl)st=i})});
  o+='<g id="ghost" pointer-events="none"></g>';
  SH.innerHTML=`<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" aria-hidden="true">${o}</svg>`;
