@@ -306,10 +306,10 @@ SONGS.forEach(s=>s.notes=s.n.split(',').map(x=>{const t=x.trim().split(' '),MK=[
 // ^ = fermata (hold) on this note (Mali 10.12, לרגו bar 15)
 // g:G4 = a grace note (small, before the beat's note — Mali 11.12: in Mozart they are the whole point) · tr = trill on this note · ( = a slur starts here, ) = it ends here · . = staccato dot · ! = staccatissimo wedge (Mali 11.12, מוזיקה לילית קטנה)
 // |: = a repeat starts at this note's bar, :| = repeat back after this note, [1 / [2 = this note opens the 1st / 2nd ending (Mali, 9.12)
-// beam groups: eighths and sixteenths that sit inside the same beat are joined (in 6/8, 3/8, 9/8, 12/8 a beat = dotted quarter, so eighths go in threes)
+// beam groups: eighths and sixteenths that sit inside the same beat are joined (in 6/8, 3/8, 9/8, 12/8 a beat = dotted quarter, so eighths go in threes); a quarter is never beamed (Mali 17.12: in 3/8 a quarter was drawn as an eighth)
 let grpId=0;
 SONGS.forEach(s=>{let pos=-(s.pk||0),cur=null;const[mn,md]=s.m.split('/').map(Number),U=md===8&&mn%3===0?1.5:1;const close=()=>{if(cur&&cur.length>1){const id=++grpId,up=cur.reduce((a,n)=>a+n.d,0)/cur.length<6;cur.forEach(n=>{n.grp=id;n.up=up})}cur=null};
-  s.notes.forEach(n=>{const beat=Math.floor((pos+1e-6)/U),inBeat=n.b<U&&Math.floor((pos+n.b-1e-6)/U)===beat;
+  s.notes.forEach(n=>{const beat=Math.floor((pos+1e-6)/U),inBeat=n.b<Math.min(U,1)&&Math.floor((pos+n.b-1e-6)/U)===beat;
     if(inBeat){if(cur&&cur.beat===beat)cur.push(n);else{close();cur=[n];cur.beat=beat}}else close();pos+=n.b;if(n.r)close();pos+=n.r});close()});
 // bar lines: a note that starts a new bar gets one before it; the last note gets the closing double line
 // a song may change its time signature: mc:'11:3/4,12:2/4' = from bar 11 in 3/4, from bar 12 back in 2/4 (bars counted without the pickup)
