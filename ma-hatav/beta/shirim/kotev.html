@@ -72,7 +72,7 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .wr.fs{position:fixed;inset:0;z-index:50;border-radius:0;box-shadow:none;overflow-y:auto;padding:14px max(14px,env(safe-area-inset-right)) 20px max(14px,env(safe-area-inset-left))}.wr.fs .hint{display:none}.wr.fs .sheet{min-height:calc(100svh - 240px)}
 html.kfs,html.kfs body{overflow:hidden}
 .ttl{display:block;width:100%;border:0;border-bottom:1.5px solid transparent;background:none;font-family:inherit;font-size:21px;font-weight:700;line-height:1.3;color:#1f2340;padding:4px 2px 6px;margin:0 0 8px;text-align:center}
-.ttl::placeholder{color:#1f234055}.ttl:hover{border-bottom-color:#1f234018}.ttl:focus{outline:none;border-bottom-color:#2fa6d8}
+.ttl.sub{font-size:15px;font-weight:500;color:#1f2340b0;margin:-10px 0 10px;padding:2px 2px 4px}.ttl::placeholder{color:#1f234055}.ttl:hover{border-bottom-color:#1f234018}.ttl:focus{outline:none;border-bottom-color:#2fa6d8}
 .pop.lib{min-width:300px;max-height:min(70svh,520px);overflow-y:auto}.pop .nw{display:flex;align-items:center;gap:9px;color:#1f2340}.pop .nw svg{width:20px;height:20px}
 .pop .lh{font-size:12.5px;opacity:.6;padding:8px 12px 2px}.li{display:flex;align-items:center;gap:4px;border-radius:9px}.li:hover{background:#f4f7fb}
 .li .op{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:auto!important;padding:7px 12px!important;min-width:0}.li .op b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.li .op small{font-weight:400}
@@ -111,6 +111,7 @@ html.kfs,html.kfs body{overflow:hidden}
   <button type="button" class="pl" id="play"><span class="i1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="i2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor"/></svg></span><span id="pll">השמעה</span></button>
  </div>
  <input class="ttl" id="ttl" type="text" maxlength="80" placeholder="שם היצירה" aria-label="שם היצירה" autocomplete="off">
+ <input class="ttl sub" id="sub" type="text" maxlength="80" placeholder="שם המלחין או כותרת משנה" aria-label="שם המלחין או כותרת משנה" autocomplete="off">
  <div class="sheet" id="sheet" role="img" aria-label="התווים שנכתבו"></div>
  <div class="kbd" id="kbd" hidden><div class="kbn"><button type="button" id="kl" aria-label="אוקטבה נמוכה יותר"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="keys" id="keys"></div><button type="button" id="kr" aria-label="אוקטבה גבוהה יותר"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
  <p class="hint" id="hint">לחיצה על תו בוחרת אותו: אפשר להזיז אותו, לשנות בחצי טון או למחוק. לחיצה כפולה מקצרת אותו בחצי. כשתו מסומן, לחיצה על המקלדת משנה אותו לצליל שנלחץ.</p>
@@ -122,7 +123,7 @@ html.kfs,html.kfs body{overflow:hidden}
 <li>בוחרים משקל (4/4, 3/4 או 2/4), בוחרים ערך (שלם, חצי, רבע או שמינית), ולוחצים על החמשה במקום שבו התו צריך לשבת. אפשר גם לפתוח את המקלדת ולנגן את התווים.</li>
 <li>לוחצים במקום שבו התו צריך להיות, גם באמצע תיבה או בתיבה מאוחרת יותר: הרווח לפניו מתמלא בהפסקות. לחיצה על הפסקה כותבת עליה. בבחירת מספר התיבות קובעים איפה היצירה נגמרת (קו סיום כפול); מי שכותב אחריו, הסוף זז איתו. תו שלם ממלא את כל התיבה, וחצי מתחיל בפעמה הראשונה או השלישית. תו חדש אף פעם לא מקצר תו שכבר כתוב: הוא נכתב אחריו.</li>
 <li>להפסקה לוחצים על כפתור ההפסקה ואז על החמשה. אם תו מסומן, הוא הופך להפסקה.</li>
-<li>כותבים שם ליצירה מעל התווים. כל יצירה נשמרת לבד בדפדפן, ובכפתור התיקייה (היצירות שלי) פותחים יצירה חדשה או חוזרים ליצירה קודמת.</li>
+<li>כותבים שם ליצירה מעל התווים, ומתחתיו שם המלחין או כותרת משנה. כל יצירה נשמרת לבד בדפדפן, ובכפתור התיקייה (היצירות שלי) פותחים יצירה חדשה או חוזרים ליצירה קודמת.</li>
 <li>החצים המעוגלים מבטלים או מחזירים את הצעדים האחרונים (עד 20). כפתור התו עם ה־× מוחק את התו האחרון. תו מסומן באמצע הופך בו להפסקה, כדי שהתווים שאחריו יישארו במקומם. בתיקייה, ליד כל יצירה, אפשר למחוק את כל היצירה. כפתור המסך המלא פורש את כותב התווים על כל המסך.</li>
 <li>הכפתורים ♭ ♯ ♮ שמים במול, דיאז או בקר לתו הנבחר (או לאחרון). בחלק מהסולמות הם כבר בסימני הסולם. במקלדת המחשב, − ו־+ מורידים או מעלים בחצי טון.</li>
 <li>התו האחרון שנכתב נשאר מסומן בכחול, כדי שתראו איפה אתם. החצים ▲ ▼ מעלים או מורידים את התו המסומן בתו אחד על החמשה (למשל מפה לסול).</li>
@@ -189,7 +190,7 @@ let printing=false,restMode=false,sel=null,act=0,now=new Set(),lay=null,kbOct=0;
 // undo / redo, 20 steps (Mali 16.12): every save() that changed the music (notes, clef, key, time) keeps the state before it
 const snap=()=>JSON.stringify({v:S.v,clef:S.clef,key:S.key,ts:S.ts,nb:S.nb});let past=[],fut=[],lastSnap=null;
 // my pieces (Mali 16.12: a name for the piece, keep each page, move between them; a new page must not just wipe the old one)
-// localStorage 'rediez-kotev-lib' = {cur, items:[{id, title, t (last change), m:{clef,key,ts,v}}]}; the open piece is saved on every change
+// localStorage 'rediez-kotev-lib' = {cur, items:[{id, title, sub (composer / subtitle), t (last change), m:{clef,key,ts,nb,v}}]}; the open piece is saved on every change
 const LK='rediez-kotev-lib';let LIBD={cur:'',items:[]};
 try{const o=JSON.parse(localStorage.getItem(LK));if(o&&Array.isArray(o.items))LIBD=o}catch(e){}
 LIBD.items=LIBD.items.filter(x=>x&&x.id&&x.m&&Array.isArray(x.m.v));LIBD.del=LIBD.del||{};   // del = deleted piece ids (so the account sync doesn't bring them back)
@@ -315,8 +316,8 @@ function fit(k,t,dur){const BAR=S.ts,b0=Math.floor(t/BAR+1e-9)*BAR,al=Math.min(d
   if(s0<t-1e-9&&e0>t+1e-9)return e0;
   if(s0<t-1e-9&&e0>t1+1e-9)t1=e0}
  return t1}
-function place(k,t,item){
- t=fit(k,t,item.dur);
+function place(k,t,item,exact){
+ if(!exact)t=fit(k,t,item.dur);
  const BAR=S.ts,arr=S.v[k],seg=[];let p=0;arr.forEach(n=>{seg.push({s:p,e:p+n.dur,n});p+=n.dur});
  const t2=t+item.dur,keep=[];
  if(t>p+1e-9)keep.push({s:p,e:t,n:{r:1}});
@@ -345,8 +346,7 @@ function move(step,semi){const c=cur();if(!c)return;const n=S.v[c.s][c.i];if(!is
 function near(l){const nn=S.v[act].filter(isN),c=sel&&isN(S.v[sel.s][sel.i])?S.v[sel.s][sel.i]:nn[nn.length-1],ref=c?c.d:MID(cOf(act))-4;let b=null;for(let o=1;o<8;o++){const d=o*7+l;if(b==null||Math.abs(d-ref)<Math.abs(b-ref))b=d}return b}
 // a chosen note + a key (on-screen or letter) = that note changes to the key's pitch and stays chosen (Mali 16.12); a chosen rest becomes that note
 function repitch(d,a){const n=S.v[sel.s][sel.i],o={d,a,dur:n.dur};S.v[sel.s][sel.i]=o;tone(midi(o));save();draw()}
-function toggleDur(s,i){const n=S.v[s][i];n.dur=n.dur===.5?1:n.dur/2;   // double tap halves it (whole → half → quarter → eighth → quarter)
- sel={s,i};save();draw()}
+function toggleDur(s,i){const n=S.v[s][i];setLen(s,i,n.dur===.5?1:n.dur/2)}   // double tap halves it (whole → half → quarter → eighth; an eighth goes back to a quarter), in its own place
 
 // ---------- sound: the song pages' piano (MuseScore samples, sounds/piano-ms.json); a soft synthesised tone until it has loaded ----------
 let ac=null,out=null,srcs=[],psP=null;const PS=makePiano();
@@ -410,9 +410,10 @@ SH.addEventListener('click',e=>{const n=e.target.closest('.n');
  if(n&&S.v[+n.dataset.s][+n.dataset.i].r&&!(sel&&sel.s===+n.dataset.s&&sel.i===+n.dataset.i)&&lastTap.key!==n.dataset.s+':'+n.dataset.i){   // a tap on a rest = write over it
   const a=at(e);if(a&&!restMode){lastTap={key:n.dataset.s+':'+n.dataset.i,t:performance.now()};place(a.k,a.t,{d:a.d,a:keyAlt(L7(a.d)),dur:S.dur});return}}
  if(n){const s=+n.dataset.s,i=+n.dataset.i,key=s+':'+i,t=performance.now();clearTimeout(offT);
-  if(lastTap.key===key&&t-lastTap.t<350){lastTap={key:'',t:0};toggleDur(s,i);return}   // double tap
+  if(lastTap.key===key&&t-lastTap.t<350){const ch=lastTap.changed;lastTap={key:'',t:0};if(!ch)toggleDur(s,i);return}   // double tap
   lastTap={key,t};
   if(sel&&sel.s===s&&sel.i===i){offT=setTimeout(()=>{sel=null;draw()},360);return}   // tap the chosen note again = let go (unless it was a double tap)
+  if(!restMode&&isN(S.v[s][i])&&S.v[s][i].dur!==S.dur){lastTap.changed=1;setLen(s,i,S.dur);return}   // a tap on a note with another value chosen = the note takes that value
   sel={s,i};act=s;if(isN(S.v[s][i]))tone(midi(S.v[s][i]));draw();return}
  const a=at(e);if(a)place(a.k,a.t,restMode?{r:1,dur:S.dur}:{d:a.d,a:keyAlt(L7(a.d)),dur:S.dur})});
 
@@ -437,7 +438,12 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&sel){sel=null;draw()}});
 
 // ---------- toolbar ----------
-function setDur(v){S.dur=v;document.querySelectorAll('[data-dur]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dur===v));if(sel&&!sel.auto){S.v[sel.s][sel.i].dur=v;draw()}save()}
+function setDur(v){S.dur=v;document.querySelectorAll('[data-dur]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dur===v));if(sel&&!sel.auto){setLen(sel.s,sel.i,v);return}save()}
+// a note gets a new length in its own place (Mali 17.12: a half chosen + a tap on a whole note = it becomes a half): shorter = the rest of its time
+// becomes a rest, so the notes after it stay put; longer = it writes over what follows
+function setLen(k,i,v){const arr=S.v[k],n=arr[i];if(!n||n.dur===v)return;let t=0;for(let q=0;q<i;q++)t+=arr[q].dur;
+ if(v<n.dur){arr.splice(i,1,Object.assign({},n,{dur:v}),...pieces(t+v,n.dur-v,S.ts).map(d=>({r:1,dur:d})));sel={s:k,i};act=k;if(isN(n))tone(midi(n));save();draw()}
+ else{place(k,t,Object.assign({},n,{dur:v}),true);if(sel)delete sel.auto}}
 document.querySelectorAll('[data-dur]').forEach(b=>b.onclick=()=>setDur(+b.dataset.dur));
 // ♭ ♯ ♮ on screen (Mali 16.12: − / + only on the computer keyboard): set the chosen note's (or the last note's) sign
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{if(cur())move(+b.dataset.step,false)});   // ▲ ▼ = one step on the staff (פה → סול), Mali 17.12
@@ -468,7 +474,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 addEventListener('keydown',e=>{if(e.key==='Escape'&&W.classList.contains('fs')&&EM.hidden&&!sel)setFs(false)});
 $('#play').onclick=play;$('#del').onclick=del;$('#hb').onclick=()=>travel(true);$('#hf').onclick=()=>travel(false);
 function loadPiece(it){if(W.classList.contains('playing'))stop();LIBD.cur=it.id;const m=it.m;S.v=[0,1].map(k=>(m.v[k]||[]).filter(ok));S.ts=m.ts||4;S.key=m.key||0;S.nb=m.nb||8;
- past=[];fut=[];lastSnap=null;sel=null;act=0;$('#ts').value=String(S.ts);nbSel();$('#key').value=String(S.key);$('#ttl').value=it.title||'';setClef(m.clef||'g',false);hist();draw()}
+ past=[];fut=[];lastSnap=null;sel=null;act=0;$('#ts').value=String(S.ts);nbSel();$('#key').value=String(S.key);$('#ttl').value=it.title||'';$('#sub').value=it.sub||'';setClef(m.clef||'g',false);hist();draw()}
 function newPiece(){const it={id:'p'+Date.now().toString(36),title:'',t:Date.now(),m:{clef:S.clef==='p'?'p':S.clef,key:0,ts:S.ts,nb:8,v:[[],[]]}};LIBD.items.unshift(it);loadPiece(it);setTimeout(()=>$('#ttl').focus(),60)}
 const LM=$('#libm');let sure='';
 const when=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return `${d.getDate()}.${d.getMonth()+1} · ${z(d.getHours())}:${z(d.getMinutes())}`};
@@ -485,13 +491,16 @@ LM.addEventListener('click',e=>{const o=e.target.closest('[data-id]'),r=e.target
  if(r){const id=r.dataset.rm;if(sure!==id){sure=id;libList();return}   // a second tap deletes ("למחוק?")
   LIBD.items=LIBD.items.filter(x=>x.id!==id);LIBD.del[id]=Date.now();sure='';
   if(id===LIBD.cur){const nx=[...LIBD.items].sort((a,b)=>b.t-a.t)[0];if(nx)loadPiece(nx);else newPiece()}store();libList()}});
-$('#ttl').value=(curItem()||{}).title||'';
+$('#ttl').value=(curItem()||{}).title||'';$('#sub').value=(curItem()||{}).sub||'';
 // signed in to 'החשבון שלי'? the pieces travel with the account (game.js ACCOUNT block: kotev); when a sync brings changes, read them again
 if(typeof ACCT!=='undefined'&&ACCT.onChange)ACCT.onChange(()=>{let o=null;try{o=JSON.parse(localStorage.getItem(LK))}catch(e){}if(!o||!Array.isArray(o.items))return;
  const was=curItem(),wasM=was?JSON.stringify(was.m):'';LIBD=o;LIBD.del=LIBD.del||{};LIBD.cur=was&&LIBD.items.some(x=>x.id===was.id)?was.id:LIBD.cur;
  const it=curItem()||LIBD.items[0];if(it&&(it!==was&&(!was||it.id!==was.id||JSON.stringify(it.m)!==wasM)))loadPiece(it);else if(!it)newPiece();if(!LM.hidden)libList()});
 $('#ttl').addEventListener('input',()=>{const it=curItem();if(it){it.title=$('#ttl').value;it.t=Date.now();store()}});
 $('#ttl').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+// second line under the title: the composer or a subtitle (Mali 17.12) - saved with the piece, printed, MusicXML <creator type="composer">
+$('#sub').addEventListener('input',()=>{const it=curItem();if(it){it.sub=$('#sub').value;it.t=Date.now();store()}});
+$('#sub').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 document.addEventListener('pointerdown',()=>{if(!ac)audio()},{once:true,capture:true});   // start loading the piano at the first touch
 
 // ---------- print / MusicXML / MIDI (Mali 16.12) ----------
@@ -515,7 +524,7 @@ function musicxml(){
   SC.forEach((B,j)=>{if(j)m+=`<backup><duration>${S.ts*DIV}</duration></backup>`;B[b].forEach(e=>m+=note(e,j+1))});
   if(b===nb-1)m+='<barline location="right"><bar-style>light-heavy</bar-style></barline>';m+='</measure>'}
  return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">\n`+
-  `<score-partwise version="4.0"><work><work-title>${esc(($('#ttl').value||'').trim())}</work-title></work><identification><encoding><software>rediez.co.il – כותב תווים</software></encoding></identification>`+
+  `<score-partwise version="4.0"><work><work-title>${esc(($('#ttl').value||'').trim())}</work-title></work><identification>${($('#sub').value||'').trim()?`<creator type="composer">${esc($('#sub').value.trim())}</creator>`:''}<encoding><software>rediez.co.il – כותב תווים</software></encoding></identification>`+
   `<part-list><score-part id="P1"><part-name>${grand?'Piano':'Music'}</part-name></score-part></part-list><part id="P1">${m}</part></score-partwise>\n`}
 function midiFile(){   // format 0, one track, 480 ticks a quarter, the same tempo as the player (92)
  const PPQ=480,ev=[];staves().forEach(({k})=>{let p=0;S.v[k].forEach(n=>{if(isN(n)){const m=midi(n);ev.push([Math.round(p*PPQ),0x90,m,80],[Math.round((p+n.dur)*PPQ)-1,0x80,m,0])}p+=n.dur})});
