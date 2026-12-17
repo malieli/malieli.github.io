@@ -53,7 +53,7 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .tpp{margin:2px 0 0;font-size:13px;opacity:.75;min-height:1em}
 .hint{font-size:15px;margin:-2px 0 0}.hint a{font-weight:600}
 .quiz{max-width:680px;margin:14px auto 10px}.qcard{background:#fff;border-radius:16px;padding:14px 16px 12px;box-shadow:0 1px 8px #1f234012;text-align:center;color:#1f2340}
-.qq{margin:0 0 8px;font-weight:600}.qpic{max-width:190px;margin:0 auto 10px;color:#1f2340;border:0;padding:0;background:none;box-shadow:none}.qpic:empty{display:none}.qpic.bar{max-width:290px}
+.qq{margin:0 0 8px;font-weight:600}.qpic{max-width:190px;margin:0 auto 10px;color:#1f2340;border:0;padding:0;background:none;box-shadow:none}.qpic:empty{display:none}.qpic.bar{max-width:290px}.qpic.one{max-width:96px}
 .qpic svg,.pb svg,.cex svg{display:block;width:100%;height:auto;direction:ltr}
 .co{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;direction:ltr}.co button{font:inherit;font-weight:600;font-size:15.5px;padding:8px 16px;border-radius:12px;border:1.5px solid #1f23401f;background:#f4f7fb;color:#1f2340;cursor:pointer;transition:background .2s,border-color .2s}
 .co button:hover{border-color:#1f234055}.co button.no{background:#fde4e2;border-color:#e8453c;animation:sh .35s}.co button.yes{background:#ddf2e1;border-color:#3fae5a}
@@ -74,7 +74,7 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .fin{display:flex;align-items:center;gap:20px;background:#fff;border-radius:18px;padding:16px 22px;box-shadow:0 2px 14px #1f234012;border-top:5px solid #3fae5a;margin:10px 0 16px;max-width:720px}
 .fin img{width:120px;height:auto;flex:none}.fin b{display:block;font-size:22px;color:#2e8a46;margin-bottom:4px}.fin span{font-size:16px}.fin[hidden]{display:none}.fin.pop{animation:okIn .6s cubic-bezier(.45,0,.2,1)}
 @keyframes okIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (max-width:600px){.learn{font-size:16px}.fin{flex-direction:column;text-align:center;gap:8px}.co .pb{width:88px;padding:4px}.co.wide .pb{width:46%}.co button{padding:8px 13px}.co.two .row{gap:5px}.co.two .row:first-child{flex-wrap:nowrap;width:100%}.co.two .row:first-child button{padding:8px 0;flex:1 1 0;min-width:0;max-width:52px}
+@media (max-width:600px){.learn{font-size:16px}.fin{flex-direction:column;text-align:center;gap:8px}.co .pb{width:88px;padding:4px}.co.wide .pb{width:46%}.co button{padding:8px 13px}.co.two .row,.co.names{gap:5px}.co.two .row:first-child,.co.names{flex-wrap:nowrap;width:100%}.co.two .row:first-child button,.co.names button{padding:8px 0;flex:1 1 0;min-width:0;max-width:52px}.co.names button{max-width:90px}.co.names:has(>:nth-child(7)) button{max-width:52px}.co.grid{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:340px;margin:0 auto}.co.grid button{padding:8px 6px}
 .toc{top:55px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}.tl{gap:6px}.tl a span{display:none}.tl i{width:28px;height:28px;font-size:13px}.tpp{margin:0;font-size:14px}.learn h2{font-size:21px}}
 @media (prefers-reduced-motion:reduce){.tl i,.co button{transition:none;animation:none}}
 </style></head><body>
@@ -153,12 +153,12 @@ document.querySelectorAll('.qz').forEach(Q=>{const D=JSON.parse(Q.querySelector(
   function pick(){const out=[];Object.entries(D.mix).forEach(([g,n])=>{const c=shuf(D.pool.filter(q=>q.g===g&&!last.includes(q)));out.push(...(c.length>=n?c:shuf(D.pool.filter(q=>q.g===g))).slice(0,n))});
     last=out;return shuf(out)}
   function draw(){const q=round[qi];tried=false;busy=false;MSG.textContent='';CNT.textContent='שאלה '+(qi+1)+' מתוך '+QL;
-    QQ.textContent=q.q;PIC.innerHTML=q.s||'';PIC.classList.toggle('bar',!!q.r);
+    QQ.textContent=q.q;PIC.innerHTML=q.s||'';PIC.classList.toggle('bar',!!q.r);PIC.classList.toggle('one',q.g==='e');
     if(q.r){PIC.style.cursor='pointer';PIC.title='לחצו כדי לשמוע';PIC.onclick=()=>playR(q.r)}else{PIC.style.cursor='';PIC.title='';PIC.onclick=null}
     PIC.setAttribute('aria-label',q.s?'התמונה של השאלה':'');OP.classList.toggle('wide',!!q.wide);OP.innerHTML='';
     if(D.two){sel=[null,null];OP.classList.add('two');D.fixed.forEach((row,r)=>{const g=document.createElement('div');g.className='row';g.setAttribute('role','group');g.setAttribute('aria-label',r?'הסימן':'שם התו');
       row.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.setAttribute('aria-pressed','false');b.onclick=()=>pick2(b,r,i);g.appendChild(b)});OP.appendChild(g)});return}
-    OP.classList.remove('two');
+    OP.classList.remove('two');OP.classList.toggle('names',!q.o&&!q.p);OP.classList.toggle('grid',!!q.o&&q.o.length===4);   // phones (Mali 17.12): fixed names always one line; 4 text answers = 2×2
     const labels=q.o||D.fixed;(q.p||labels).forEach((x,i)=>{const b=document.createElement('button');b.type='button';
       if(q.p){b.className='pb';b.innerHTML=x;b.setAttribute('aria-label',q.pl[i])}else b.textContent=x;b.onclick=()=>answer(b,i);OP.appendChild(b)})}
   // quiz 2: a name and a sign; checked once both are chosen. A wrong part turns red and is cleared, the right part stays chosen.
