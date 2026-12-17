@@ -653,8 +653,22 @@ function cloud(){if(VIEW||!acc()||!acc().signedIn())return Promise.resolve(false
  cBusy=(async()=>{try{const c=await acc().client();LIBD.delR=LIBD.delR||[];
   if(LIBD.delR.length){const d=await c.from('pieces').delete().in('id',LIBD.delR);if(!d.error)LIBD.delR=[]}
   const r=await c.from('pieces').select('id,piece,shared');if(r.error)throw r.error;
-  const remote=new Map(r.data.map(x=>[x.id,x]));const was=curItem(),wasM=was?JSON.stringify([was.m,was.title,was.sub]):'';let changed=false;
+  let changed=false;
+  // Mali 17.12 (bug: every piece twice in 'היצירות שלי'): pieces used to travel inside account_data, so two devices held the same
+  // piece (same lid) without a row id; each gave it its own id and uploaded it. Rows with the same lid are ONE piece: the newest
+  // version wins, kept under the shared row's id if one is shared (its link keeps working); the other rows are deleted here and there.
+  const byL=new Map();r.data.forEach(x=>{const l=(x.piece||{}).lid;if(!l)return;if(!byL.has(l))byL.set(l,[]);byL.get(l).push(x)});
+  const drop=[],fix=[];
+  byL.forEach(g=>{if(g.length<2)return;const newest=g.reduce((a,b)=>(((b.piece||{}).t||0)>((a.piece||{}).t||0)?b:a));const keep=g.find(x=>x.shared)||newest;
+   if(keep!==newest){keep.piece=Object.assign({},newest.piece);fix.push(keep)}
+   g.forEach(x=>{if(x!==keep)drop.push(x.id)})});
+  if(drop.length){const d=await c.from('pieces').delete().in('id',drop);if(d.error)throw d.error;
+   r.data=r.data.filter(x=>!drop.includes(x.id));LIBD.items=LIBD.items.filter(it=>!drop.includes(it.rid));changed=true}
+  for(const x of fix){const u=await c.from('pieces').upsert({id:x.id,piece:x.piece,updated_at:new Date(x.piece.t||Date.now()).toISOString()});if(u.error)throw u.error}
+  const remote=new Map(r.data.map(x=>[x.id,x]));const was=curItem(),wasM=was?JSON.stringify([was.m,was.title,was.sub]):'';
   r.data.forEach(x=>{const p=x.piece||{};if(!p.m||!Array.isArray(p.m.v))return;const it=LIBD.items.find(y=>y.rid===x.id);
+   const same=!it&&p.lid&&LIBD.items.find(y=>y.id===p.lid&&!remote.has(y.rid||''));   // the same piece here, not yet joined to a row (or joined to a row that's gone): join it to this row
+   if(same){same.rid=x.id;same.up=1;same.shared=!!x.shared;if((p.t||0)>(same.t||0))Object.assign(same,{title:p.title||'',sub:p.sub||'',t:p.t,m:p.m});changed=true;return}
    if(!it){const id=LIBD.items.some(y=>y.id===p.lid)||!p.lid?'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5):p.lid;
     LIBD.items.push({id,rid:x.id,up:1,shared:!!x.shared,title:p.title||'',sub:p.sub||'',t:p.t||0,m:p.m});changed=true;return}
    it.up=1;it.shared=!!x.shared;if((p.t||0)>(it.t||0)){Object.assign(it,{title:p.title||'',sub:p.sub||'',t:p.t,m:p.m});changed=true}});
