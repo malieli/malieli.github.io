@@ -254,7 +254,7 @@ function draw(){
  const base=head+SP*2.6,bw=(Wd-10-base)/BPR,rows=[];for(let i=0;i<nb;i+=BPR)rows.push(bars.slice(i,i+BPR).map((b,j)=>i+j));
  bars.forEach(b=>{const f=bw/b.w;b.w=bw;Object.keys(b.X).forEach(p=>b.X[p]*=f)});
  const H=rows.length*LH+SP*1.2;let o='';
- lay={rows:[],open:[],bars:[]};const HP={},HE={};   // note heads: first piece / last piece, for slurs
+ lay={rows:[],open:[],bars:[]};const HP={},HE={};lay.HP=HP;   // note heads: first piece / last piece, for slurs
  const yOf=(d,c,sy)=>sy+(TOP(c)-d)*SP/2;
  rows.forEach((row,ri)=>{
   const ly=top+ri*LH,SY=ST.map((s,j)=>ly+j*(SP*4+GAP)),end=base+row.length*bw,bot=SY[SY.length-1]+4*SP;
@@ -498,7 +498,15 @@ function setSlur(v){slurMode=v;$('#slr').setAttribute('aria-pressed',v);SH.class
 $('#slr').onclick=()=>setSlur(!slurMode);
 SH.addEventListener('pointerdown',e=>{if(!slurMode)return;const n=e.target.closest('.n');slFrom=n&&isN(S.v[+n.dataset.s][+n.dataset.i])?{s:+n.dataset.s,i:+n.dataset.i}:null;
  if(slFrom){e.preventDefault();try{SH.releasePointerCapture(e.pointerId)}catch(_){}}});
-addEventListener('pointerup',e=>{if(!slurMode||!slFrom)return;const f=slFrom;slFrom=null;const el=document.elementFromPoint(e.clientX,e.clientY),n=el&&el.closest&&el.closest('#sheet .n');if(!n)return;
+// while dragging, a slur follows the finger from the first note (Mali 17.12); over a note of the same staff it snaps to that note
+addEventListener('pointermove',e=>{if(!slurMode||!slFrom)return;const g=$('#ghost'),A=lay&&lay.HP[slFrom.s+':'+slFrom.i];if(!g||!A)return;
+ const r=SH.getBoundingClientRect();let x=e.clientX-r.left,y=e.clientY-r.top;
+ const el=document.elementFromPoint(e.clientX,e.clientY),n=el&&el.closest&&el.closest('#sheet .n'),B=n&&+n.dataset.s===slFrom.s&&+n.dataset.i!==slFrom.i?lay.HP[n.dataset.s+':'+n.dataset.i]:null;
+ const below=A.up,dy=below?SP*.95:-SP*.95,x1=A.x+SP*.6,y1=A.y+dy;let x2=x,y2=y;if(B){x2=B.x+SP*.6;y2=B.y+dy}
+ const h=Math.min(SP*1.6,SP*.5+Math.abs(x2-x1)*.05)*(below?1:-1),c=(below?Math.max(y1,y2):Math.min(y1,y2))+h*2;
+ g.innerHTML=`<path d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${((x1+x2)/2).toFixed(1)},${c.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${B?'#2f7fd0':'#2f7fd099'}" stroke-width="1.8" stroke-linecap="round"/>`});
+addEventListener('pointercancel',()=>{if(slFrom){slFrom=null;const g=$('#ghost');if(g)g.innerHTML=''}});
+addEventListener('pointerup',e=>{if(!slurMode||!slFrom)return;const f=slFrom;slFrom=null;{const g=$('#ghost');if(g)g.innerHTML=''}const el=document.elementFromPoint(e.clientX,e.clientY),n=el&&el.closest&&el.closest('#sheet .n');if(!n)return;
  const s2=+n.dataset.s;let a=f.i,b=+n.dataset.i;if(s2!==f.s||a===b||!isN(S.v[s2][b]))return;if(a>b)[a,b]=[b,a];const arr=S.v[s2];
  if(arr[a].sl&&arr[b].se){delete arr[a].sl;delete arr[b].se}else{arr[a].sl=1;arr[b].se=1}
  tone(midi(arr[b]));save();draw()});
