@@ -146,7 +146,7 @@ html.kfs,html.kfs body{overflow:hidden}
 </article>
 </main>
 <footer><div class="fi"><nav class="fl" aria-label="קישורים"><a href="tavim.html">תווים לשירים</a><a href="../">משחק קריאת תווים</a><a href="contact.html" data-feature="contact">צור קשר</a><a href="blank.html" data-feature="blank">דפי תווים ריקים</a><a href="kriat-tavim.html" data-feature="learnlink">מדריך קריאת תווים</a><a href="halilit.html" data-feature="recorder">תווים לחלילית</a><a href="gitara.html" data-feature="guitar">טאבים לגיטרה</a><a href="metronom.html" data-feature="metrolink">מטרונום אונליין</a><a href="tuner.html" data-feature="tunerlink">טיונר אונליין</a><a href="akordim.html" data-feature="chordslink">טבלת אקורדים לגיטרה</a><a href="kotev.html" data-feature="kotevlink">כותב תווים</a><a href="access.html">הצהרת נגישות</a><a href="terms.html" data-feature="legal">תקנון</a><a href="privacy.html" data-feature="legal">פרטיות</a></nav><p class="fc">© רה דיאז – מדברים מוזיקה · כל הזכויות שמורות</p></div></footer>
-<script src="list.js?v=2010d94b" defer></script>
+<script src="list.js?v=252e3019" defer></script>
 <script>
 function makePiano(O={}){let M=null,B=null,bus=null,I=null;const live={},W=!!O.wind;
   function dec(AC,u){return new Promise(ok=>{try{const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let j=0;j<b.length;j++)a[j]=b.charCodeAt(j);AC.decodeAudioData(a.buffer,ok,()=>ok(null))}catch(e){ok(null)}})}
@@ -209,7 +209,7 @@ const curItem=()=>LIBD.items.find(x=>x.id===LIBD.cur);
 if(!curItem()){const it={id:'p'+Date.now().toString(36),title:'',t:Date.now(),m:music()};LIBD.items.unshift(it);LIBD.cur=it.id}   // the page written so far becomes the first piece
 else{const m=curItem().m;S.clef=m.clef;S.key=m.key;S.ts=m.ts;S.nb=m.nb||8;S.v=[0,1].map(k=>(m.v[k]||[]).filter(ok))}
 let VIEW=false;   // a shared piece opened from its link (?p=…): read-only, nothing is saved into this visitor's pieces
-function store(){if(VIEW)return;const it=curItem();if(it){const m=JSON.stringify(music());if(JSON.stringify(it.m)!==m){it.m=JSON.parse(m);it.t=Date.now()}}
+function store(local){if(VIEW)return;const it=curItem();if(it){const m=JSON.stringify(music());if(JSON.stringify(it.m)!==m){it.m=JSON.parse(m);it.t=Date.now()}}if(!local&&typeof cloudSoon==='function')cloudSoon();
  try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(LK,JSON.stringify(LIBD))}catch(e){}}
 const save=()=>{const c=snap();if(lastSnap!==null&&c!==lastSnap){past.push(lastSnap);if(past.length>20)past.shift();fut=[]}lastSnap=c;store();hist()};
 function hist(){const b=$('#hb'),f=$('#hf');if(b)b.disabled=!past.length;if(f)f.disabled=!fut.length}
@@ -527,13 +527,9 @@ $('#newp').onclick=()=>{libMenu(false);newPiece()};
 LM.addEventListener('click',e=>{const o=e.target.closest('[data-id]'),r=e.target.closest('[data-rm]');
  if(o){const it=LIBD.items.find(x=>x.id===o.dataset.id);libMenu(false);if(it&&it.id!==LIBD.cur)loadPiece(it);return}
  if(r){const id=r.dataset.rm;if(sure!==id){sure=id;libList();return}   // a second tap deletes ("למחוק?")
-  LIBD.items=LIBD.items.filter(x=>x.id!==id);LIBD.del[id]=Date.now();sure='';
+  const gone=LIBD.items.find(x=>x.id===id);if(gone&&gone.rid&&gone.up)(LIBD.delR=LIBD.delR||[]).push(gone.rid);LIBD.items=LIBD.items.filter(x=>x.id!==id);LIBD.del[id]=Date.now();sure='';
   if(id===LIBD.cur){const nx=[...LIBD.items].sort((a,b)=>b.t-a.t)[0];if(nx)loadPiece(nx);else newPiece()}store();libList()}});
 $('#ttl').value=(curItem()||{}).title||'';$('#sub').value=(curItem()||{}).sub||'';
-// signed in to 'החשבון שלי'? the pieces travel with the account (game.js ACCOUNT block: kotev); when a sync brings changes, read them again
-if(typeof ACCT!=='undefined'&&ACCT.onChange)ACCT.onChange(()=>{let o=null;try{o=JSON.parse(localStorage.getItem(LK))}catch(e){}if(!o||!Array.isArray(o.items))return;
- const was=curItem(),wasM=was?JSON.stringify(was.m):'';LIBD=o;LIBD.del=LIBD.del||{};LIBD.cur=was&&LIBD.items.some(x=>x.id===was.id)?was.id:LIBD.cur;
- const it=curItem()||LIBD.items[0];if(it&&(it!==was&&(!was||it.id!==was.id||JSON.stringify(it.m)!==wasM)))loadPiece(it);else if(!it)newPiece();if(!LM.hidden)libList()});
 $('#ttl').addEventListener('input',()=>{const it=curItem();if(it){it.title=$('#ttl').value;it.t=Date.now();store()}});
 $('#ttl').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 // second line under the title: the composer or a subtitle (Mali 17.12) - saved with the piece, printed, MusicXML <creator type="composer">
@@ -583,36 +579,65 @@ EM.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)retur
  if(x==='midi')download(midiFile(),fname()+'.mid','audio/midi')});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!EM.hidden)menu(false);if(!LM.hidden)libMenu(false);if(!SM.hidden)shareMenu(false)}});
 
-// ---------- sharing (Mali 17.12) ----------
-// The sender signs in with an e-mail ('החשבון שלי'); the piece is saved in Supabase (table shared_pieces, dev/supabase-shared.sql) and gets a
-// short link …/כותב-תווים/?p=<8 letters>. Whoever opens the link needs no account: the page shows the piece read-only (hear, print, full screen)
-// with a button that copies it into their own pieces. Sharing the same piece again updates the same link.
+// ---------- my pieces in the cloud + sharing (Mali 17.12) ----------
+// Signed in to 'החשבון שלי' → every piece is a row of Supabase public.pieces (dev/supabase-pieces.sql; RLS: own rows only):
+// id = 8 random letters (item.rid, also the share link), piece = {lid,title,sub,t,m}, shared = can be opened by its link.
+// Joined both ways by rid: the newer t wins; a piece deleted here is deleted there (LIBD.delR) and one deleted there disappears here.
+// Sharing = signing in (if needed) + marking the row shared; the link always shows the latest version. ?p=<id> opens it read-only.
+const acc=()=>typeof ACCT!=='undefined'?ACCT:null;   // list.js (with ACCT) is deferred: it runs after this script
+const rid=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';let t='';const r=new Uint32Array(8);crypto.getRandomValues(r);r.forEach(x=>t+=A[x%A.length]);return t};
+const empty=it=>!it.title&&!it.sub&&!it.m.v[0].length&&!it.m.v[1].length;
+const rowOf=it=>({id:it.rid,piece:{lid:it.id,title:it.title||'',sub:it.sub||'',t:it.t||0,m:it.m},updated_at:new Date(it.t||Date.now()).toISOString()});
+let cT=0,cBusy=null,wasIn=false;
+function cloudSoon(){if(VIEW||!acc()||!acc().signedIn())return;clearTimeout(cT);cT=setTimeout(cloud,3000)}
+function cloud(){if(VIEW||!acc()||!acc().signedIn())return Promise.resolve(false);if(cBusy)return cBusy.then(()=>cloud());
+ cBusy=(async()=>{try{const c=await acc().client();LIBD.delR=LIBD.delR||[];
+  if(LIBD.delR.length){const d=await c.from('pieces').delete().in('id',LIBD.delR);if(!d.error)LIBD.delR=[]}
+  const r=await c.from('pieces').select('id,piece,shared');if(r.error)throw r.error;
+  const remote=new Map(r.data.map(x=>[x.id,x]));const was=curItem(),wasM=was?JSON.stringify([was.m,was.title,was.sub]):'';let changed=false;
+  r.data.forEach(x=>{const p=x.piece||{};if(!p.m||!Array.isArray(p.m.v))return;const it=LIBD.items.find(y=>y.rid===x.id);
+   if(!it){const id=LIBD.items.some(y=>y.id===p.lid)||!p.lid?'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5):p.lid;
+    LIBD.items.push({id,rid:x.id,up:1,shared:!!x.shared,title:p.title||'',sub:p.sub||'',t:p.t||0,m:p.m});changed=true;return}
+   it.up=1;it.shared=!!x.shared;if((p.t||0)>(it.t||0)){Object.assign(it,{title:p.title||'',sub:p.sub||'',t:p.t,m:p.m});changed=true}});
+  const up=[],gone=new Set();
+  LIBD.items.forEach(it=>{if(!it.rid){if(empty(it))return;it.rid=rid();up.push(it);return}
+   const x=remote.get(it.rid);if(!x){if(it.up)gone.add(it.id);else up.push(it);return}
+   if((it.t||0)>((x.piece||{}).t||0))up.push(it)});
+  if(up.length){const u=await c.from('pieces').upsert(up.map(rowOf));if(u.error)throw u.error;up.forEach(it=>it.up=1)}
+  if(gone.size){LIBD.items=LIBD.items.filter(x=>!gone.has(x.id));changed=true}
+  if(changed){if(!LIBD.items.length)newPiece();const it=curItem()||[...LIBD.items].sort((a,b)=>b.t-a.t)[0];
+   if(it&&(it!==was||JSON.stringify([it.m,it.title,it.sub])!==wasM))loadPiece(it);if(!LM.hidden)libList()}
+  store(true);return true}
+ catch(e){console.warn('pieces sync',e);return false}finally{cBusy=null}})();return cBusy}
+document.addEventListener('DOMContentLoaded',()=>{if(!acc()||VIEW)return;wasIn=acc().signedIn();if(wasIn)setTimeout(cloud,1200);
+ setInterval(()=>{const now=acc().signedIn();if(now&&!wasIn)cloud();wasIn=now},4000);   // signed in from the ⚙ sheet or the share sheet
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&acc().signedIn()){clearTimeout(cT);cloud()}})});
+
 const SM=$('#shm'),SB=$('#shb');let shPoll=0;
 function shareMenu(v){SM.hidden=!v;PV.hidden=!v;$('#shr').setAttribute('aria-expanded',v);clearInterval(shPoll);if(v)shareStart()}
 $('#shr').onclick=()=>shareMenu(SM.hidden);
 PV.addEventListener('click',()=>shareMenu(false));
-const rid=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';let t='';const r=new Uint32Array(8);crypto.getRandomValues(r);r.forEach(x=>t+=A[x%A.length]);return t};
 const shLink=id=>location.origin+location.pathname+'?p='+id;
-function shareStart(){const ACC=typeof ACCT!=='undefined'?ACCT:null;
- if(!ACC){SB.innerHTML='<b class="t">שליחת היצירה</b><div class="msg bad">השליחה לא זמינה כרגע.</div>';return}
- if(!S.v[0].some(isN)&&!S.v[1].some(isN)){SB.innerHTML='<b class="t">שליחת היצירה</b><small>עוד אין תווים ביצירה. כותבים קודם, ואז שולחים.</small>';return}
- if(ACC.signedIn())return shareNow();
- SB.innerHTML='<b class="t">שליחת היצירה</b><small>כדי לשלוח יצירה צריך להתחבר עם מייל (בלי סיסמה). מי שמקבל את הקישור לא צריך להתחבר.</small><div class="acbox"></div>';
- ACC.mount(SB.querySelector('.acbox'));shPoll=setInterval(()=>{if(ACC.signedIn()){clearInterval(shPoll);shareNow()}},800)}
-async function shareNow(){const it=curItem();if(!it)return;SB.innerHTML='<b class="t">שליחת היצירה</b><div class="msg">שומרים את היצירה…</div>';
- const piece={title:($('#ttl').value||'').trim().slice(0,80),sub:($('#sub').value||'').trim().slice(0,80),m:music()};
- try{const c=await ACCT.client();let id=it.share||rid(),r=await c.from('shared_pieces').upsert({id,piece,updated_at:new Date().toISOString()});
-  if(r.error&&!it.share)throw r.error;
-  if(r.error){id=rid();r=await c.from('shared_pieces').insert({id,piece});if(r.error)throw r.error}   // the old link isn't ours any more (another account): a new one
-  it.share=id;store();shareShow(id,!!piece.title)}
- catch(e){console.warn(e);SB.innerHTML=`<b class="t">שליחת היצירה</b><div class="msg bad">${/too many/i.test(e&&e.message||'')?'הגעת למספר היצירות המשותפות המרבי.':'לא הצלחנו לשמור את היצירה. אפשר לנסות שוב.'}</div><div class="row" style="margin-top:8px"><button type="button" class="go" id="sha">לנסות שוב</button></div>`;
+const SHT='<b class="t">שליחת היצירה</b>';
+function shareStart(){
+ if(!acc()){SB.innerHTML=SHT+'<div class="msg bad">השליחה לא זמינה כרגע.</div>';return}
+ if(!S.v[0].some(isN)&&!S.v[1].some(isN)){SB.innerHTML=SHT+'<small>עוד אין תווים ביצירה. כותבים קודם, ואז שולחים.</small>';return}
+ if(acc().signedIn())return shareNow();
+ SB.innerHTML=SHT+'<small>כדי לשלוח יצירה צריך להתחבר עם מייל (בלי סיסמה). היצירות שלך יישמרו בחשבון, ומי שמקבל את הקישור לא צריך להתחבר.</small><div class="acbox"></div>';
+ acc().mount(SB.querySelector('.acbox'));shPoll=setInterval(()=>{if(acc().signedIn()){clearInterval(shPoll);shareNow()}},800)}
+async function setShared(it,v){const c=await acc().client();if(!it.rid)it.rid=rid();
+ const r=await c.from('pieces').upsert({...rowOf(it),shared:v});if(r.error)throw r.error;it.up=1;it.shared=v;store(true)}
+async function shareNow(){const it=curItem();if(!it)return;SB.innerHTML=SHT+'<div class="msg">שומרים את היצירה…</div>';
+ try{await setShared(it,true);shareShow(it)}
+ catch(e){console.warn(e);SB.innerHTML=SHT+`<div class="msg bad">${/too many/i.test(e&&e.message||'')?'הגעת למספר היצירות המרבי בחשבון.':'לא הצלחנו לשמור את היצירה. אפשר לנסות שוב.'}</div><div class="row" style="margin-top:8px"><button type="button" class="go" id="sha">לנסות שוב</button></div>`;
   $('#sha').onclick=shareNow}}
-function shareShow(id,named){const L=shLink(id),T=($('#ttl').value||'').trim()||'יצירה';
- SB.innerHTML=`<b class="t">הקישור ליצירה</b><small>מי שפותח אותו רואה את התווים, יכול לשמוע ולהדפיס. אם תשני את היצירה, לחצי שוב על שליחה והקישור יתעדכן.</small><span class="lnk">${esc(decodeURI(L))}</span>
-  <div class="row"><button type="button" class="go" id="shc">העתקת הקישור</button>${navigator.share?'<button type="button" id="shs">שליחה…</button>':''}</div><div class="msg" role="status"></div>`;
+function shareShow(it){const L=shLink(it.rid),T=(it.title||'').trim()||'יצירה';
+ SB.innerHTML=`<b class="t">הקישור ליצירה</b><small>מי שפותח אותו רואה את התווים, יכול לשמוע ולהדפיס. הקישור מראה תמיד את הגרסה האחרונה שלך.</small><span class="lnk">${esc(decodeURI(L))}</span>
+  <div class="row"><button type="button" class="go" id="shc">העתקת הקישור</button>${navigator.share?'<button type="button" id="shs">שליחה…</button>':''}<button type="button" id="shx">הפסקת השיתוף</button></div><div class="msg" role="status"></div>`;
  const say=t=>{SB.querySelector('.msg').textContent=t};
  $('#shc').onclick=async()=>{try{await navigator.clipboard.writeText(L);say('הקישור הועתק.')}catch(e){const r=document.createRange();r.selectNodeContents(SB.querySelector('.lnk'));const g=getSelection();g.removeAllRanges();g.addRange(r);say('הקישור מסומן, אפשר להעתיק.')}};
- if(navigator.share)$('#shs').onclick=()=>navigator.share({title:T,text:T+' – תווים מכותב התווים של רה דיאז',url:L}).catch(()=>{})}
+ if(navigator.share)$('#shs').onclick=()=>navigator.share({title:T,text:T+' – תווים מכותב התווים של רה דיאז',url:L}).catch(()=>{});
+ $('#shx').onclick=async()=>{try{await setShared(it,false);SB.innerHTML=SHT+'<small>השיתוף הופסק: הקישור כבר לא פותח את היצירה. אפשר לשתף שוב בכל רגע (אותו קישור יחזור לעבוד).</small>'}catch(e){say('לא הצלחנו להפסיק את השיתוף. אפשר לנסות שוב.')}}}
 
 // a shared piece opened from its link
 const PID=new URLSearchParams(location.search).get('p');
