@@ -73,7 +73,7 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 html.kfs,html.kfs body{overflow:hidden}
 .ttl{display:block;width:100%;border:0;border-bottom:1.5px solid transparent;background:none;font-family:inherit;font-size:21px;font-weight:700;line-height:1.3;color:#1f2340;padding:4px 2px 6px;margin:0 0 8px;text-align:center}
 .slg{cursor:pointer}.slg.on .sll{stroke:#2f7fd0;stroke-width:2}.sheet.slurring{touch-action:none;cursor:crosshair}.sheet.slurring .n{cursor:grab}.pop.shp{min-width:320px;max-width:min(92vw,400px);padding:14px 16px;font-size:15px;line-height:1.55}.shp b.t{display:block;font-size:16px;margin-bottom:2px}.shp small{display:block;opacity:.72;font-size:13px;margin-bottom:10px}
-.shp .acct label.upd,.shp .acct>small:not(.mail),.shp .acct b.t:has(+small:not(.mail)){display:none!important}.shp .acct{margin-top:4px}.shp .lnk{display:block;direction:ltr;text-align:left;font-size:14px;background:#f4f7fb;border-radius:10px;padding:9px 11px;margin:4px 0 10px;word-break:break-all;user-select:all}
+.nbw{align-items:center}.nbw span{padding:0 6px;font-weight:600;font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.nbw button{font-size:19px!important;width:34px;padding:0!important}.nbw button:disabled{opacity:.35}.endb{cursor:ew-resize;touch-action:none}.shp .acct label.upd,.shp .acct>small:not(.mail),.shp .acct b.t:has(+small:not(.mail)){display:none!important}.shp .acct{margin-top:4px}.shp .lnk{display:block;direction:ltr;text-align:left;font-size:14px;background:#f4f7fb;border-radius:10px;padding:9px 11px;margin:4px 0 10px;word-break:break-all;user-select:all}
 .shp .row{display:flex;gap:8px;flex-wrap:wrap}.shp .row button{font:inherit;font-size:15px;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid #1f234024;background:#fff;color:#1f2340;cursor:pointer}.shp .row button.go{background:#ffc928;border-color:#ffc928}.shp .msg{min-height:1.2em;font-size:14px;margin-top:8px}.shp .msg.bad{color:#b3261e}
 .kview .hero p,.kview article.doc{display:none!important}.wr.loading .sheet,.wr.loading .ttl{visibility:hidden}.wr.view .tb>*:not(.pl):not(#fs):not(.exx){display:none!important}.wr.view #kbd,.wr.view #hint{display:none!important}.wr.view .ttl{pointer-events:none}.wr.view .ttl:placeholder-shown{display:none}.wr.view .sheet{cursor:default}
 .ttl.sub{font-size:15px;font-weight:500;color:#1f2340b0;margin:-10px 0 10px;padding:2px 2px 4px}.ttl::placeholder{color:#1f234055}.ttl:hover{border-bottom-color:#1f234018}.ttl:focus{outline:none;border-bottom-color:#2fa6d8}
@@ -97,11 +97,11 @@ html.kfs,html.kfs body{overflow:hidden}
   <div class="pv" id="pv" hidden></div>   <!-- the veil sits inside the sticky toolbar, so the menus (same stacking layer) stay above it -->
   <div class="sw" role="group" aria-label="מפתח"><button type="button" data-clef="g" aria-pressed="true"><span class="lg">מפתח </span>סול</button><button type="button" data-clef="f" aria-pressed="false"><span class="lg">מפתח </span>פה</button><button type="button" data-clef="p" aria-pressed="false">פסנתר</button></div>
   <label class="sel ts"><span class="vh">משקל</span><select id="ts"><option value="4">4/4</option><option value="3">3/4</option><option value="2">2/4</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
-  <label class="sel nbs"><span class="vh">מספר תיבות</span><select id="nb" title="מספר התיבות ביצירה (איפה היא נגמרת)"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
+  <div class="sw nbw" role="group" aria-label="מספר התיבות"><button type="button" id="nbm" aria-label="להוריד תיבה" title="להוריד תיבה">−</button><span id="nbv" aria-live="polite">8 תיבות</span><button type="button" id="nbp" aria-label="להוסיף תיבה" title="להוסיף תיבה">+</button></div>
   <label class="sel"><span class="vh">סולם</span><select id="key"><option value="0">דו מז&#x27;ור / לה מינור</option><option value="1">סול מז&#x27;ור / מי מינור</option><option value="2">רה מז&#x27;ור / סי מינור</option><option value="3">לה מז&#x27;ור / פה♯ מינור</option><option value="-1">פה מז&#x27;ור / רה מינור</option><option value="-2">סי♭ מז&#x27;ור / סול מינור</option><option value="-3">מי♭ מז&#x27;ור / דו מינור</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
   <div class="sw" role="group" aria-label="ערך התו"><button type="button" class="nt" data-dur="4" aria-pressed="false" aria-label="שלם" title="שלם"><svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="10" cy="20" rx="6.6" ry="4.4" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button type="button" class="nt" data-dur="2" aria-pressed="false" aria-label="חצי" title="חצי"><svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="7" cy="27" rx="5" ry="3.4" transform="rotate(-22 7 27)" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11.6 26V3" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="nt" data-dur="1" aria-pressed="true" aria-label="רבע" title="רבע"><svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="7" cy="27" rx="5.6" ry="4" transform="rotate(-22 7 27)" fill="currentColor"/><path d="M11.8 26V3" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="nt" data-dur="0.5" aria-pressed="false" aria-label="שמינית" title="שמינית"><svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="7" cy="27" rx="5.6" ry="4" transform="rotate(-22 7 27)" fill="currentColor"/><path d="M11.8 26V3" stroke="currentColor" stroke-width="1.8"/><path d="M11.8 3c1 4 6 6 6 11.5c0 2.5-.8 4.5-1.8 6c.4-4-1.5-7-4.2-8.2" fill="currentColor"/></svg></button></div>
   <button type="button" class="ic" id="rest" aria-pressed="false" aria-label="הפסקה" title="הפסקה"><svg viewBox="-150 -420 560 840" aria-hidden="true"><path transform="scale(1,-1)" fill="currentColor" d="M78 -38C94 -58 108 -77 121 -98C123 -102 127 -110 127 -112C127 -113 127 -115 126 -116C124 -120 120 -121 115 -121C111 -121 103 -119 99 -118C98 -118 96 -118 95 -118L87 -115C35 -115 1 -162 1 -211C1 -261 44 -310 117 -366C125 -372 135 -375 143 -375C150 -375 157 -373 158 -369C159 -366 160 -364 160 -362C160 -353 152 -345 144 -338C131 -338 120 -311 118 -302C115 -294 114 -285 114 -276C114 -235 135 -203 177 -203C206 -203 239 -214 256 -220L257 -221C261 -222 263 -222 265 -222C268 -222 270 -221 270 -218C270 -206 244 -173 233 -161C195 -115 164 -78 164 -22C164 -21 164 -20 164 -19L165 -12C165 -11 165 -10 165 -9C169 49 205 97 231 138C234 143 235 148 235 153C235 163 231 172 231 172C231 172 83 348 66 365C61 370 54 373 48 373C38 373 28 366 28 352C28 347 29 342 32 336C36 325 93 274 93 202C93 165 78 122 33 75C23 65 19 54 19 46C19 32 29 22 29 22Z"/></svg></button>
-  <button type="button" class="ic" id="slr" aria-pressed="false" aria-label="קשת: גוררים מתו לתו" title="קשת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9c3.5 6 13.5 6 17 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="15.5" r="2.2" fill="currentColor"/><circle cx="19.5" cy="15.5" r="2.2" fill="currentColor"/></svg></button>
+  <button type="button" class="ic" id="slr" aria-pressed="false" aria-label="קשת: גוררים מתו לתו" title="קשת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5C7.5 4.5 16.5 4.5 20 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="17" r="2.2" fill="currentColor"/><circle cx="19.5" cy="17" r="2.2" fill="currentColor"/></svg></button>
   <div class="sw acc" role="group" aria-label="סימן לתו הנבחר"><button type="button" data-acc="-1" aria-label="במול" title="במול">♭</button><button type="button" data-acc="1" aria-label="דיאז" title="דיאז">♯</button><button type="button" data-acc="0" aria-label="בקר" title="בקר">♮</button></div>
   <div class="sw acc" role="group" aria-label="הזזת התו הנבחר"><button type="button" data-step="1" aria-label="תו אחד למעלה" title="למעלה">▲</button><button type="button" data-step="-1" aria-label="תו אחד למטה" title="למטה">▼</button></div>
   <span class="sp"></span>
@@ -128,7 +128,7 @@ html.kfs,html.kfs body{overflow:hidden}
 <ol>
 <li>בוחרים מפתח סול, מפתח פה, או פסנתר (שתי חמשות: יד ימין למעלה ויד שמאל למטה), ובוחרים סולם. סימני הסולם מופיעים לבד בתחילת כל שורה.</li>
 <li>בוחרים משקל (4/4, 3/4 או 2/4), בוחרים ערך (שלם, חצי, רבע או שמינית), ולוחצים על החמשה במקום שבו התו צריך לשבת. אפשר גם לפתוח את המקלדת ולנגן את התווים.</li>
-<li>לוחצים במקום שבו התו צריך להיות, גם באמצע תיבה או בתיבה מאוחרת יותר: הרווח לפניו מתמלא בהפסקות. לחיצה על הפסקה כותבת עליה. בבחירת מספר התיבות קובעים איפה היצירה נגמרת (קו סיום כפול); מי שכותב אחריו, הסוף זז איתו. תו שלם ממלא את כל התיבה, וחצי מתחיל בפעמה הראשונה או השלישית. תו חדש אף פעם לא מקצר תו שכבר כתוב: הוא נכתב אחריו.</li>
+<li>לוחצים במקום שבו התו צריך להיות, גם באמצע תיבה או בתיבה מאוחרת יותר: הרווח לפניו מתמלא בהפסקות. לחיצה על הפסקה כותבת עליה. בכפתורי − ו־+ ליד מספר התיבות, או בגרירת קו הסיום הכפול קדימה ואחורה, קובעים איפה היצירה נגמרת; מי שכותב אחריו, הסוף זז איתו. תו שלם ממלא את כל התיבה, וחצי מתחיל בפעמה הראשונה או השלישית. תו חדש אף פעם לא מקצר תו שכבר כתוב: הוא נכתב אחריו.</li>
 <li>להפסקה לוחצים על כפתור ההפסקה ואז על החמשה. אם תו מסומן, הוא הופך להפסקה.</li>
 <li>כותבים שם ליצירה מעל התווים, ומתחתיו שם המלחין או כותרת משנה. כל יצירה נשמרת לבד בדפדפן, ובכפתור התיקייה (היצירות שלי) פותחים יצירה חדשה או חוזרים ליצירה קודמת.</li>
 <li>החצים המעוגלים מבטלים או מחזירים את הצעדים האחרונים (עד 20). כפתור התו עם ה־× מוחק את התו האחרון. תו מסומן באמצע הופך בו להפסקה, כדי שהתווים שאחריו יישארו במקומם. בתיקייה, ליד כל יצירה, אפשר למחוק את כל היצירה. כפתור המסך המלא פורש את כותב התווים על כל המסך.</li>
@@ -253,8 +253,8 @@ function draw(){
  // the room of the time signature is kept on every row; a crowded bar squeezes its notes
  const base=head+SP*2.6,bw=(Wd-10-base)/BPR,rows=[];for(let i=0;i<nb;i+=BPR)rows.push(bars.slice(i,i+BPR).map((b,j)=>i+j));
  bars.forEach(b=>{const f=bw/b.w;b.w=bw;Object.keys(b.X).forEach(p=>b.X[p]*=f)});
- const H=rows.length*LH+SP*1.2;let o='';
- lay={rows:[],open:[],bars:[]};const HP={},HE={};lay.HP=HP;   // note heads: first piece / last piece, for slurs
+ const H=rows.length*LH+SP*1.2;let o='';const top0=top;
+ lay={rows:[],open:[],bars:[]};const HP={},HE={};lay.HP=HP;lay.geo={base,bw,BPR,LH,top:top0};   // note heads: first piece / last piece, for slurs
  const yOf=(d,c,sy)=>sy+(TOP(c)-d)*SP/2;
  rows.forEach((row,ri)=>{
   const ly=top+ri*LH,SY=ST.map((s,j)=>ly+j*(SP*4+GAP)),end=base+row.length*bw,bot=SY[SY.length-1]+4*SP;
@@ -299,7 +299,7 @@ function draw(){
    const A=[[bx+SP*1.3,bi*BAR]];Object.keys(B.X).map(Number).sort((a,b)=>a-b).forEach(p=>{if(p>bi*BAR+1e-9)A.push([bx+B.X[p],p])});A.push([bx+B.w-SP*.5,(bi+1)*BAR]);
    lay.bars[bi]={ri,bx,w:B.w,A};   // x <-> time inside the bar, for a tap anywhere
    bx+=B.w;
-   if(bi===nb-1)o+=ln(bx-SP*.7,ly,bx-SP*.7,bot,1.3)+`<rect x="${(bx-SP*.42).toFixed(1)}" y="${ly}" width="${(SP*.42).toFixed(1)}" height="${(bot-ly).toFixed(1)}" fill="#1f2340"/>`;   // the end of the piece
+   if(bi===nb-1)o+=ln(bx-SP*.7,ly,bx-SP*.7,bot,1.3)+`<rect x="${(bx-SP*.42).toFixed(1)}" y="${ly}" width="${(SP*.42).toFixed(1)}" height="${(bot-ly).toFixed(1)}" fill="#1f2340"/>`+(printing||VIEW?'':`<rect class="endb" x="${(bx-SP*1.6).toFixed(1)}" y="${(ly-SP).toFixed(1)}" width="${(SP*2.6).toFixed(1)}" height="${(bot-ly+SP*2).toFixed(1)}" fill="transparent"><title>גוררים קדימה או אחורה כדי להוסיף או להוריד תיבות</title></rect>`);   // the end of the piece; drag it (Mali 17.12)
    else o+=ln(bx,ly,bx,bot,1.3);
   });
  });
@@ -428,7 +428,7 @@ let lastTap={key:'',t:0},offT=0;
 // a tap on a slur chooses it (blue): the delete button / Backspace removes it; a double tap removes it at once (Mali 17.12)
 let lastSl={key:'',t:0};
 function unslur(k,a,b){const arr=S.v[k];if(arr[a])delete arr[a].sl;if(arr[b])delete arr[b].se;selSl=null;save();draw()}
-SH.addEventListener('click',e=>{if(VIEW)return;const sg=e.target.closest('.slg');
+SH.addEventListener('click',e=>{if(VIEW||skipClick||e.target.closest('.endb'))return;const sg=e.target.closest('.slg');
  if(sg){const k=+sg.dataset.k,a=+sg.dataset.a,b=+sg.dataset.b,key=k+':'+a+':'+b,t=performance.now();
   if(lastSl.key===key&&t-lastSl.t<400){lastSl={key:'',t:0};unslur(k,a,b);return}
   lastSl={key,t};selSl={k,a,b};sel=null;draw();return}
@@ -484,9 +484,17 @@ function setClef(c,user){
  S.clef=c;document.querySelectorAll('[data-clef]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.clef===c));kbOct=0;save();keys();draw()}
 document.querySelectorAll('[data-clef]').forEach(b=>b.onclick=()=>setClef(b.dataset.clef,true));
 // number of bars = where the piece ends (a final double barline there); writing past it moves the end along (Mali 17.12)
-function nbSel(){const e=$('#nb');if(!e)return;const L=[2,4,6,8,12,16,20,24,32,48,64];if(!L.includes(S.nb))L.push(S.nb);L.sort((a,b)=>a-b);
- e.innerHTML=L.map(n=>`<option value="${n}">${n} תיבות</option>`).join('');e.value=String(S.nb)}
-nbSel();$('#nb').onchange=()=>{S.nb=+$('#nb').value;save();draw()};
+// the number of bars = where the piece ends (Mali 17.12): − / + buttons, or drag the end barline forward / back on the sheet
+const wb=()=>Math.max(1,...S.v.map(a=>Math.ceil(a.reduce((t,n)=>t+n.dur,0)/S.ts-1e-9)));   // bars that hold notes: the end can't go before them
+function nbSel(){const v=$('#nbv');if(!v)return;const n=Math.max(S.nb,wb());v.textContent=n+' תיבות';$('#nbm').disabled=n<=wb();$('#nbp').disabled=n>=64}
+function setNb(n,keep){n=Math.min(64,Math.max(wb(),n));if(n===Math.max(S.nb,wb())&&S.nb===n)return;S.nb=n;if(!keep)save();draw();nbSel()}
+nbSel();$('#nbm').onclick=()=>setNb(Math.max(S.nb,wb())-1);$('#nbp').onclick=()=>setNb(Math.max(S.nb,wb())+1);
+let endDrag=false,skipClick=false;
+SH.addEventListener('pointerdown',e=>{if(VIEW||!e.target.closest('.endb'))return;endDrag=true;e.preventDefault();e.stopPropagation()});
+SH.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.endb'))e.preventDefault()},{passive:false});   // no scrolling while the end is dragged
+addEventListener('pointermove',e=>{if(!endDrag||!lay||!lay.geo)return;const G=lay.geo,r=SH.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ const row=Math.max(0,Math.floor((y-G.top+G.LH*.3)/G.LH)),col=Math.min(G.BPR,Math.max(1,Math.round((x-G.base)/G.bw)));setNb(row*G.BPR+col,true)});
+addEventListener('pointerup',()=>{if(!endDrag)return;endDrag=false;skipClick=true;setTimeout(()=>skipClick=false,50);save();nbSel()});
 $('#ts').value=String(S.ts);$('#ts').onchange=()=>{S.ts=+$('#ts').value;save();draw()};   // time signature (Mali 16.12: 'צריך אפשרות לבחור קצב')
 $('#key').value=String(S.key);$('#key').onchange=()=>{S.key=+$('#key').value;S.v.forEach(a=>a.forEach(n=>{if(isN(n))n.a=keyAlt(L7(n.d))}));save();draw()};
 function setRest(v){restMode=v;$('#rest').setAttribute('aria-pressed',v);
