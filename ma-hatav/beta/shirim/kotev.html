@@ -72,7 +72,7 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .wr.fs{position:fixed;inset:0;z-index:50;border-radius:0;box-shadow:none;overflow-y:auto;padding:14px max(14px,env(safe-area-inset-right)) 20px max(14px,env(safe-area-inset-left))}.wr.fs .hint{display:none}.wr.fs .sheet{min-height:calc(100svh - 240px)}
 html.kfs,html.kfs body{overflow:hidden}
 .ttl{display:block;width:100%;border:0;border-bottom:1.5px solid transparent;background:none;font-family:inherit;font-size:21px;font-weight:700;line-height:1.3;color:#1f2340;padding:4px 2px 6px;margin:0 0 8px;text-align:center}
-.ttl.sub{font-size:15px;font-weight:500;color:#1f2340b0;margin:-10px 0 10px;padding:2px 2px 4px}.ttl::placeholder{color:#1f234055}.ttl:hover{border-bottom-color:#1f234018}.ttl:focus{outline:none;border-bottom-color:#2fa6d8}
+.sheet.slurring{touch-action:none;cursor:crosshair}.sheet.slurring .n{cursor:grab}.ttl.sub{font-size:15px;font-weight:500;color:#1f2340b0;margin:-10px 0 10px;padding:2px 2px 4px}.ttl::placeholder{color:#1f234055}.ttl:hover{border-bottom-color:#1f234018}.ttl:focus{outline:none;border-bottom-color:#2fa6d8}
 .pop.lib{min-width:300px;max-height:min(70svh,520px);overflow-y:auto}.pop .nw{display:flex;align-items:center;gap:9px;color:#1f2340}.pop .nw svg{width:20px;height:20px}
 .pop .lh{font-size:12.5px;opacity:.6;padding:8px 12px 2px}.li{display:flex;align-items:center;gap:4px;border-radius:9px}.li:hover{background:#f4f7fb}
 .li .op{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:auto!important;padding:7px 12px!important;min-width:0}.li .op b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.li .op small{font-weight:400}
@@ -97,6 +97,7 @@ html.kfs,html.kfs body{overflow:hidden}
   <label class="sel"><span class="vh">סולם</span><select id="key"><option value="0">דו מז&#x27;ור / לה מינור</option><option value="1">סול מז&#x27;ור / מי מינור</option><option value="2">רה מז&#x27;ור / סי מינור</option><option value="3">לה מז&#x27;ור / פה♯ מינור</option><option value="-1">פה מז&#x27;ור / רה מינור</option><option value="-2">סי♭ מז&#x27;ור / סול מינור</option><option value="-3">מי♭ מז&#x27;ור / דו מינור</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
   <div class="sw" role="group" aria-label="ערך התו"><button type="button" class="nt" data-dur="4" aria-pressed="false" aria-label="שלם" title="שלם"><svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="10" cy="20" rx="6.6" ry="4.4" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button type="button" class="nt" data-dur="2" aria-pressed="false" aria-label="חצי" title="חצי"><svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="7" cy="27" rx="5" ry="3.4" transform="rotate(-22 7 27)" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11.6 26V3" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="nt" data-dur="1" aria-pressed="true" aria-label="רבע" title="רבע"><svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="7" cy="27" rx="5.6" ry="4" transform="rotate(-22 7 27)" fill="currentColor"/><path d="M11.8 26V3" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="nt" data-dur="0.5" aria-pressed="false" aria-label="שמינית" title="שמינית"><svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="7" cy="27" rx="5.6" ry="4" transform="rotate(-22 7 27)" fill="currentColor"/><path d="M11.8 26V3" stroke="currentColor" stroke-width="1.8"/><path d="M11.8 3c1 4 6 6 6 11.5c0 2.5-.8 4.5-1.8 6c.4-4-1.5-7-4.2-8.2" fill="currentColor"/></svg></button></div>
   <button type="button" class="ic" id="rest" aria-pressed="false" aria-label="הפסקה" title="הפסקה"><svg viewBox="-150 -420 560 840" aria-hidden="true"><path transform="scale(1,-1)" fill="currentColor" d="M78 -38C94 -58 108 -77 121 -98C123 -102 127 -110 127 -112C127 -113 127 -115 126 -116C124 -120 120 -121 115 -121C111 -121 103 -119 99 -118C98 -118 96 -118 95 -118L87 -115C35 -115 1 -162 1 -211C1 -261 44 -310 117 -366C125 -372 135 -375 143 -375C150 -375 157 -373 158 -369C159 -366 160 -364 160 -362C160 -353 152 -345 144 -338C131 -338 120 -311 118 -302C115 -294 114 -285 114 -276C114 -235 135 -203 177 -203C206 -203 239 -214 256 -220L257 -221C261 -222 263 -222 265 -222C268 -222 270 -221 270 -218C270 -206 244 -173 233 -161C195 -115 164 -78 164 -22C164 -21 164 -20 164 -19L165 -12C165 -11 165 -10 165 -9C169 49 205 97 231 138C234 143 235 148 235 153C235 163 231 172 231 172C231 172 83 348 66 365C61 370 54 373 48 373C38 373 28 366 28 352C28 347 29 342 32 336C36 325 93 274 93 202C93 165 78 122 33 75C23 65 19 54 19 46C19 32 29 22 29 22Z"/></svg></button>
+  <button type="button" class="ic" id="slr" aria-pressed="false" aria-label="קשת: גוררים מתו לתו" title="קשת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9c3.5 6 13.5 6 17 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="15.5" r="2.2" fill="currentColor"/><circle cx="19.5" cy="15.5" r="2.2" fill="currentColor"/></svg></button>
   <div class="sw acc" role="group" aria-label="סימן לתו הנבחר"><button type="button" data-acc="-1" aria-label="במול" title="במול">♭</button><button type="button" data-acc="1" aria-label="דיאז" title="דיאז">♯</button><button type="button" data-acc="0" aria-label="בקר" title="בקר">♮</button></div>
   <div class="sw acc" role="group" aria-label="הזזת התו הנבחר"><button type="button" data-step="1" aria-label="תו אחד למעלה" title="למעלה">▲</button><button type="button" data-step="-1" aria-label="תו אחד למטה" title="למטה">▼</button></div>
   <span class="sp"></span>
@@ -127,6 +128,7 @@ html.kfs,html.kfs body{overflow:hidden}
 <li>החצים המעוגלים מבטלים או מחזירים את הצעדים האחרונים (עד 20). כפתור התו עם ה־× מוחק את התו האחרון. תו מסומן באמצע הופך בו להפסקה, כדי שהתווים שאחריו יישארו במקומם. בתיקייה, ליד כל יצירה, אפשר למחוק את כל היצירה. כפתור המסך המלא פורש את כותב התווים על כל המסך.</li>
 <li>הכפתורים ♭ ♯ ♮ שמים במול, דיאז או בקר לתו הנבחר (או לאחרון). בחלק מהסולמות הם כבר בסימני הסולם. במקלדת המחשב, − ו־+ מורידים או מעלים בחצי טון.</li>
 <li>התו האחרון שנכתב נשאר מסומן בכחול, כדי שתראו איפה אתם. החצים ▲ ▼ מעלים או מורידים את התו המסומן בתו אחד על החמשה (למשל מפה לסול).</li>
+<li>לקשת לוחצים על כפתור הקשת וגוררים מתו אחד לתו אחר (בטלפון עם האצבע). גרירה שוב בין אותם שני תווים מורידה את הקשת.</li>
 <li>לחיצה כפולה על תו מקצרת אותו בחצי (שמינית חוזרת לרבע). תו ארוך שלא נכנס עד סוף התיבה ממשיך בתיבה הבאה עם קשת.</li>
 <li>לוחצים על השמעה כדי לשמוע את מה שנכתב.</li>
 </ol>
@@ -244,7 +246,7 @@ function draw(){
  const base=head+SP*2.6,bw=(Wd-10-base)/BPR,rows=[];for(let i=0;i<nb;i+=BPR)rows.push(bars.slice(i,i+BPR).map((b,j)=>i+j));
  bars.forEach(b=>{const f=bw/b.w;b.w=bw;Object.keys(b.X).forEach(p=>b.X[p]*=f)});
  const H=rows.length*LH+SP*1.2;let o='';
- lay={rows:[],open:[],bars:[]};
+ lay={rows:[],open:[],bars:[]};const HP={},HE={};   // note heads: first piece / last piece, for slurs
  const yOf=(d,c,sy)=>sy+(TOP(c)-d)*SP/2;
  rows.forEach((row,ri)=>{
   const ly=top+ri*LH,SY=ST.map((s,j)=>ly+j*(SP*4+GAP)),end=base+row.length*bw,bot=SY[SY.length-1]+4*SP;
@@ -271,7 +273,7 @@ function draw(){
      const prev=(n.d in accSt)?accSt[n.d]:keyAlt(L7(n.d));
      if(!e.tied&&n.a!==prev){g+=gl(n.a===1?'sharp':n.a===-1?'flat':'natural',nx-SP*1.3,y);accSt[n.d]=n.a}
      const hd=e.dur>=4?'nhWhole':e.dur>=2?'nhHalf':'nhBlack';g+=gl(hd,nx,y)+`<rect x="${(nx-SP*.8).toFixed(1)}" y="${(y-SP*1.3).toFixed(1)}" width="${(SP*2.8).toFixed(1)}" height="${(SP*2.6).toFixed(1)}" fill="transparent"/>`;
-     G.push({e,x:nx,y,up:n.d<MID(c),g,whole:e.dur>=4});
+     G.push({e,x:nx,y,up:n.d<MID(c),g,whole:e.dur>=4});const hk=s.k+':'+e.i;if(!e.tied)HP[hk]={x:nx,y,up:n.d<MID(c),ri};if(!e.tie)HE[hk]={x:nx,y,up:n.d<MID(c),ri};
     });
     // beams: two eighths inside the same beat (not tied)
     const pairs=[];for(let q=0;q+1<G.length;q++){const a=G[q].e,b=G[q+1].e;
@@ -293,6 +295,14 @@ function draw(){
    else o+=ln(bx,ly,bx,bot,1.3);
   });
  });
+ // slurs (Mali 17.12): a note with sl starts one, the next note with se in the same staff ends it; across rows it is drawn in two halves
+ const arc=(a,b,below,ya,yb)=>{const dy=below?SP*.95:-SP*.95,h=Math.min(SP*1.6,SP*.5+(b-a)*.05)*(below?1:-1),y1=ya+dy,y2=yb+dy,c=(below?Math.max(y1,y2):Math.min(y1,y2))+h*2;
+  return `<path d="M${a.toFixed(1)},${y1.toFixed(1)} Q${((a+b)/2).toFixed(1)},${c.toFixed(1)} ${b.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="#1f2340" stroke-width="1.4" stroke-linecap="round"/>`};
+ ST.forEach(({k})=>{let st=null;S.v[k].forEach((n,i)=>{if(!isN(n))return;
+  if(n.se&&st!==null){const A=HP[k+':'+st],B=HE[k+':'+i];if(A&&B){const below=A.up,cx=SP*.6;
+    if(A.ri===B.ri)o+=arc(A.x+cx,B.x+cx,below,A.y,B.y);
+    else{o+=arc(A.x+cx,Wd-14,below,A.y,A.y);o+=arc(head+SP*1.5,B.x+cx,below,B.y,B.y)}}st=null}
+  if(n.sl)st=i})});
  o+='<g id="ghost"></g>';
  SH.innerHTML=`<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" aria-hidden="true">${o}</svg>`;
  const cnt=S.v[0].length+S.v[1].length;SH.setAttribute('aria-label',cnt?`התווים שנכתבו: ${cnt} תווים`:'דף ריק');
@@ -345,7 +355,7 @@ function move(step,semi){const c=cur();if(!c)return;const n=S.v[c.s][c.i];if(!is
  if(sel)sel=c;tone(midi(n));save();draw()}
 function near(l){const nn=S.v[act].filter(isN),c=sel&&isN(S.v[sel.s][sel.i])?S.v[sel.s][sel.i]:nn[nn.length-1],ref=c?c.d:MID(cOf(act))-4;let b=null;for(let o=1;o<8;o++){const d=o*7+l;if(b==null||Math.abs(d-ref)<Math.abs(b-ref))b=d}return b}
 // a chosen note + a key (on-screen or letter) = that note changes to the key's pitch and stays chosen (Mali 16.12); a chosen rest becomes that note
-function repitch(d,a){const n=S.v[sel.s][sel.i],o={d,a,dur:n.dur};S.v[sel.s][sel.i]=o;tone(midi(o));save();draw()}
+function repitch(d,a){const n=S.v[sel.s][sel.i],o=Object.assign({},n,{d,a,r:undefined});delete o.r;S.v[sel.s][sel.i]=o;tone(midi(o));save();draw()}
 function toggleDur(s,i){const n=S.v[s][i];setLen(s,i,n.dur===.5?1:n.dur/2)}   // double tap halves it (whole → half → quarter → eighth; an eighth goes back to a quarter), in its own place
 
 // ---------- sound: the song pages' piano (MuseScore samples, sounds/piano-ms.json); a soft synthesised tone until it has loaded ----------
@@ -396,7 +406,7 @@ function at(e){if(!lay)return null;const r=SH.getBoundingClientRect(),y=e.client
  const BAR=S.ts,b0=B.i*BAR,step=S.dur>=1?1:.5;t=b0+Math.min(BAR-step,Math.max(0,Math.floor((t-b0)/step+.3)*step));
  return{k,j:best.j,c,d:clamp(Math.round(TOP(c)-(y-best.sy)/(SP/2)),c),t,sy:best.sy,bar:B}}
 function tX(B,t){const A=B.A;for(let q=0;q+1<A.length;q++){const[x1,t1]=A[q],[x2,t2]=A[q+1];if(t>=t1-1e-9&&t<=t2+1e-9)return x1+(x2-x1)*(t-t1)/Math.max(1e-9,t2-t1)}return A[0][0]}
-SH.addEventListener('pointermove',e=>{const g=$('#ghost');if(!g)return;if(e.pointerType==='touch'||(sel&&!sel.auto)||e.target.closest('.n')){g.innerHTML='';return}
+SH.addEventListener('pointermove',e=>{const g=$('#ghost');if(!g)return;if(slurMode||e.pointerType==='touch'||(sel&&!sel.auto)||e.target.closest('.n')){g.innerHTML='';return}
  const a=at(e);if(!a)return;const ft=fit(a.k,a.t,S.dur),fb=lay.bars[Math.floor(ft/S.ts+1e-9)];if(!fb){g.innerHTML='';return}const p={x:tX(fb,ft)},sy=a.sy,T=TOP(a.c),y=sy+(T-a.d)*SP/2;let h='';
  if(restMode){g.innerHTML=`<g fill="#1f2340" opacity=".32">${restGl(S.dur,p.x,sy)}</g>`;return}
  for(let k=T+2;k<=a.d;k+=2)h+=ln(p.x-SP*.45,sy+(T-k)*SP/2,p.x+SP*1.63,sy+(T-k)*SP/2,1.2,'#1f234055');
@@ -406,7 +416,7 @@ SH.addEventListener('pointermove',e=>{const g=$('#ghost');if(!g)return;if(e.poin
 });
 SH.addEventListener('pointerleave',()=>{const g=$('#ghost');if(g)g.innerHTML=''});
 let lastTap={key:'',t:0},offT=0;
-SH.addEventListener('click',e=>{const n=e.target.closest('.n');
+SH.addEventListener('click',e=>{if(slurMode)return;const n=e.target.closest('.n');
  if(n&&S.v[+n.dataset.s][+n.dataset.i].r&&!(sel&&sel.s===+n.dataset.s&&sel.i===+n.dataset.i)&&lastTap.key!==n.dataset.s+':'+n.dataset.i){   // a tap on a rest = write over it
   const a=at(e);if(a&&!restMode){lastTap={key:n.dataset.s+':'+n.dataset.i,t:performance.now()};place(a.k,a.t,{d:a.d,a:keyAlt(L7(a.d)),dur:S.dur});return}}
  if(n){const s=+n.dataset.s,i=+n.dataset.i,key=s+':'+i,t=performance.now();clearTimeout(offT);
@@ -465,6 +475,16 @@ $('#key').value=String(S.key);$('#key').onchange=()=>{S.key=+$('#key').value;S.v
 function setRest(v){restMode=v;$('#rest').setAttribute('aria-pressed',v);
  if(v&&sel&&!sel.auto){const n=S.v[sel.s][sel.i];if(isN(n)){S.v[sel.s][sel.i]={r:1,dur:n.dur};save();draw()}}}   // a chosen note becomes a rest
 $('#rest').onclick=()=>setRest(!restMode);
+// slur mode (Mali 17.12): press the slur button, then drag from one note to another (mouse or finger); dragging the same two notes again removes it
+let slurMode=false,slFrom=null;
+function setSlur(v){slurMode=v;$('#slr').setAttribute('aria-pressed',v);SH.classList.toggle('slurring',v);if(v&&restMode)setRest(false);const g=$('#ghost');if(g)g.innerHTML=''}
+$('#slr').onclick=()=>setSlur(!slurMode);
+SH.addEventListener('pointerdown',e=>{if(!slurMode)return;const n=e.target.closest('.n');slFrom=n&&isN(S.v[+n.dataset.s][+n.dataset.i])?{s:+n.dataset.s,i:+n.dataset.i}:null;
+ if(slFrom){e.preventDefault();try{SH.releasePointerCapture(e.pointerId)}catch(_){}}});
+addEventListener('pointerup',e=>{if(!slurMode||!slFrom)return;const f=slFrom;slFrom=null;const el=document.elementFromPoint(e.clientX,e.clientY),n=el&&el.closest&&el.closest('#sheet .n');if(!n)return;
+ const s2=+n.dataset.s;let a=f.i,b=+n.dataset.i;if(s2!==f.s||a===b||!isN(S.v[s2][b]))return;if(a>b)[a,b]=[b,a];const arr=S.v[s2];
+ if(arr[a].sl&&arr[b].se){delete arr[a].sl;delete arr[b].se}else{arr[a].sl=1;arr[b].se=1}
+ tone(midi(arr[b]));save();draw()});
 // full screen (Mali 16.12): the writer fills the screen (a CSS layer, so it works on an iPhone too) + the browser's full screen where it exists
 function setFs(v){W.classList.toggle('fs',v);document.documentElement.classList.toggle('kfs',v);$('#fs').setAttribute('aria-pressed',v);$('#fs').setAttribute('aria-label',v?'יציאה ממסך מלא':'מסך מלא');
  try{if(v&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});if(!v&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
@@ -517,7 +537,7 @@ function musicxml(){
   if(e.n.r)x+='<rest/>';else{const n=e.n;x+=`<pitch><step>${'CDEFGAB'[L7(n.d)]}</step>${n.a?`<alter>${n.a}</alter>`:''}<octave>${Math.floor(n.d/7)}</octave></pitch>`}
   x+=`<duration>${e.dur*DIV}</duration>`;if(e.ts)x+='<tie type="stop"/>';if(e.te)x+='<tie type="start"/>';
   x+=`<voice>${staff}</voice><type>${TYPE[e.dur]}</type>`;if(grand)x+=`<staff>${staff}</staff>`;
-  if(e.ts||e.te)x+=`<notations>${e.ts?'<tied type="stop"/>':''}${e.te?'<tied type="start"/>':''}</notations>`;return x+'</note>'};
+  const s1=!e.n.r&&e.n.sl&&!e.ts,s2=!e.n.r&&e.n.se&&!e.te;if(e.ts||e.te||s1||s2)x+=`<notations>${e.ts?'<tied type="stop"/>':''}${e.te?'<tied type="start"/>':''}${s2?'<slur type="stop"/>':''}${s1?'<slur type="start"/>':''}</notations>`;return x+'</note>'};
  let m='';for(let b=0;b<nb;b++){m+=`<measure number="${b+1}">`;
   if(!b){m+=`<attributes><divisions>${DIV}</divisions><key><fifths>${S.key}</fifths></key><time><beats>${S.ts}</beats><beat-type>4</beat-type></time>`;
    if(grand)m+='<staves>2</staves>';ST.forEach((s,j)=>{m+=`<clef${grand?` number="${j+1}"`:''}><sign>${s.c==='g'?'G':'F'}</sign><line>${s.c==='g'?2:4}</line></clef>`});m+='</attributes>'}
