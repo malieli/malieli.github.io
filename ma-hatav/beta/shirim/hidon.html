@@ -158,7 +158,7 @@ document.querySelectorAll('.qz').forEach(Q=>{const D=JSON.parse(Q.querySelector(
     last=out;return shuf(out)}
   function draw(){const q=round[qi];tried=false;busy=false;MSG.textContent='';CNT.textContent='שאלה '+(qi+1)+' מתוך '+QL;
     QQ.textContent=q.q;PIC.innerHTML=q.s||'';PIC.classList.toggle('bar',!!q.r);PIC.classList.toggle('one',q.g==='e');
-    if(q.r){PIC.style.cursor='pointer';PIC.title='לחצו כדי לשמוע';PIC.onclick=()=>playR(q.r)}else{PIC.style.cursor='';PIC.title='';PIC.onclick=null}
+    if(q.r||q.m){PIC.style.cursor='pointer';PIC.title='לחצו כדי לשמוע';PIC.onclick=()=>q.r?playR(q.r):playM(q.m)}   // Mali 17.12: tap the note / chord to hear itelse{PIC.style.cursor='';PIC.title='';PIC.onclick=null}
     PIC.setAttribute('aria-label',q.s?'התמונה של השאלה':'');OP.classList.toggle('wide',!!q.wide);OP.innerHTML='';
     if(D.two){sel=[null,null];OP.classList.add('two');D.fixed.forEach((row,r)=>{const g=document.createElement('div');g.className='row';g.setAttribute('role','group');g.setAttribute('aria-label',r?'הסימן':'שם התו');
       row.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.setAttribute('aria-pressed','false');b.onclick=()=>pick2(b,r,i);g.appendChild(b)});OP.appendChild(g)});return}
