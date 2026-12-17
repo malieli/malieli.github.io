@@ -72,7 +72,7 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .wr.fs{position:fixed;inset:0;z-index:50;border-radius:0;box-shadow:none;overflow-y:auto;padding:14px max(14px,env(safe-area-inset-right)) 20px max(14px,env(safe-area-inset-left))}.wr.fs .hint{display:none}.wr.fs .sheet{min-height:calc(100svh - 240px)}
 html.kfs,html.kfs body{overflow:hidden}
 .ttl{display:block;width:100%;border:0;border-bottom:1.5px solid transparent;background:none;font-family:inherit;font-size:21px;font-weight:700;line-height:1.3;color:#1f2340;padding:4px 2px 6px;margin:0 0 8px;text-align:center}
-.sheet.slurring{touch-action:none;cursor:crosshair}.sheet.slurring .n{cursor:grab}.ttl.sub{font-size:15px;font-weight:500;color:#1f2340b0;margin:-10px 0 10px;padding:2px 2px 4px}.ttl::placeholder{color:#1f234055}.ttl:hover{border-bottom-color:#1f234018}.ttl:focus{outline:none;border-bottom-color:#2fa6d8}
+.slg{cursor:pointer}.slg.on .sll{stroke:#2f7fd0;stroke-width:2}.sheet.slurring{touch-action:none;cursor:crosshair}.sheet.slurring .n{cursor:grab}.ttl.sub{font-size:15px;font-weight:500;color:#1f2340b0;margin:-10px 0 10px;padding:2px 2px 4px}.ttl::placeholder{color:#1f234055}.ttl:hover{border-bottom-color:#1f234018}.ttl:focus{outline:none;border-bottom-color:#2fa6d8}
 .pop.lib{min-width:300px;max-height:min(70svh,520px);overflow-y:auto}.pop .nw{display:flex;align-items:center;gap:9px;color:#1f2340}.pop .nw svg{width:20px;height:20px}
 .pop .lh{font-size:12.5px;opacity:.6;padding:8px 12px 2px}.li{display:flex;align-items:center;gap:4px;border-radius:9px}.li:hover{background:#f4f7fb}
 .li .op{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:auto!important;padding:7px 12px!important;min-width:0}.li .op b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.li .op small{font-weight:400}
@@ -128,7 +128,7 @@ html.kfs,html.kfs body{overflow:hidden}
 <li>החצים המעוגלים מבטלים או מחזירים את הצעדים האחרונים (עד 20). כפתור התו עם ה־× מוחק את התו האחרון. תו מסומן באמצע הופך בו להפסקה, כדי שהתווים שאחריו יישארו במקומם. בתיקייה, ליד כל יצירה, אפשר למחוק את כל היצירה. כפתור המסך המלא פורש את כותב התווים על כל המסך.</li>
 <li>הכפתורים ♭ ♯ ♮ שמים במול, דיאז או בקר לתו הנבחר (או לאחרון). בחלק מהסולמות הם כבר בסימני הסולם. במקלדת המחשב, − ו־+ מורידים או מעלים בחצי טון.</li>
 <li>התו האחרון שנכתב נשאר מסומן בכחול, כדי שתראו איפה אתם. החצים ▲ ▼ מעלים או מורידים את התו המסומן בתו אחד על החמשה (למשל מפה לסול).</li>
-<li>לקשת לוחצים על כפתור הקשת וגוררים מתו אחד לתו אחר (בטלפון עם האצבע). גרירה שוב בין אותם שני תווים מורידה את הקשת.</li>
+<li>לקשת לוחצים על כפתור הקשת וגוררים מתו אחד לתו אחר (בטלפון עם האצבע). כדי למחוק קשת לוחצים עליה (היא נצבעת בכחול) ואז על כפתור המחיקה, או לוחצים עליה פעמיים.</li>
 <li>לחיצה כפולה על תו מקצרת אותו בחצי (שמינית חוזרת לרבע). תו ארוך שלא נכנס עד סוף התיבה ממשיך בתיבה הבאה עם קשת.</li>
 <li>לוחצים על השמעה כדי לשמוע את מה שנכתב.</li>
 </ol>
@@ -188,7 +188,7 @@ try{const o=JSON.parse(localStorage.getItem(KEY));if(o){if(Array.isArray(o.notes
 const ok=n=>n&&[4,2,1,.5].includes(n.dur)&&(n.r===1||(isFinite(n.d)&&[-1,0,1].includes(n.a)));
 const isN=n=>n&&!n.r;   // a note, not a rest
 S.v=[0,1].map(k=>(S.v[k]||[]).filter(ok));if(!['g','f','p'].includes(S.clef))S.clef='g';if(![2,3,4].includes(S.ts))S.ts=4;if(!(S.nb>=1&&S.nb<=64))S.nb=8;   // nb = the piece's length in bars, its end barline (Mali 17.12)
-let printing=false,restMode=false,sel=null,act=0,now=new Set(),lay=null,kbOct=0;  // sel = {s,i}; act = the staff new notes go to (piano)
+let printing=false,restMode=false,selSl=null,sel=null,act=0,now=new Set(),lay=null,kbOct=0;  // sel = {s,i}; act = the staff new notes go to (piano)
 // undo / redo, 20 steps (Mali 16.12): every save() that changed the music (notes, clef, key, time) keeps the state before it
 const snap=()=>JSON.stringify({v:S.v,clef:S.clef,key:S.key,ts:S.ts,nb:S.nb});let past=[],fut=[],lastSnap=null;
 // my pieces (Mali 16.12: a name for the piece, keep each page, move between them; a new page must not just wipe the old one)
@@ -297,13 +297,14 @@ function draw(){
  });
  // slurs (Mali 17.12): a note with sl starts one, the next note with se in the same staff ends it; across rows it is drawn in two halves
  const arc=(a,b,below,ya,yb)=>{const dy=below?SP*.95:-SP*.95,h=Math.min(SP*1.6,SP*.5+(b-a)*.05)*(below?1:-1),y1=ya+dy,y2=yb+dy,c=(below?Math.max(y1,y2):Math.min(y1,y2))+h*2;
-  return `<path d="M${a.toFixed(1)},${y1.toFixed(1)} Q${((a+b)/2).toFixed(1)},${c.toFixed(1)} ${b.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="#1f2340" stroke-width="1.4" stroke-linecap="round"/>`};
+  const d=`M${a.toFixed(1)},${y1.toFixed(1)} Q${((a+b)/2).toFixed(1)},${c.toFixed(1)} ${b.toFixed(1)},${y2.toFixed(1)}`;
+  return `<path d="${d}" fill="none" stroke="transparent" stroke-width="14"/><path class="sll" d="${d}" fill="none" stroke="#1f2340" stroke-width="1.4" stroke-linecap="round"/>`};
  ST.forEach(({k})=>{let st=null;S.v[k].forEach((n,i)=>{if(!isN(n))return;
-  if(n.se&&st!==null){const A=HP[k+':'+st],B=HE[k+':'+i];if(A&&B){const below=A.up,cx=SP*.6;
+  if(n.se&&st!==null){const A=HP[k+':'+st],B=HE[k+':'+i];if(A&&B){const below=A.up,cx=SP*.6,on=selSl&&selSl.k===k&&selSl.a===st&&selSl.b===i;o+=`<g class="slg${on?' on':''}" data-k="${k}" data-a="${st}" data-b="${i}">`;
     if(A.ri===B.ri)o+=arc(A.x+cx,B.x+cx,below,A.y,B.y);
-    else{o+=arc(A.x+cx,Wd-14,below,A.y,A.y);o+=arc(head+SP*1.5,B.x+cx,below,B.y,B.y)}}st=null}
+    else{o+=arc(A.x+cx,Wd-14,below,A.y,A.y);o+=arc(head+SP*1.5,B.x+cx,below,B.y,B.y)}o+='</g>'}st=null}
   if(n.sl)st=i})});
- o+='<g id="ghost"></g>';
+ o+='<g id="ghost" pointer-events="none"></g>';
  SH.innerHTML=`<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" aria-hidden="true">${o}</svg>`;
  const cnt=S.v[0].length+S.v[1].length;SH.setAttribute('aria-label',cnt?`התווים שנכתבו: ${cnt} תווים`:'דף ריק');
  $('#del').disabled=!cnt;
@@ -346,7 +347,7 @@ function place(k,t,item,exact){
 const cur=()=>sel?sel:S.v[act].length?{s:act,i:S.v[act].length-1}:null;   // the chosen note, else the last one written
 // delete (Mali 17.12): a chosen note in the middle becomes a rest of the same length, so the notes after it keep their place (no 'domino');
 // the last thing in the line is removed (backspace while writing) and the one before it gets the mark; a rest in the middle stays
-function del(){const c=cur();if(!c)return;const arr=S.v[c.s],n=arr[c.i];
+function del(){if(selSl){unslur(selSl.k,selSl.a,selSl.b);return}const c=cur();if(!c)return;const arr=S.v[c.s],n=arr[c.i];
  if(c.i<arr.length-1){if(!isN(n))return;arr[c.i]={r:1,dur:n.dur}}
  else{arr.splice(c.i,1);if(!isN(n))while(arr.length&&!isN(arr[arr.length-1]))arr.pop();sel=arr.length?{s:c.s,i:arr.length-1,auto:1}:null}
  save();draw()}
@@ -406,7 +407,7 @@ function at(e){if(!lay)return null;const r=SH.getBoundingClientRect(),y=e.client
  const BAR=S.ts,b0=B.i*BAR,step=S.dur>=1?1:.5;t=b0+Math.min(BAR-step,Math.max(0,Math.floor((t-b0)/step+.3)*step));
  return{k,j:best.j,c,d:clamp(Math.round(TOP(c)-(y-best.sy)/(SP/2)),c),t,sy:best.sy,bar:B}}
 function tX(B,t){const A=B.A;for(let q=0;q+1<A.length;q++){const[x1,t1]=A[q],[x2,t2]=A[q+1];if(t>=t1-1e-9&&t<=t2+1e-9)return x1+(x2-x1)*(t-t1)/Math.max(1e-9,t2-t1)}return A[0][0]}
-SH.addEventListener('pointermove',e=>{const g=$('#ghost');if(!g)return;if(slurMode||e.pointerType==='touch'||(sel&&!sel.auto)||e.target.closest('.n')){g.innerHTML='';return}
+SH.addEventListener('pointermove',e=>{const g=$('#ghost');if(!g)return;if(slurMode||e.pointerType==='touch'||(sel&&!sel.auto)||e.target.closest('.n')||e.target.closest('.slg')){g.innerHTML='';return}
  const a=at(e);if(!a)return;const ft=fit(a.k,a.t,S.dur),fb=lay.bars[Math.floor(ft/S.ts+1e-9)];if(!fb){g.innerHTML='';return}const p={x:tX(fb,ft)},sy=a.sy,T=TOP(a.c),y=sy+(T-a.d)*SP/2;let h='';
  if(restMode){g.innerHTML=`<g fill="#1f2340" opacity=".32">${restGl(S.dur,p.x,sy)}</g>`;return}
  for(let k=T+2;k<=a.d;k+=2)h+=ln(p.x-SP*.45,sy+(T-k)*SP/2,p.x+SP*1.63,sy+(T-k)*SP/2,1.2,'#1f234055');
@@ -416,7 +417,15 @@ SH.addEventListener('pointermove',e=>{const g=$('#ghost');if(!g)return;if(slurMo
 });
 SH.addEventListener('pointerleave',()=>{const g=$('#ghost');if(g)g.innerHTML=''});
 let lastTap={key:'',t:0},offT=0;
-SH.addEventListener('click',e=>{if(slurMode)return;const n=e.target.closest('.n');
+// a tap on a slur chooses it (blue): the delete button / Backspace removes it; a double tap removes it at once (Mali 17.12)
+let lastSl={key:'',t:0};
+function unslur(k,a,b){const arr=S.v[k];if(arr[a])delete arr[a].sl;if(arr[b])delete arr[b].se;selSl=null;save();draw()}
+SH.addEventListener('click',e=>{const sg=e.target.closest('.slg');
+ if(sg){const k=+sg.dataset.k,a=+sg.dataset.a,b=+sg.dataset.b,key=k+':'+a+':'+b,t=performance.now();
+  if(lastSl.key===key&&t-lastSl.t<400){lastSl={key:'',t:0};unslur(k,a,b);return}
+  lastSl={key,t};selSl={k,a,b};sel=null;draw();return}
+ if(selSl){selSl=null;draw()}
+ if(slurMode)return;const n=e.target.closest('.n');
  if(n&&S.v[+n.dataset.s][+n.dataset.i].r&&!(sel&&sel.s===+n.dataset.s&&sel.i===+n.dataset.i)&&lastTap.key!==n.dataset.s+':'+n.dataset.i){   // a tap on a rest = write over it
   const a=at(e);if(a&&!restMode){lastTap={key:n.dataset.s+':'+n.dataset.i,t:performance.now()};place(a.k,a.t,{d:a.d,a:keyAlt(L7(a.d)),dur:S.dur});return}}
  if(n){const s=+n.dataset.s,i=+n.dataset.i,key=s+':'+i,t=performance.now();clearTimeout(offT);
