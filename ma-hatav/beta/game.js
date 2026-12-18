@@ -343,7 +343,7 @@ const playable=s=>s.seq?{...s,notes:s.seq.map((i,k)=>({...s.notes[i],rs:false,re
 const KS_FLAT=[6,9,5,8,4,7,3],KS_SHARP=[10,7,11,8,5,9,6];   // staff steps on the treble staff, in the order they are written
 const ksAcc=(s,d)=>{const k=s.ks||0,l=mod(d,7);return k<0&&KS_FLAT.slice(0,-k).some(x=>mod(x,7)===l)?-1:k>0&&KS_SHARP.slice(0,k).some(x=>mod(x,7)===l)?1:0};
 // sa = sign to draw (0 = natural ♮); like printed music, a sign holds until the bar line, so a repeated note in the same bar gets none
-const signs=s=>{let cur={};s.notes.forEach(n=>{if(n.bar)cur={};const k=n.d in cur?cur[n.d]:ksAcc(s,n.d);n.sa=n.a===k?null:n.a;cur[n.d]=n.a})};
+const signs=s=>{let cur={},prev={};s.notes.forEach(n=>{if(n.bar){prev=cur;cur={}}const k=n.d in cur?cur[n.d]:ksAcc(s,n.d);n.sa=n.a!==k?n.a:!(n.d in cur)&&n.d in prev&&prev[n.d]!==n.a?n.a:null;cur[n.d]=n.a})};   // + a courtesy sign when the last bar changed this note (Mali 18.12, Habanera: G♯ | G♮)
 SONGS.forEach(signs);
 // another key (switch songkeys): keys:['F','G'] in songs.js, the first one is the key the song is written in.
 // The tune moves by the shortest way (up to 6 semitones up or down), or as the key says: 'C+' = up, 'C-' = down; sharps/flats are spelled by the new key.
