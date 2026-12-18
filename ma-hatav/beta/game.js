@@ -301,8 +301,9 @@ const pool=()=>ITEMS.slice(0,3+L);
 const TOTAL=20;
 
 const LET={C:0,D:1,E:2,F:3,G:4,A:5,B:6};
-SONGS.forEach(s=>s.notes=s.n.split(',').map(x=>{const t=x.trim().split(' '),MK=['/','||','|:',':|','[1','[2','^','tr','(',')','.','!'],br=t.includes('/'),fe=t.includes('^'),tr=t.includes('tr'),so=t.includes('('),sc=t.includes(')'),st=t.includes('.'),wd=t.includes('!'),gt=t.find(v=>v.startsWith('g:')),gm=gt&&/^([A-G])([#b]?)(\d)$/.exec(gt.slice(2)),sec=t.includes('||'),rs=t.includes('|:'),rep=t.includes(':|'),vo=t.includes('[1')?1:t.includes('[2')?2:0,[nt,b,r]=t.filter(v=>!MK.includes(v)&&!v.startsWith('g:'));const m=/^([A-G])([#b]?)(\d)$/.exec(nt);const gr=gm?{d:LET[gm[1]]+7*(+gm[3]-4),a:gm[2]==='#'?1:gm[2]==='b'?-1:0}:null;
-  return {d:LET[m[1]]+7*(+m[3]-4),a:m[2]==='#'?1:m[2]==='b'?-1:0,b:+b,r:r?+r.slice(1):0,br,fe,tr,so,sc,st,wd,gr,sec,rs,rep,vo}}));   // r = rest after the note, in beats; / = breath mark after the note (end of a phrase); || = end of a part: double bar line, the next part starts a new line;
+SONGS.forEach(s=>s.notes=s.n.split(',').map(x=>{const t=x.trim().split(' '),MK=['/','||','|:',':|','[1','[2','^','tr','(',')','.','!','~'],br=t.includes('/'),fe=t.includes('^'),tr=t.includes('tr'),so=t.includes('('),sc=t.includes(')'),st=t.includes('.'),wd=t.includes('!'),ti=t.includes('~'),gt=t.find(v=>v.startsWith('g:')),gm=gt&&/^([A-G])([#b]?)(\d)$/.exec(gt.slice(2)),sec=t.includes('||'),rs=t.includes('|:'),rep=t.includes(':|'),vo=t.includes('[1')?1:t.includes('[2')?2:0,[nt,b,r]=t.filter(v=>!MK.includes(v)&&!v.startsWith('g:'));const m=/^([A-G])([#b]?)(\d)$/.exec(nt);const gr=gm?{d:LET[gm[1]]+7*(+gm[3]-4),a:gm[2]==='#'?1:gm[2]==='b'?-1:0}:null;
+  return {d:LET[m[1]]+7*(+m[3]-4),a:m[2]==='#'?1:m[2]==='b'?-1:0,b:+b,r:r?+r.slice(1):0,br,fe,tr,so,sc,st,wd,ti,gr,sec,rs,rep,vo}}));   // r = rest after the note, in beats; / = breath mark after the note (end of a phrase); || = end of a part: double bar line, the next part starts a new line;
+// ~ = tied to the next note (same pitch): one arc, heard as one long note (Mali 17.12, Swan Lake bar 4)
 // ^ = fermata (hold) on this note (Mali 10.12, לרגו bar 15)
 // g:G4 = a grace note (small, before the beat's note — Mali 11.12: in Mozart they are the whole point) · tr = trill on this note · ( = a slur starts here, ) = it ends here · . = staccato dot · ! = staccatissimo wedge (Mali 11.12, מוזיקה לילית קטנה)
 // |: = a repeat starts at this note's bar, :| = repeat back after this note, [1 / [2 = this note opens the 1st / 2nd ending (Mali, 9.12)
@@ -776,7 +777,7 @@ function sheetSVG(s,per=4,W=520,tab=false,nn=false,chd=false){   // chd = draw t
   const ln=(x1,y1,x2,y2,w=1.3)=>o+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${INK}" stroke-width="${w}"/>`;
   const gl=(k,x,y,c=INK,cl='')=>o+=`<path${cl?` class="${cl}"`:''} d="${MG[k].p}" fill="${c}" transform="translate(${f(x)} ${f(y)}) scale(${K} ${-K})"/>`;
   const gw=k=>MG[k].w*K,ks=s.ks||0,ksw=Math.abs(ks)*10;
-  const parts=[];let barNo=s.pk?0:1,carry=null,slOpen=false;   // slOpen = a slur that goes on into the next line   // a pickup bar isn't counted; carry = a rest that opens the next bar
+  const parts=[];let barNo=s.pk?0:1,carry=null,slOpen=false,tiOpen=false;   // slOpen = a slur that goes on into the next line   // a pickup bar isn't counted; carry = a rest that opens the next bar
   sys.forEach((bs,si)=>{o='';
     const y0=top,yb=y0+4*S,yD=d=>yb-(d-2)*S/2;       // yb = bottom line (מי)
     const x0=L0,x1=W-L0;
@@ -836,6 +837,12 @@ function sheetSVG(s,per=4,W=520,tab=false,nn=false,chd=false){   // chd = draw t
       else o+=`<path class="st mk" d="M${f(p.x-2.3)} ${f(my+dy*3.5)}L${f(p.x+2.3)} ${f(my+dy*3.5)}L${f(p.x)} ${f(my-dy*3.5)}Z" fill="${INK}"/>`});
     {const ends=[];let a=slOpen?{x:x0+head-6,y:null,cont:1}:null;placed.forEach(p=>{if(p.n.sc&&a){ends.push([a,p]);a=null}if(p.n.so)a=p});
       if(a){const lp=placed[placed.length-1];if(lp!==a||a.cont)ends.push([a,{x:Math.min(x1-3,lp.xe+3),y:null,cont:1}])}slOpen=!!a&&!placed[placed.length-1].n.fin;
+    // ties (~): a thin arc from the head to the next head, on the side away from the stem; at a line end it runs to the edge and the next line starts with the other half — not a mark, so the 'סימני ביצוע' switch keeps it
+    {const tie=(xa,ya,xb,yb,below)=>{const off=below?7:-7,h=Math.max(3,Math.min(8,(xb-xa)*.12))*(below?1:-1),ay=ya+off,by=yb+off,mx=(xa+xb)/2,my=(below?Math.max(ay,by):Math.min(ay,by))+h*1.4;
+        o+=`<path class="tie" d="M${f(xa)} ${f(ay)}Q${f(mx)} ${f(my)} ${f(xb)} ${f(by)}Q${f(mx)} ${f(my-(below?2.4:-2.4))} ${f(xa)} ${f(ay)}Z" fill="${INK}"/>`};
+      if(tiOpen&&placed[0]){const q=placed[0];tie(x0+head-6,q.y,q.x-4,q.y,!sUp(q.n))}
+      placed.forEach((p,i)=>{if(!p.n.ti)return;const q=placed[i+1],below=!sUp(p.n);if(q)tie(p.x+4,p.y,q.x-4,q.y,below);else tie(p.x+4,p.y,Math.min(x1-3,p.xe+10),p.y,below)});
+      tiOpen=!!(placed.length&&placed[placed.length-1].n.ti)}
       ends.forEach(([a2,b2])=>{const na=a2.n||b2.n,below=sUp(na),ya=a2.y!=null?a2.y:b2.y,yz=b2.y!=null?b2.y:ya,xa=a2.x+(a2.cont?0:1.5),xb=b2.x-(b2.cont?0:1.5),off=below?8:-8,h=Math.max(4,Math.min(11,(xb-xa)*.13))*(below?1:-1),
         ay=ya+off,by=yz+off,ext=below?Math.max(ay,by):Math.min(ay,by),mx=(xa+xb)/2,my=ext+h*1.5;o+=`<path class="sl mk" d="M${f(xa)} ${f(ay)}Q${f(mx)} ${f(my)} ${f(xb)} ${f(by)}Q${f(mx)} ${f(my-(below?2:-2))} ${f(xa)} ${f(ay)}Z" fill="${INK}"/>`})}
     // grace notes: a small sixteenth (stem up, flag) just before the note, with a small slur to it
