@@ -75,7 +75,7 @@ main.rw{max-width:1100px;display:grid;grid-template-columns:190px minmax(0,1fr);
  .row{grid-template-columns:minmax(0,1fr) minmax(76px,.6fr) 74px;grid-template-areas:"nm tg lv" "cm tg lv"}.row .lv{justify-self:end}.row .tgb{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* phone: the tag in the middle of the row (Mali 15.12) */
  .top .lvls{justify-content:center}}   /* phone: composer · tag on the second line (Mali 15.12) */
 @media (min-width:821px){.top .lvls[aria-label="חגים נוספים"]{display:none}}   /* holiday pages: the side column already lists the other holidays */
-@media (min-width:1260px){body{position:relative}main.rw{display:block;max-width:none;width:min(1000px,100% - 496px);padding:22px 0 40px}.rw>.side{position:absolute;top:104px;bottom:0;left:calc(50% + min(500px,50% - 248px) + 40px);width:190px;padding:0}.rw>.side>.sw{position:sticky;top:86px}}   /* Mali 21.12: content stays CENTRED and grows up to 1000px; 190px column + 40px gap on each side (right = tags, left = kept for future tiles) — same numbers as the song pages */
+@media (min-width:1260px){body{position:relative}main.rw{display:block;max-width:none;width:min(1160px,100% - 496px);padding:22px 0 40px}.rw>.side{position:absolute;top:104px;bottom:0;left:calc(50% + min(580px,50% - 248px) + 40px);width:190px;padding:0}.rw>.side>.sw{position:sticky;top:86px}}   /* Mali 21.12: content stays CENTRED and grows up to 1000px; 190px column + 40px gap on each side (right = tags, left = kept for future tiles) — same numbers as the song pages */
 
 .song[hidden],main section[data-hol][hidden]{display:none!important}
 .glink{color:#1a6f9a;font-weight:600;text-decoration:none;font-size:16px}.glink:hover{text-decoration:underline}
