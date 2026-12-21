@@ -54,6 +54,7 @@ async function listen(from){from=typeof from==='number'?from:0;if(playing)return
     at+=len*beat});endT=t+at+.5;raf=requestAnimationFrame(tick)}
 LB.addEventListener('click',()=>listen(CUE));
 // piano pieces: 'סימני ביצוע' shows / hides dynamics, slurs and hairpins, and listening follows them or not (Mali 10.12); remembered for every piece
+{const C=document.getElementById('pchords'),SHc=document.getElementById('sheet');if(C&&SHc&&SHc.querySelector('.chd')){C.parentNode.classList.add('on');const R=document.documentElement;let on_=false;try{on_=localStorage.getItem('rediez-ch')==='1'}catch(e){}C.checked=on_;R.classList.toggle('chon',on_);C.addEventListener('change',()=>{R.classList.toggle('chon',C.checked);try{localStorage.setItem('rediez-ch',C.checked?'1':'0')}catch(e){}})}}   // piano pieces with optional chord names (Chopin's Prelude No. 4, Mali 21.12): a page switch, off by default, the same setting as 'אקורדים' in ⚙ — names only, never played
 const MKB=document.getElementById('marks');let MKOFF=false;try{MKOFF=localStorage.getItem('rediez-marks')==='0'}catch(e){}
 if(MKB&&(PAGE.pn||PAGE.mk||PAGE.hmk)){MKB.checked=!MKOFF;SH.classList.toggle('nomarks',MKOFF);MKB.addEventListener('change',()=>{MKOFF=!MKB.checked;SH.classList.toggle('nomarks',MKOFF);try{localStorage.setItem('rediez-marks',MKOFF?'0':'1')}catch(e){}
   if(playing){const i=Math.max(0,tick.i);stop();listen(i)}})}
