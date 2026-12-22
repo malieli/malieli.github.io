@@ -5,7 +5,7 @@ const PRESSED=()=>document.querySelectorAll('.ktabs button,.vtabs button,[data-t
 const LBI="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z\" fill=\"currentColor\"/></svg><span>\u05d4\u05d0\u05d6\u05e0\u05d4</span>",LBS="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\" fill=\"currentColor\"/></svg><span>\u05e2\u05e6\u05d9\u05e8\u05d4</span>",PPI="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\" fill=\"currentColor\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\" fill=\"currentColor\"/></svg><span>\u05d4\u05e4\u05e1\u05e7\u05d4</span>",PRI="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z\" fill=\"currentColor\"/></svg><span>\u05d4\u05de\u05e9\u05da</span>";let AC,BUF=null,srcs=[],tm=[],playing=false;const LB=document.getElementById('listen'),SH=document.getElementById('sheet'),MK=document.createElement('div');MK.className='mark';MK.hidden=true;SH.appendChild(MK);
 const PSET=(()=>{try{const q=new URLSearchParams(location.search).get('piano');if(q==='sal'||q==='ms'){sessionStorage.setItem('piano',q);return q}return sessionStorage.getItem('piano')||'ms'}catch(e){return 'ms'}})();
 const SNDR=()=>{try{return localStorage.getItem('rediez-snd')==='recorder'&&!PAGE.pn}catch(e){return false}};
-const SNDG=()=>{if(PAGE.pn)return false;const c=document.getElementById('tabs');if(c&&c.checked)return true;try{return localStorage.getItem('rediez-snd')==='guitar'}catch(e){return false}};   // guitar sound (Mali 13.12): with the tabs on, or chosen in the general settings   // general settings (Mali 12.12): listen with a recorder — not piano pieces / two hands
+const SNDG=()=>{if(H2==='gt')return true;if(PAGE.pn)return false;const c=document.getElementById('tabs');if(c&&c.checked)return true;try{return localStorage.getItem('rediez-snd')==='guitar'}catch(e){return false}};   // guitar sound (Mali 13.12): with the tabs on, or chosen in the general settings   // general settings (Mali 12.12): listen with a recorder — not piano pieces / two hands
 async function piano(){if(SNDG()&&!piano.gf){try{if(!GTRS.ready())await GTRS.init(AC,await (await fetch(PAGE.root+'sounds/guitar-ms.json')).json());return 'gtr'}catch(e){piano.gf=1}}
   if(SNDR()&&!piano.rf){try{if(!RCD.ready())await RCD.init(AC,await (await fetch(PAGE.root+'sounds/recorder-ms.json')).json());return 'rec'}catch(e){piano.rf=1}}
   if(PAGE.p2&&!piano.fail){try{if(!PIANO.ready())await PIANO.init(AC,await (await fetch(PAGE.root+'sounds/piano-'+PSET+'.json')).json());return 'p2'}catch(e){piano.fail=1}}   // the new piano; if it can't load, the old one below
@@ -13,7 +13,7 @@ if(BUF)return BUF;const l=await (await fetch(PAGE.root+'sounds/piano.json')).jso
   BUF=await Promise.all(l.map(u=>new Promise(ok=>{const b=atob(u.includes(',')?u.split(',')[1]:u),a=new Uint8Array(b.length);for(let j=0;j<b.length;j++)a[j]=b.charCodeAt(j);AC.decodeAudioData(a.buffer,ok,()=>ok(null))})));return BUF}
 let ONSET=false;
 function mark(i){const V=[...SH.querySelectorAll('.kv:not([hidden])>div')].find(e=>e.offsetParent)||SH,Q=ONSET&&PAGE.oseq?PAGE.oseq:SEQ,h=V.querySelectorAll(ONSET?'rect.on':'.nh')[Q&&Q[i]!=null?Q[i]:i];if(!h){MK.hidden=true;return}const r=h.getBoundingClientRect(),sv=h.closest('svg').getBoundingClientRect(),o=SH.getBoundingClientRect();
-  MK.hidden=false;MK.style.left=(r.left+r.width/2-o.left)+'px';MK.style.top=(sv.top-o.top+sv.height*(PAGE.pn?.25:.12))+'px';MK.style.height=(sv.height*(PAGE.pn?.62:.62))+'px';MK.style.width=(sv.width*.045)+'px';MK.style.marginLeft=(-sv.width*.0225)+'px';
+  MK.hidden=false;MK.style.left=(r.left+r.width/2-o.left)+'px';MK.style.top=(sv.top-o.top+sv.height*(H2==='gt'?.16:PAGE.pn?.25:.12))+'px';MK.style.height=(sv.height*(H2==='gt'?.76:.62))+'px';MK.style.width=(sv.width*.045)+'px';MK.style.marginLeft=(-sv.width*.0225)+'px';
   // keep the line being played near the top, so the next line is always in view
   const sy=h.closest('.sys'),all=[...V.querySelectorAll('.sys')],nx=all[all.indexOf(sy)+1],st=sy.getBoundingClientRect(),end=(nx||sy).getBoundingClientRect().bottom;
   const T=FS?12:70;if(st.top<T-10||end>innerHeight-8)(FS?STG:window).scrollBy({top:st.top-T,behavior:RM?'auto':'smooth'})}   // full screen: the stage scrolls, not the page
@@ -38,7 +38,7 @@ async function listen(from){from=typeof from==='number'?from:0;if(playing)return
     // schedule a few seconds ahead at a time (not all 450+ notes at once — phones choke on that and the sound breaks up)
     const EV=PAGE.pn.filter(e=>e[1]>=off-1e-6);let k=0;const pump=()=>{if(!playing)return;const lim=AC.currentTime+3;
       while(k<EV.length){let[m,q,len,v,v0,o]=EV[k];const at=t+(q-off)*beat;if(at>lim)break;k++;if(o===1&&MKOFF||o===2&&!MKOFF)continue;if(MKOFF)v=v0;   // o: 1 = mordent / staccato notes (marks on), 2 = the plain note (marks off) — Mali 15.12   // performance marks off: every note at its plain loudness
-        if(B==='p2'){const s=PIANO.note(AC,AC.destination,m,at,len*beat,v);if(s)srcs.push(s);continue}
+        if(B==='p2'||B==='gtr'){const s=B==='gtr'?GTRS.note(AC,AC.destination,m-12,at,len*beat,v):PIANO.note(AC,AC.destination,m,at,len*beat,v);if(s)srcs.push(s);continue}
         const b=B[m-60];if(b){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.85*v,at);g.gain.setTargetAtTime(0,at+Math.max(.3,len*beat*.9),.15);s.start(at);s.stop(at+len*beat+1);srcs.push(s)}}
       if(k<EV.length)tm.push(setTimeout(pump,400))};pump();
     endT=t+(PAGE.end-off)*beat+.5;raf=requestAnimationFrame(tick);return}
@@ -99,6 +99,7 @@ let FULL=null;function full(){return FULL=FULL||fetch(PAGE.more).then(r=>{if(!r.
   SH.querySelectorAll('.kv').forEach(e=>e.remove());SH.prepend(t.content);SH.querySelectorAll('.kv').forEach(e=>e.hidden=e.dataset.k!==cur);mergeZ()}).catch(e=>{FULL=null;throw e})}
 // the PDF button follows the view (Mali 13.12): tabs on → the guitar PDF, the recorder key → the recorder PDF, otherwise the regular one
 function PDFL(){const P=document.querySelector('.kprint[data-feature=pdf]');if(!P)return;P.dataset.pdf=P.dataset.pdf||P.getAttribute('href');P.dataset.pdfname=P.dataset.pdfname||P.getAttribute('download');
+  if(H2==='gt'&&P.dataset.gt){P.setAttribute('href',P.dataset.gt);P.setAttribute('download',P.dataset.gtname);return}
   const tb=document.getElementById('tabs'),g=P.dataset.tab&&tb&&tb.checked,r=!g&&P.dataset.rec&&KEY===P.dataset.reck;
   P.setAttribute('href',g?P.dataset.tab:r?P.dataset.rec:P.dataset.pdf);P.setAttribute('download',g?P.dataset.tabname:r?P.dataset.recname:P.dataset.pdfname)}
 document.getElementById('tabs').addEventListener('change',async e=>{if(e.target.checked)await full();SH.classList.toggle('tabs',e.target.checked);if(!MK.hidden&&EAR&&EAR.live)mark(FI);PDFL();
@@ -235,7 +236,8 @@ async function setHands(k){if(k===true)k='2h';if(!k)k='';if(!PAGE.h2||k===H2||(k
   {const lv=PAGE.lv[on?(k==='2h'?'h':k):PAGE.sh&&SHORT?SHORT:'f'],L=document.querySelector('.lvl');if(L&&lv){L.textContent='רמה: '+lv;L.className='lvl lv'+['מתחילים','בינוני','מתקדם'].indexOf(lv)}}
   if(PAGE.sh)document.querySelectorAll('.vtabs button[data-v]').forEach(b=>b.classList.toggle('on',!on&&b.dataset.v===SHORT));const M=document.querySelector('main');M.classList.toggle('pno',on);M.classList.toggle('h2',on);M.classList.toggle('hmk',!!(on&&HXD(k).mk));   // a version with performance marks shows the 'סימני ביצוע' switch (Mali 15.12)
   SH.querySelectorAll('.kv').forEach(e=>e.hidden=on?e.dataset.k!==k:e.dataset.k!==vid(KEY,SHORT));H2B.forEach(b=>b.classList.toggle('on',on?HK(b)===k:b.dataset.h===''));PRESSED();
-  const q=new URLSearchParams(location.search);if(on)q.set('v',k);else q.delete('v');history.replaceState(null,'',q.toString()?'?'+q:location.pathname)}
+  {const kn=document.getElementById('keyName');if(kn){if(kn.dataset.k==null)kn.dataset.k=kn.textContent;kn.textContent=X&&X.key||(KD[vid(KEY,on?'':SHORT)]||{}).key||kn.dataset.k}}   // the guitar arrangement has its own key (Mali 22.12): the line under the title says it
+  const q=new URLSearchParams(location.search);if(on)q.set('v',k);else q.delete('v');history.replaceState(null,'',q.toString()?'?'+q:location.pathname);PDFL()}
 H2B.forEach(b=>b.addEventListener('click',()=>setHands(HK(b))));
 {const v=new URLSearchParams(location.search).get('v');if(PAGE.h2&&v&&HXD(v))setHands(v)}
 // safety net (Mali 11.12): never an empty sheet. If the view asked for isn't on the page, the switches that are on are turned off one by one (names, tabs, colours) until notes show; no sheet for the version → the first one
