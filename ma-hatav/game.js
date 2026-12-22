@@ -727,7 +727,7 @@ const FEX=b=>Math.min(b*.5,2);   // fermata: hold half as long again (at most 2 
 function playSong(s){stopSong();const beat=60/s.bpm;let t0=.15;PL={s,t0:performance.now()/1000+.15,at:[],end:0};(s.seq?s.seq.map(i=>s.notes[i]):s.notes).forEach(n=>{PL.at.push(t0-.15);const src=play(midi(n),.85,t0,(n.b+n.r)*beat*.95);if(src)songSrc.push(src);t0+=(n.b+n.r+(n.fe?FEX(n.b):0))*beat});PL.end=t0-.15;return t0}
 // a song is open when every note's line/space is open and its sharp/flat (by sound) is open too
 function openWith(lv,n){const ps=ITEMS.slice(0,3+lv);return ps.some(p=>!p.a&&p.d===n.d)&&(!n.a||ps.some(p=>p.a&&pc(p)===pc(n)))}
-SONGS.forEach(s=>{s.need=MAXL+1;for(let lv=0;lv<=MAXL;lv++)if(s.notes.every(n=>openWith(lv,n))){s.need=lv;break}});
+SONGS.forEach(s=>{s.need=MAXL+1;for(let lv=0;lv<=MAXL;lv++)if((s.gsh?s.notes.slice(0,shCut(s)):s.notes).every(n=>openWith(lv,n))){s.need=lv;break}});
 SONGS.sort((a,b)=>a.need-b.need);
 // a link from a song's own web page (?song=maoz-tzur) opens the songs list on that song, playable even before its level
 function shCut(s,nb=s.sh){let no=s.pk?0:1;for(let i=1;i<s.notes.length;i++)if(s.notes[i].bar&&++no>nb)return i;return s.notes.length}
@@ -737,7 +737,7 @@ const LINKED=on('songlink')?SONGS.findIndex(s=>s.id===new URLSearchParams(locati
 const EMBED=LINKED>=0&&new URLSearchParams(location.search).has('embed');
 if(LINKED>=0&&on('songkeys')){const k=new URLSearchParams(location.search).get('key');if(k)SONGS[LINKED]=transpose(SONGS[LINKED],k)}
 // short + full version (switch versions, Mali 9.12): sh:8 in songs.js = the short version is the first 8 bars (the pickup isn't counted); the song page starts on the short one
-function gameSong(s){return s.gmax?shorten(s,true):s}   // gmax:1 = the game plays up to the middle version, never the full one (Mali 11.12, מוזיקה לילית קטנה)
+function gameSong(s){return s.gsh?shorten(s):s.gmax?shorten(s,true):s}   // gmax:1 = the game plays up to the middle version, never the full one (Mali 11.12, מוזיקה לילית קטנה) · gsh:1 = the songs list plays only the short version (Mali 22.12, beginner level)
 function shorten(s,mid){const o=shorten0(s,mid);return mid&&s.smp&&o!==s?simplify(o):o}   // smp:1 = the middle version is simplified
 function shorten0(s,mid){if(!s.sh)return s;const cut=shCut(s,mid&&s.sm?s.sm:s.sh);   // a song with repeats (minuet, Mali 11.12): the short = its first bars, once — no repeat signs, no seq
   const o={...s,notes:s.notes.slice(0,cut).map((n,i,a)=>{const m=s.seq?{...n,rep:false,rs:false,vo:0}:n;return i===a.length-1?(s.shrep&&!mid?{...n,br:false,sec:false,sec2:false,rep:true}:{...m,fin:true,br:false,sec:false,sec2:false,sc:true}):m}),short:mid&&s.sm?'m':true};delete o.seq;
