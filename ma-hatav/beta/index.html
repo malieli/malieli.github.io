@@ -20,7 +20,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","LearningResource"],"name":"תו-לי","publisher":{"@type":"Organization","name":"רה דיאז"},"url":"https://malieli.github.io/ma-hatav/","inLanguage":"he","description":"משחק חינמי ללימוד קריאת תווים במפתח סול, עם רמה שמתאימה את עצמה לכל ילד.","genre":"משחק לימודי","learningResourceType":"משחק","teaches":"קריאת תווים במפתח סול","educationalLevel":"מתחילים","isAccessibleForFree":true,"gamePlatform":["Web browser","Mobile"],"applicationCategory":"Game","operatingSystem":"Any"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2c15760f">
+<link rel="stylesheet" href="style.css?v=5687776f">
 </head>
 <body>
 <canvas id="cv" aria-label="לוח המשחק"></canvas>
@@ -92,6 +92,7 @@
 <div class="lockHint" id="lockHint" aria-live="polite"></div>
 <div class="micPill" id="micPill" data-feature="mic" aria-hidden="true"><span class="micDot"></span><span id="micNote">…</span><span class="micLv"><i></i></span></div>
 <div class="intro" id="intro" aria-live="polite"><div id="introTitle"></div><small id="introSub"></small><p class="introHint" id="introHint"></p></div>
+<div class="clock" id="clock" data-feature="minute" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.9155"/><circle class="ring" id="clockRing" cx="18" cy="18" r="15.9155"/></svg><b id="clockTxt">0:30</b></div>
 <div class="lockHint readyHint" id="readyHint">לחצו על <b>דו</b> כדי להתחיל</div>
 <div class="kb" id="kbWrap"><div class="keys" id="kb" aria-label="מקלדת תווים"></div></div>
 <div class="toast" id="toast"><img id="toastImg" alt=""><div id="toastTxt"></div></div>
@@ -159,6 +160,6 @@
   </div>
 </div>
 <script src="songs.js?v=cc8be4d0"></script>
-<script src="game.js?v=12292eda"></script>
+<script src="game.js?v=2d5602c1"></script>
 </body>
 </html>
