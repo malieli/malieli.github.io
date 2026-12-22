@@ -239,7 +239,7 @@ async function setHands(k){if(k===true)k='2h';if(!k)k='';if(!(PAGE.h2||PAGE.hx)|
   {const lv=PAGE.lv[on?(k==='2h'?'h':k):PAGE.sh&&SHORT?SHORT:'f'],L=document.querySelector('.lvl');if(L&&lv){L.textContent='רמה: '+lv;L.className='lvl lv'+['מתחילים','בינוני','מתקדם'].indexOf(lv)}}
   if(PAGE.sh)document.querySelectorAll('.vtabs button[data-v]').forEach(b=>b.classList.toggle('on',!on&&b.dataset.v===SHORT));const M=document.querySelector('main');M.classList.toggle('pno',on||!!PN0);M.classList.toggle('h2',on);M.classList.toggle('hmk',!!(on&&HXD(k).mk));   // a version with performance marks shows the 'סימני ביצוע' switch (Mali 15.12)
   SH.querySelectorAll('.kv').forEach(e=>e.hidden=on?e.dataset.k!==k:e.dataset.k!==vid(KEY,SHORT));H2B.forEach(b=>b.classList.toggle('on',on?HK(b)===k:b.dataset.h===''));PRESSED();PCHV();
-  {const kn=document.getElementById('keyName');if(kn){if(kn.dataset.k==null)kn.dataset.k=kn.textContent;kn.textContent=X&&X.key||(KD[vid(KEY,on?'':SHORT)]||{}).key||kn.dataset.k}}   // the guitar arrangement has its own key (Mali 22.12): the line under the title says it
+  {const kn=document.getElementById('keyName');if(kn){if(kn.dataset.k==null)kn.dataset.k=kn.textContent;kn.textContent=X&&X.key||on&&PAGE.h2&&k==='2h'&&PAGE.h2.key||(KD[vid(KEY,on?'':SHORT)]||{}).key||kn.dataset.k}}   // the guitar arrangement has its own key (Mali 22.12): the line under the title says it
   const q=new URLSearchParams(location.search);if(on)q.set('v',k);else q.delete('v');history.replaceState(null,'',q.toString()?'?'+q:location.pathname);PDFL()}
 H2B.forEach(b=>b.addEventListener('click',()=>setHands(HK(b))));
 {const v=new URLSearchParams(location.search).get('v');if((PAGE.h2||PAGE.hx)&&v&&HXD(v))setHands(v)}
