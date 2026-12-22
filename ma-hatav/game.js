@@ -104,7 +104,7 @@ const hasSession=()=>{const s=J('ma-hatav-auth',null);return !!(s&&s.user&&s.use
 function snap(){const st=J('rediez-set-t',{}),set={};SET.forEach(k=>{const v=ls.get(k);if(v!==null&&!(k==='rediez-metro'&&!/^[01]$/.test(v)))set[k]={v,t:st[k]||0}});
   return{v:1,game:J(GK,null),prof:J(GK+'-prof',null),opt:J(OK_,null),inst:ls.get(GK+'-inst'),set,mine:J('rediez-mine',{})}}   // the notation writer's pieces have their own table since 17.12 (public.pieces, dev/kotev_page.js)
 function mergeProf(a,b){if(!a)return b;if(!b)return a;const o={...a};
-  ['rounds','best','streak','days','dayBest','perfect'].forEach(k=>o[k]=Math.max(+a[k]||0,+b[k]||0));
+  ['rounds','best','streak','days','dayBest','perfect','best30'].forEach(k=>o[k]=Math.max(+a[k]||0,+b[k]||0));
   o.since=Math.min(+a.since||Date.now(),+b.since||Date.now());o.got=[...new Set([...(a.got||[]),...(b.got||[])])];
   const h=new Map();[...(a.hist||[]),...(b.hist||[])].forEach(x=>h.set(x.t,x));o.hist=[...h.values()].sort((x,y)=>y.t-x.t).slice(0,30);
   const dv=d=>{const[y,m,x]=String(d||'').split('-').map(Number);return(y||0)*1e4+(m||0)*100+(x||0)},later=dv(b.day)>dv(a.day)?b:a;o.day=later.day;o.dayRun=later.dayRun;if(!o.name&&b.name)o.name=b.name;if(!o.av&&b.av)o.av=b.av;return o}
@@ -299,6 +299,17 @@ const clouds=Array.from({length:6},()=>({x:Math.random(),y:.18+Math.random()*.2,
 const deco=Array.from({length:10},()=>({x:Math.random(),y:.2+Math.random()*.5,s:.7+Math.random(),c:Math.random()<.5?'♪':'♫'}));
 const pool=()=>ITEMS.slice(0,3+L);
 const TOTAL=20;
+// timed round, half a minute (switch minute, Mali 22.12: first a minute, then 30 s - people have no energy for longer): a round of notes ends when the time is up instead of after 20 notes. Songs are not timed.
+// The clock (tLeft) runs only while playing: it waits for the opening דו, in a pause, with a menu open and while a new sound is introduced.
+const TIMED=on('minute'),ROUND_SEC=30;let tLeft=ROUND_SEC,tShown=-1;
+const clock=()=>{const s=Math.ceil(Math.max(0,tLeft));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+function tickClock(dt){if(!TIMED||song||firstWait||intro||tLeft<=0)return;tLeft-=dt;const s=Math.ceil(tLeft);
+  if(tLeft<=0){active=[];pendingIntro=null;sel=-1;showSel()}   // time's up: the note on the way is not counted
+  if(s!==tShown){tShown=s;paintClock()}}
+// the clock is its own round dial above the staff (Mali 22.12: in the top bar it had no presence); the ring empties smoothly, the last 5 seconds turn red
+function paintClock(){$('clockTxt').textContent=clock();$('clock').classList.toggle('low',tLeft<=5&&tLeft>0)}
+function showClock(){if(!TIMED)return;const c=$('clock'),up=!song&&st==='play'&&!intro&&!pendingIntro;if(c.classList.contains('on')!==up)c.classList.toggle('on',up);
+  if(up)$('clockRing').style.strokeDashoffset=(100*(1-Math.max(0,tLeft)/ROUND_SEC)).toFixed(2)}
 
 const LET={C:0,D:1,E:2,F:3,G:4,A:5,B:6};
 SONGS.splice(0,SONGS.length,...SONGS.filter(s=>['שיר ערש של ברהמס', 'קאנקאן', 'בהיכלו של מלך ההרים', 'הקנון', 'מוזיקה לילית קטנה', 'גימנופדי מס׳ 1', 'לרגו – מהעולם החדש', 'בוקר', 'מינואט בסול', 'לאליזה', 'הבה נגילה', 'מה נשתנה', 'דיינו', 'אחד מי יודע', 'חג פורים', 'מעוז צור', 'שיר השמחה', 'סביבון', 'חנוכה חנוכה', 'הנרות הללו', 'משנכנס אדר', 'אדון הסליחות', 'אין אדיר', 'ימי החנוכה', 'לכבוד החנוכה', 'הנה מה טוב', 'הבה נרימה', 'מי ימלל', 'יום הולדת שמח', 'אחי יעקב', 'כוכב קטן – Twinkle, Twinkle, Little Star', 'המארש הטורקי', 'הדנובה הכחולה', 'אגם הברבורים', 'וילהלם טל', 'מארש Pomp and Circumstance מס׳ 1', 'ריקוד הונגרי מס׳ 5', 'מארש החתונה', 'הבנרה – כרמן', 'שיר הטוריאדור – כרמן', 'La donna è mobile', 'תרגיל בהולכת קולות ג׳אז לפסנתר', 'אינוונציה לפסנתר', 'אינוונציה מס׳ 1 – באך', 'אינוונציה מס׳ 4 – באך', 'אינוונציה מס׳ 8 – באך', 'אינוונציה מס׳ 13 – באך', 'אינוונציה מס׳ 2 – באך', 'פרלוד במי מינור – שופן', 'סונטת אור הירח – בטהובן'].includes(s.t)));
@@ -359,7 +370,7 @@ function transpose(s,k){const spec=(s.keys||[]).find(x=>keyBase(x)===k);if(!spec
   signs(t);return t}
 const accSign=a=>a<0?'♭':a>0?'♯':'♮';
 let song=null,songPos=0;
-const roundLen=()=>song?song.notes.length:TOTAL;
+const roundLen=()=>song?song.notes.length:!TIMED?TOTAL:tLeft>0?Infinity:done;
 const SPD={slow:.7,mid:1,fast:1.4},spd=()=>SPD[OPT.speed]||1;   // speed chosen in the gear menu, on top of the adaptive pace
 const wide=()=>1+Math.min(.35,Math.max(0,(W-700)/1200));   // on a wide screen the notes cover more ground, so they get more time
 const travel=()=>(song?7.5:9-3.5*F)*wide()/spd();                      // seconds to cross; faster as fluency grows
@@ -378,7 +389,7 @@ function readyForNew(){const ps=pool();if(L>=MAXL||sinceUnlock<10)return false;
 function toNext(){const ps=pool(),avg=ps.reduce((a,n)=>a+stat(n).m,0)/ps.length;return Math.max(0,Math.min(.95,Math.max((avg-.45)/(.85-.45),hot/8)))}
 // remember the child's level between rounds (this browser only)
 // profile: name and email typed by the player, plus round history; answers come from the learner stats
-let PROF={av:0,name:'',mail:'',since:Date.now(),rounds:0,best:0,streak:0,hist:[],day:'',days:0,dayRun:0,dayBest:0,perfect:0,got:[]};
+let PROF={av:0,name:'',mail:'',since:Date.now(),rounds:0,best:0,streak:0,hist:[],day:'',days:0,dayRun:0,dayBest:0,perfect:0,best30:0,got:[]};
 try{Object.assign(PROF,JSON.parse(localStorage.getItem('ma-hatav-prof')||'{}'))}catch(e){}
 // a day counts once something was answered; the run keeps going only on consecutive days
 function dayKey(d=new Date()){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
@@ -394,7 +405,7 @@ function achList(){const ps=pool(),nat=ps.filter(n=>!n.a).length,acc=ps.filter(n
    {id:'eight',ic:'🎵',t:'אוקטבה',v:ps.length,tiers:[8],d:()=>'פתחת 8 צלילים'},
    {id:'black',ic:'🎹',t:'קליד שחור',v:acc,tiers:[1],d:()=>'פתחת דיאז או במול ראשון'},
    {id:'two',ic:'🎼',t:'שתי אוקטבות',v:nat,tiers:[13],d:()=>'כל הלבנים בשתי אוקטבות'},
-   {id:'perfect',ic:'💯',t:'מושלם',v:PROF.perfect,tiers:[1],d:()=>'20 מתוך 20 בסבב אחד'},
+   {id:'perfect',ic:'💯',t:'מושלם',v:PROF.perfect,tiers:[1],d:()=>TIMED?'סבב שלם בלי טעות, לפחות 10 תווים':'20 מתוך 20 בסבב אחד'},
    {id:'all',ic:'🏆',t:'אלופת הצלילים',v:ps.length,tiers:[ITEMS.length],d:()=>'פתחת את כל הצלילים, גם השחורים'}]}
 // newly earned medals (one per tier) since the last check
 function achCheck(){const got=new Set(PROF.got),fresh=[];
@@ -451,7 +462,7 @@ function hud(){
   const ps=pool(),accs=ps.filter(n=>n.a),names=new Set(ps.filter(n=>!n.a).map(n=>mod(n.d,7))).size;
   $('lvl').innerHTML=`רמה ${L+1}<span class="lvlN"> · ${ps.length} תווים</span>`;
   if(song)$('lvl').textContent=`${song.t} · ${song.c}`;
-  $('score').textContent=`תו ${Math.min(done+1,roundLen())} / ${roundLen()}`;
+  if(TIMED&&!song){paintClock();$('score').textContent=`${score} ✓`}else $('score').textContent=`תו ${Math.min(done+1,roundLen())} / ${roundLen()}`;
   $('fill').style.width=(song?done/roundLen()*100:L>=MAXL?100:Math.min(100,(L+toNext())/MAXL*100))+'%';
   paintKeys();
 }
@@ -518,7 +529,7 @@ function answer(p,o,byMic){
   const quick=!c.arrivedAt||now-c.arrivedAt<c.wait*.35;sinceUnlock++;
   if(song){if(right){SV.run++;if(SV.run>=4){SV.run=0;if(SV.stars<5){SV.stars++;SV.starT=now;SV.starUp=1}}}else{SV.run=0;if(SV.stars>0){SV.stars--;SV.starT=now;SV.starUp=0}}}
   if(right){c.st='yes';score++;hot=quick?hot+1:0;learn(c,true,quick);if(!byMic)play(midi(c));okFlash();jumpTo(c.d);
-    if(!song&&done<roundLen()-3&&readyForNew()){hot=0;unlock()}
+    if(!song&&(TIMED?tLeft>5:done<roundLen()-3)&&readyForNew()){hot=0;unlock()}
     if(!song&&!pendingIntro&&!active.length&&done<roundLen())spawn()}
   else{c.st='no';hot=0;learn(c,false);if(!byMic)play(pm,.7);pressed?flashEl(pressed,'bad'):flash(p,'bad');setTimeout(okFlash,450);play(snd(midi(c)),.85,.55);setPose('sad',1.6);pauseUntil=Math.max(pauseUntil,now+1.2)}
   save();hud();
@@ -590,7 +601,7 @@ function endRound(){st='end';try{endRoundBody()}catch(e){showErr(e)}$('end').cla
 function showErr(e){try{const m=(e&&(e.message||e.reason&&e.reason.message||e.reason))||String(e);let b=$('errNote');
   if(!b){b=document.createElement('div');b.id='errNote';b.className='errNote';document.body.appendChild(b)}b.textContent='תקלה: '+m;b.hidden=false;setTimeout(()=>b.hidden=true,12000)}catch(_){}}
 addEventListener('error',e=>showErr(e.error||e.message));addEventListener('unhandledrejection',e=>showErr(e.reason));
-function endRoundBody(){pendingIntro=null;kbHold=false;if(!song&&readyForNew()){hot=0;unlock(true);roundNew.push(pool()[pool().length-1])}hud();save();PROF.rounds++;if(done>=20&&score>=done)PROF.perfect++;PROF.hist.unshift({t:Date.now(),ok:score,n:done,L:L+1});PROF.hist=PROF.hist.slice(0,8);saveProf();const fresh=achCheck();$('songEndBtns').hidden=true;const lv=L+1,up=L-startL;
+function endRoundBody(){pendingIntro=null;kbHold=false;if(!song&&readyForNew()){hot=0;unlock(true);roundNew.push(pool()[pool().length-1])}hud();save();PROF.rounds++;if(done>=(TIMED?10:20)&&score>=done)PROF.perfect++;const was=PROF.best30||0,rec=TIMED&&!song&&score>was;if(rec)PROF.best30=score;PROF.hist.unshift({t:Date.now(),ok:score,n:done,L:L+1});PROF.hist=PROF.hist.slice(0,8);saveProf();const fresh=achCheck();$('songEndBtns').hidden=true;const lv=L+1,up=L-startL;
 
   const nw=roundNew.filter((n,k,a)=>a.indexOf(n)===k),pct=done?score/done:0;
   const sc20=done?score*20/done:0;$('endImg').src=RESDIR+(sc20>=16?'res-win':sc20>=8?'res-good':'res-sad')+'.webp';
@@ -601,9 +612,10 @@ function endRoundBody(){pendingIntro=null;kbHold=false;if(!song&&readyForNew()){
     <div class="sum"><b>${pool().length}</b><span>🎵 צלילים</span></div></div>`+
     (nw.length?`<div class="sumNew"><span>${nw.length>1?'צלילים חדשים נפתחו':'צליל חדש נפתח'}:</span>${nw.map(n=>`<button class="noteChip" data-m="${midi(n)}" style="--c:${NOTE_COL[mod(n.d,7)]}">♪ ${longName(n)}</button>`).join('')}</div>`:'');
   $('endTxt').textContent=pct>=.95?'סבב מושלם כמעט! ממשיכים ככה.':pct>=.8?'יפה מאוד! עוד קצת והצליל הבא נפתח.':pct>=.6?'בכיוון הנכון. עוד סבב יחזק את הצלילים.':'הצלילים עוד מתחממים. עוד סבב ויהיה קל יותר.';
+  if(TIMED&&!song&&PROF.best30)$('endTxt').insertAdjacentHTML('beforeend',`<br><b class="minBest">${rec&&was?`שיא חדש: ${score} תווים נכונים בחצי דקה`:`השיא שלך: ${PROF.best30} תווים נכונים בחצי דקה`}</b>`);
   if(fresh.length)$('endTxt').insertAdjacentHTML('beforeend','<br><span class="achNew">'+fresh.map(a=>`${a.ic} הישג חדש: ${a.d(a.n)}`).join('<br>')+'</span>');
   fanfare();$('end').classList.remove('hide');setTimeout(()=>$('againBtn').focus(),300);hofAfterRound()}
-function start(){ac();firstWait=false;roundNew=[];$('readyHint').classList.remove('on');song=null;startL=L;score=0;done=0;hot=0;F=Math.min(F,.5);active=[];leaving=[];old=[];last=null;pauseUntil=now+.9;ch.jump=null;sel=-1;showSel();st='play';
+function start(){ac();firstWait=false;roundNew=[];$('readyHint').classList.remove('on');song=null;startL=L;score=0;done=0;tLeft=ROUND_SEC;tShown=-1;hot=0;F=Math.min(F,.5);active=[];leaving=[];old=[];last=null;pauseUntil=now+.9;ch.jump=null;sel=-1;showSel();st='play';
   $('start').classList.add('hide');$('end').classList.add('hide');hud()}
 
 // ---------- songs ----------
@@ -1008,7 +1020,7 @@ function update(dt){
   deco.forEach(d=>{d.x-=speed*.18*d.s*dt/W;if(d.x<-.05){d.x=1.05;d.y=.2+Math.random()*.5}});
   parts=parts.filter(p=>(p.life-=dt*1.4)>0);parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=gap*14*dt});
   old.forEach(n=>n.x-=n.v*dt);old=old.filter(n=>n.x>-gap*4);
-  if(st!=='play')return;
+  if(st!=='play')return;tickClock(dt);
   if(pendingIntro&&!intro&&!active.length&&!leaving.length&&(song||done<roundLen())){startIntro(pendingIntro);pendingIntro=null}
   if(pendingIntro||intro){}
   else if(song)songStep()
@@ -1107,7 +1119,7 @@ function draw(){
 }
 let lastT=performance.now();
 let paused=false,endWait=0;
-function frame(t){const dt=Math.min(.05,(t-lastT)/1000);lastT=t;if(!paused&&!menuOpen()){now+=dt;update(dt)}draw();
+function frame(t){const dt=Math.min(.05,(t-lastT)/1000);lastT=t;if(!paused&&!menuOpen()){now+=dt;update(dt)}draw();showClock();
   const pb=$('pauseBtn'),can=st==='play'&&!firstWait&&!intro,dis=String(!can);   // the button never disappears: pause while playing, play while paused, faded when it can't be used
   if(pb.getAttribute('aria-disabled')!==dis)pb.setAttribute('aria-disabled',dis);if(pb.classList.contains('paused')!==paused){pb.classList.toggle('paused',paused);pb.setAttribute('aria-label',paused?'להמשיך':'הפסקה')}requestAnimationFrame(frame)}
 function pauseGame(){if(st!=='play'||paused)return;paused=true;stopSong();hearing=false;setHear(false);$('pauseImg').src=SPR.thinking;$('pause').classList.remove('hide');setTimeout(()=>$('resumeBtn').focus(),200)}
@@ -1120,7 +1132,8 @@ if(on('mic'))document.body.classList.add('hasMic');   // one more toolbar button
 $('micBtn').addEventListener('click',e=>{e.stopPropagation();MIC.live?micOff():micOn()});   // leaving the tab pauses the game
 ch.fy=feetY(6);
 function resumeText(){const ps=pool();const home=EMBED||L>0||PROF.rounds>0;$('followBtn').hidden=!(EMBED&&on('follow'));if(EMBED&&on('follow')&&new URLSearchParams(location.search).has('follow')){$('followBtn').className='go followBtn';$('goBtn').className='ghost followBtn';$('followBtn').after($('goBtn'))}$('start').classList.toggle('home',home);
-  $('homeLvl').textContent=EMBED?SONGS[LINKED].t:`רמה ${L+1}`;$('homeSub').textContent=EMBED?SONGS[LINKED].c:`${ps.length} צלילים פתוחים · סבב של 20 תווים`;$('goBtn').textContent=EMBED?`▶ לנגן את ${SONGS[LINKED].t}`:home?'▶ מתחילים':'הבנתי';$('resume').textContent=L>0?`ממשיכים מרמה ${L+1}`:'מתחילים ב־3 צלילים';$('resetBtn').style.display=L>0?'':'none'}
+  $('homeLvl').textContent=EMBED?SONGS[LINKED].t:`רמה ${L+1}`;$('homeSub').textContent=EMBED?SONGS[LINKED].c:`${ps.length} צלילים פתוחים · ${TIMED?'סבב של חצי דקה':'סבב של 20 תווים'}`;$('goBtn').textContent=EMBED?`▶ לנגן את ${SONGS[LINKED].t}`:home?'▶ מתחילים':'הבנתי';$('resume').textContent=L>0?`ממשיכים מרמה ${L+1}`:'מתחילים ב־3 צלילים';$('resetBtn').style.display=L>0?'':'none'}
+if(TIMED){$('roundTxt').textContent='סבב של חצי דקה';document.body.classList.add('timed')}
 restore();resumeText();paintInsts();
 function applyOpt(){document.querySelectorAll('[data-tr]').forEach(b=>{const on=+b.dataset.tr===(OPT.tr||0);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('[data-spd]').forEach(b=>{const on=b.dataset.spd===OPT.speed;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('optChar').checked=OPT.char;$('optColor').checked=OPT.color;$('kbWrap').classList.toggle('colored',OPT.color);
   keyEls.forEach(el=>{const p=+el.dataset.pc,k=WHITE_PC.indexOf(p);if(k>=0)el.style.setProperty('--nc',NOTE_COL[k])})}
