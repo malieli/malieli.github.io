@@ -62,4 +62,58 @@ body.fs{overflow:hidden}body.fs #stage{position:fixed;inset:0;z-index:30;backgro
 @media (max-width:600px){.vend{margin-inline-start:0;flex:0 0 100%;justify-content:center}}
 @media (max-width:600px),(max-height:500px){body.fs .tools{gap:4px}body.fs .player{padding:4px 6px;gap:6px;border-radius:14px}body.fs #listen{font-size:15px;gap:8px}body.fs #listen svg{width:36px;height:36px;padding:10px}body.fs .player .ib{min-width:34px;height:34px}body.fs .cfg>:not(.vend){display:none}body.fs .cfg{margin-top:2px}body.fs .zm button{width:30px;height:30px}body.fs .fsb{height:34px}.fshint{top:auto;bottom:90px}}
 @media (max-width:380px){.ktabs button{padding:8px 7px;font-size:13px}.kgame{padding:7px 10px}}
+/* Song pages: one toolbar on top of the sheet (Mali 23.12, switch site.toolbar). Read by dev/song_pages.py into song.css.
+   .tsel = instrument / version + key · .tbar = .trow.tp (play … size, full screen) + .trow.tv (what is shown | print, PDF, game).
+   Computer: one row, all of it sticks under the site header. Phone: two rows; .tp sits right on the notes and only it sticks. */
+.tsel{display:flex;flex-wrap:wrap;gap:8px 12px;margin:16px 0 10px}.tsel:empty{display:none}
+.tsel .vwrap{display:contents}
+.tsel .vtabs,.tsel .ktabs{display:inline-flex;gap:2px;background:#1f234012;border-radius:12px;padding:3px;margin:0;max-width:100%}
+.tsel button,.tsel .ktabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;border:0;border-radius:9px;background:none;padding:4px 13px;font:500 14px Rubik,system-ui,sans-serif;color:#1f2340c4;cursor:pointer;white-space:nowrap}
+.tsel button:hover{color:#1f2340}.tsel button.on,.tsel .ktabs button.on{background:#fff;color:#1f2340;font-weight:600;box-shadow:0 1px 3px #1f234029}
+.tsel button:focus-visible{outline:2px solid #2fa6d8;outline-offset:1px}
+.tsel .vtabs button svg{width:18px;height:18px;margin:0;vertical-align:0;flex:none;color:inherit}.tsel .ktabs .rec{margin:0;vertical-align:0}
+.tbar{position:sticky;top:calc(var(--bh,61px) - 1px);z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;background:#fff;border-radius:16px 16px 0 0;border-bottom:1px solid #1f23401a;padding:6px 10px}
+.tbar+.trsel{margin:0;padding:8px 12px;background:#fff;border-radius:0;border-bottom:1px solid #1f23401a}
+#stage .tbar~.sheet{border-radius:0 0 16px 16px;margin-top:0}
+.trow{display:flex;align-items:center;gap:2px;flex:1 1 auto}.tgap{flex:1 1 0;min-width:8px}
+.trow.tv{border-inline-start:1px solid #1f23401a;padding-inline-start:12px}
+.tc{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:48px;height:48px;padding:0 5px;border:0;border-radius:10px;background:none;color:#1f2340;font:500 11.5px/1 Rubik,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.tc>svg,.tc>b{height:22px;flex:none}.tc>svg{width:22px}.tc>b{font:600 15px/22px Rubik,system-ui,sans-serif}
+.tc input{position:absolute;opacity:0;pointer-events:none}
+.tc:hover{background:#1f23400d}.tc:has(input:checked),.tc.on,.tc[aria-pressed=true]{background:#2fa6d824;color:#125e8c}
+.tc:has(input:focus-visible),.tc:focus-visible,#listen.tplay:focus-visible{outline:2px solid #2fa6d8;outline-offset:1px}
+.tc[aria-disabled=true]{opacity:.4;cursor:default;background:none}
+.tc .cd{fill:#1f234059}.tc:has(input:checked) .cd1{fill:#e5483f}.tc:has(input:checked) .cd2{fill:#e0a800}.tc:has(input:checked) .cd3{fill:#2fa6d8}
+.tc.tgame>svg{background:#ffc928;border-radius:50%;padding:4px;width:24px;height:24px;margin:-1px 0;color:#1f2340}
+#listen.tplay{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:112px;height:46px;margin-inline-end:4px;padding:0;border-radius:999px;background:#ffc928;font:600 16px Rubik,system-ui,sans-serif}
+#listen.tplay svg,#listen.tplay:hover svg,#listen.tplay.on svg{width:24px;height:24px;padding:0;background:none;color:inherit;border-radius:0;outline:0}
+body.fs #listen.tplay{font-size:16px}body.fs #listen.tplay svg{width:24px;height:24px;padding:0}
+#listen.tplay:hover{background:#ffbf00}
+.tz{display:grid;grid-template-columns:36px 36px;grid-template-rows:25px 23px;justify-items:center;border-radius:10px}
+.tz button{border:0;background:none;color:#1f2340;border-radius:8px;cursor:pointer;padding:8px 0 0;font:600 21px/17px Rubik,system-ui,sans-serif;width:100%;height:100%}
+.tz button:hover:not(:disabled){background:#1f23400d}.tz button:disabled{opacity:.35;cursor:default}.tz button:focus-visible{outline:2px solid #2fa6d8}
+.tz .zr{grid-row:2;grid-column:1/-1;padding:0;font:500 11.5px/1 Rubik,system-ui,sans-serif}.tz .zr:disabled{opacity:1}.tz .zr:not(:disabled){color:#125e8c;font-weight:600}
+/* which switches a page has: piano sheets have no colours / names / tabs; chords and performance marks only where the music has them */
+.pno .tc.von,.tc.pch,.tc.pmk{display:none}.tc.pch.on{display:inline-flex!important}.tc.pch.on:not(:has(input:checked)){background:none;color:#1f2340}
+.pno .tc.pmk,.hasmk .tc.pmk,.h2.hmk .tc.pmk{display:inline-flex!important}.h2:not(.hmk) .tc.pmk{display:none!important}
+body.fs #stage:has(.tbar){padding-top:0}body.fs .tbar{top:0;border-radius:0}body.fs .tsel{margin:0;padding:8px 0 2px}body.fs:has(.tbar) .fsx{display:none}
+@media screen and (min-width:821px) and (max-width:1439px){   /* laptops: still one row — the play button without its word, narrower buttons */
+ .tbar{flex-wrap:nowrap;gap:6px}.trow.tv{padding-inline-start:6px}.tc{min-width:44px;padding:0 2px}.tz{grid-template-columns:32px 32px}
+ #listen.tplay{width:46px}#listen.tplay span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+@media screen and (max-width:820px){
+ #stage{display:flex;flex-direction:column}#stage>*{min-width:0}
+ .tsel{margin:12px 0 8px;gap:6px}.tsel .vtabs,.tsel .ktabs{flex-wrap:wrap}.tsel button,.tsel .ktabs button{padding:4px 10px;font-size:13.5px;gap:4px;flex:0 1 auto}.tsel .vtabs button svg{width:17px;height:17px}
+ .tbar{display:contents}
+ .trow{background:#fff;padding:5px 6px;gap:2px;flex:none}.trow.tv{order:1;border:0;padding-inline:6px;border-radius:16px 16px 0 0}
+ .trow.tp{order:2;position:sticky;top:calc(var(--bh,51px) - 1px);z-index:4;border-block:1px solid #1f23401a}
+ #stage>.trsel{order:3}#stage>.trsel~*{order:4}
+ .tc{min-width:0;flex:0 1 45px;padding:0 1px;font-size:11px}.tgap{min-width:2px}
+ #listen.tplay{width:46px;margin-inline-end:2px}#listen.tplay span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .tz{grid-template-columns:32px 32px}
+ body.fs .tsel,body.fs .trow.tv{display:none}body.fs .trow.tp{top:0;border-top:0}
+}
+@media screen and (max-width:374px){.tc{font-size:10px}.tsel button,.tsel .ktabs button{padding:4px 7px;font-size:12.5px}}
+@media (max-height:500px){.bar{position:static}.tbar,.trow.tp{top:0}}
+@media print{.tsel,.tbar,.trow{display:none!important}}
 a.kprint{text-decoration:none}.pbrand{display:none}@media print{.pbrand{display:flex;align-items:center;gap:8px;font-size:13px;border-bottom:1px solid #1f234026;padding-bottom:6px;margin:0 0 6px}.pbrand img{height:28px;width:auto}.pbrand .pu{margin-inline-start:auto;direction:ltr}.lyrics{break-inside:avoid}.wide{display:block}.narrow{display:none}.tools,.bar,footer,.noprint{display:none}body{background:#fff}main{padding:0}.sheet{box-shadow:none;padding:0}.sys{break-inside:avoid}}
