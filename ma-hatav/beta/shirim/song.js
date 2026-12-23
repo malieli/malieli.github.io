@@ -261,6 +261,8 @@ H2B.forEach(b=>b.addEventListener('click',()=>setHands(HK(b))));
 PRESSED();
 {const u=new URLSearchParams(location.search),k=u.get('key'),uv=u.get('v'),f=PAGE.sh&&(uv==='full'||uv==='mid'&&PAGE.sm);if(k||f)setKey(vid(k,!PAGE.sh?'':uv==='full'?'':uv==='mid'&&PAGE.sm?'m':'s'))}
 VP();   // the visitor's colours / names choice (general settings)
+// the words button (Mali 23.12): a copy of the words section opens between the toolbar and the notes
+{const B=document.getElementById('wordsBtn'),W=document.getElementById('words'),L=document.getElementById('lyrics');if(B&&W&&L)B.addEventListener('click',()=>{if(!W.firstChild)L.querySelectorAll('p').forEach(p=>W.appendChild(p.cloneNode(true)));W.hidden=!W.hidden;B.setAttribute('aria-expanded',!W.hidden)})}
 function CHD(){let v=null;try{v=localStorage.getItem('rediez-ch')}catch(e){}document.documentElement.classList.toggle('chon',v==='1');const C=document.getElementById('pchords');if(C)C.checked=v==='1'}CHD();   // chord names above the notes: only when 'אקורדים' is on in the general settings (Mali 16.12, off by default)
 {const c=document.getElementById('tabs');if(c&&!c.checked&&new URLSearchParams(location.search).get('tabs')==='1'&&c.offsetParent){c.checked=true;c.dispatchEvent(new Event('change'))}}   // ?tabs=1 opens the page with the guitar tab on (from the guitar page, Mali 13.12)
 document.getElementById('closeGame').addEventListener('click',closeGame);
