@@ -333,6 +333,9 @@ function barMap(s){if(s._bm)return s._bm;const ch={};(s.mc||'').split(',').filte
   return s._bm={at,ts}}
 const onBar=(s,pos)=>{if(s.mc)return pos>1e-6&&barMap(s).at.some(b=>Math.abs(b-pos)<1e-6);const r=(pos-s.pk)/s.bar;return pos>1e-6&&pos>=s.pk-1e-6&&Math.abs(r-Math.round(r))<1e-6};
 SONGS.forEach(s=>{let pos=0,carry=false;s.notes.forEach((n,i)=>{n.bar=carry||onBar(s,pos);if(s.mc&&n.bar)n.ts=barMap(s).ts[pos.toFixed(3)]||null;n.rnext=carry=!!n.r&&onBar(s,pos+n.b);pos+=n.b+n.r});s.notes[s.notes.length-1].fin=true});
+// words above the notes (Mali 23.12): songs.js ly:'syllable syllable- …' = one token per note, '-' at its end = the word goes on, '_' = the syllable before is held, '.' = no word;
+// '/' starts another row (the words of the second time through), counted from the first note again. n.ly = [row1, row2 …]
+SONGS.forEach(s=>{if(!s.ly)return;s.ly.split('/').forEach((r,ri)=>r.trim().split(/\s+/).forEach((t,i)=>{const n=s.notes[i];if(!n)return console.warn('ly: more syllables than notes',s.id);(n.ly=n.ly||[])[ri]=t}))});
 // chords (Mali 16.12, first try on one song): songs.js ch:'| C | G7 | … | C G7@2 | C' = one group per bar (the pickup bar counts, '' = none),
 // a chord sits on the note that starts at its beat (@2 = two beats into the bar). n.ch = {l: letter step 0-6 (C=0), a: ♯/♭, q: the rest of the name ('7', 'm' …)}
 SONGS.forEach(s=>{if(!s.ch)return;const bs=[];let pos=0,bp=0,prev=null;s.notes.forEach(n=>{if(n.bar||!bs.length){bs.push([]);bp=pos-(prev&&prev.rnext?prev.r:0)}bs[bs.length-1].push({n,at:pos-bp});pos+=n.b+n.r;prev=n});   // a bar that opens with a rest (the rest belongs to the note before it) starts at that rest
@@ -791,7 +794,7 @@ function sheetSVG(s,per=4,W=520,tab=false,nn=false,chd=false){   // chd = draw t
   const gl=(k,x,y,c=INK,cl='')=>o+=`<path${cl?` class="${cl}"`:''} d="${MG[k].p}" fill="${c}" transform="translate(${f(x)} ${f(y)}) scale(${K} ${-K})"/>`;
   const gw=k=>MG[k].w*K,ks=s.ks||0,ksw=Math.abs(ks)*10;
   const parts=[];let barNo=s.pk?0:1,carry=null,slOpen=false,tiOpen=false;   // slOpen = a slur that goes on into the next line   // a pickup bar isn't counted; carry = a rest that opens the next bar
-  sys.forEach((bs,si)=>{o='';
+  let lyX=0,lyS=0;sys.forEach((bs,si)=>{o='';
     const y0=top,yb=y0+4*S,yD=d=>yb-(d-2)*S/2;       // yb = bottom line (מי)
     const x0=L0,x1=W-L0;
     gl('gClef',x0+5,yD(4));
@@ -838,6 +841,11 @@ function sheetSVG(s,per=4,W=520,tab=false,nn=false,chd=false){   // chd = draw t
     // chord names above the staff (Mali 16.12): one height for the whole line, clear of high notes and of 1st/2nd ending brackets
     if(chd&&placed.some(p=>p.n.ch)){const hi=placed.reduce((m,p)=>Math.min(m,p.y-((p.n.grp?p.n.up:p.n.d<6)?34:8)),y0),yc=Math.max(19,Math.min(y0-(vx.length?24:12),hi-6));   // 19: the line's svg starts at y=6, so a name over A5 isn't cut off
       placed.filter(p=>p.n.ch).forEach(p=>{o+=`<text class="chd" x="${f((p.cx||p.x)-4)}" y="${f(yc)}" font-size="14" font-weight="700" direction="ltr" fill="${INK}" font-family="Rubik,system-ui,sans-serif">${chName(p.n.ch)}</text>`})}
+    // the words: right above the notes, clear of high notes and ending brackets; with 'אקורדים' on too the chord names move up over them (CSS, --lys). Hidden unless the page turns them on
+    lyX=0;lyS=0;{const R=placed.reduce((m,p)=>Math.max(m,(p.n.ly||[]).length),0);if(R){const LH=19,hi=placed.reduce((m,p)=>Math.min(m,p.y-((p.n.grp?p.n.up:p.n.d<6)?34:8)),y0),yw=Math.min(y0-(vx.length?24:12),hi-7),yc=Math.max(19,Math.min(y0-(vx.length?24:12),hi-6));
+      lyS=yc-(yw-R*LH);lyX=Math.max(0,6-(yw-R*LH-13));
+      for(let q=0;q<R;q++){const L=placed.filter(p=>p.n.ly&&p.n.ly[q]&&!/^[_.]$/.test(p.n.ly[q])),y=f(yw-(R-1-q)*LH),T=(x,t)=>o+=`<text class="ly" display="none" x="${f(x)}" y="${y}" font-size="15" font-weight="500" text-anchor="middle" fill="${INK}" font-family="Rubik,system-ui,sans-serif">${t}</text>`;
+        L.forEach((p,i)=>{const t=p.n.ly[q],h=t.endsWith('-');T(p.x,t.replace(/-$/,''));if(h){const nx=L[i+1];T(nx?(p.x+nx.x)/2:p.x+20,'-')}})}}}
     // breath marks: a comma above the staff, just before the next note
     placed.filter(p=>p.n.br).forEach(p=>{o+=`<text class="br" x="${f(p.xe-7)}" y="${f(y0-7)}" font-size="26" font-weight="700" text-anchor="middle" fill="${INK}" font-family="Georgia,'Times New Roman',serif">,</text>`});
     // fermata: an arc with a dot above the note
@@ -885,8 +893,8 @@ function sheetSVG(s,per=4,W=520,tab=false,nn=false,chd=false){   // chd = draw t
       if(g2.length===1&&g2[0].base<1)gl((g2[0].base===.5?'flag8':'flag16')+(up?'Up':'Down'),sx[0]-.6,by);
       if(g2.length>1)bm(sx[0],sx[sx.length-1],0);for(let i=0;i<g2.length-1;i++)if(g2[i].base<.5&&g2[i+1].base<.5)bm(sx[i],sx[i+1],7.5);
       if(g2.length>1)g2.forEach((p,i)=>{if(p.base<.5&&!(g2[i-1]&&g2[i-1].base<.5)&&!(g2[i+1]&&g2[i+1].base<.5)){const st=7;bm(sx[i],i?sx[i]-st:sx[i]+st,7.5)}})});   // a lone sixteenth in a beamed group (dotted eighth + sixteenth): a short second beam
-    parts.push(o)});
-  return parts.map(p=>`<div class="sys"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 6 ${W} ${sysH}" width="100%" style="display:block;direction:ltr;font-family:Rubik,system-ui,sans-serif;color:${INK}">${p}</svg></div>`).join('')}
+    parts.push([o,lyX,lyS])});
+  return parts.map(([p,X,Y])=>`<div class="sys"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${f(6-X)} ${W} ${f(sysH+X)}" width="100%"${Y?' class="lyb"':''} style="${Y?`--lyb:${(X/W*100).toFixed(3)}%;--lys:${f(-Y)}px;`:''}display:block;direction:ltr;font-family:Rubik,system-ui,sans-serif;color:${INK}">${p}</svg></div>`).join('')}
 function printSong(s){
   const w=window.open('','_blank');if(!w)return;
   const base=/^(localhost|127\.)/.test(location.hostname)?new URL('../',location.href).href:document.querySelector('link[rel=canonical]').href,site='malieli.github.io/ma-hatav';

@@ -44,7 +44,7 @@ h2{font-size:21px;margin:28px 0 8px}
 .panel{background:#fff;border-radius:14px;box-shadow:0 1px 3px #1f234014,inset 0 0 0 1px #1f23401f;padding:4px 10px}
 .prow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:5px 0}.prow+.prow{border-top:1px solid #1f234014}.prow .chip{padding-inline:4px}
 .lbl{font-size:14px;color:#1f2340b3}
-.kv[hidden]{display:none}.chd{display:none}.chon .chd{display:inline}.chon .chx{display:none}html:not(.chon) svg.chb{margin-top:calc(-1*var(--chb))}
+.kv[hidden]{display:none}.chd{display:none}.chon .chd{display:inline}.chon .chx{display:none}html:not(.chon) svg.chb{margin-top:calc(-1*var(--chb))}.lyon .ly{display:inline}html:not(.lyon) svg.lyb{margin-top:calc(-1*var(--lyb))}.lyon svg.lyb .chd{transform:translateY(var(--lys))}
 .pno [data-feature=tabs],.pno:not(.h2) [data-feature=metro],.pno .cfg .chip:not(.pmk),.pmk{display:none!important}.pch{display:none!important}.pno .cfg .chip.pch.on{display:inline-flex!important}.pno .cfg .pmk{display:inline-flex!important}.sheet.nomarks .mk{display:none}.hasmk .cfg .pmk{display:inline-flex!important}.prt{display:none}@media print{.pno .kv>div{display:none!important}.pno .kv>.prt{display:block!important}}.pno .sheet.nonames .sys{margin-bottom:0!important}   /* piano pieces (two staves), Mali 10.12 */
 .h2 .ktabs,.h2 .cfg .pmk{display:none!important}.h2 .cfg .htabs{display:flex!important}.h2.hmk .cfg .pmk{display:inline-flex!important}
 .keysel{gap:8px;cursor:default}.seg{display:inline-flex;background:#1f234014;border-radius:999px;padding:2px}
