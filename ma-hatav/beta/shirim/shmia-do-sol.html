@@ -135,7 +135,7 @@ function blip(ok){ac();const t=AC.currentTime+.01,g=AC.createGain();g.connect(AC
   if(ok){[1046.5,1568].forEach((f,i)=>{const o=AC.createOscillator(),e=AC.createGain();o.type='sine';o.frequency.value=f;e.gain.setValueAtTime(.0001,t+i*.09);e.gain.linearRampToValueAtTime(.07,t+i*.09+.015);e.gain.setTargetAtTime(0,t+i*.09+.05,.12);o.connect(e);e.connect(g);o.start(t+i*.09);o.stop(t+i*.09+.8)})}
   else{const o=AC.createOscillator(),e=AC.createGain();o.type='sine';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(150,t+.18);e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(.09,t+.02);e.gain.setTargetAtTime(0,t+.08,.06);o.connect(e);e.connect(g);o.start(t);o.stop(t+.5)}}
 
-const T={"start":"להתחיל","again":"לשמוע שוב","diff":"ההבדל","next":"הבא","listen":"מקשיבים…","loading":"הצלילים נטענים…","paused":"עצרנו לרגע","resume":"להמשיך","right":"נכון, {note}","wrong":"התשובה: {note}","picked":"בחרתם","question":"שאלה {n} מתוך {of}, תשובות נכונות: {ok}","score":"{n} מתוך {of}","endGreat":"האוזן שלכם כבר מכירה את זה היטב.","endGood":"עברתם את הפרק.","endMore":"עוד סבב אחד או שניים, וזה יתחיל להישמע מוכר.","mixed":"התבלבלתם הכי הרבה בין {a} ל{b}.","round":"עוד סבב","nextChapter":"לפרק הבא","toBoard":"לכל הפרקים","best":"הכי טוב: {n} מתוך {of}","doneBest":"הושלם · {n} מתוך {of}","new":"עוד לא התחלתם","idleNote":"הקישו על הצלילים כדי להכיר אותם","idleInt":"הקישו על המרווחים כדי להכיר אותם","idleMode":"הקישו כדי לשמוע דוגמה","askNote":"איזה צליל שמעתם?","askInt":"איזה מרווח שמעתם?","askMode":"איזה סולם שמעתם?","askFirst":"מה היה המרווח הראשון?","askSecond":"ומה היה השני?","secNote":"הסולם","secInt":"המרווחים","secMode":"הדוגמאות","pair":"{a} ואז {b}"},C={"nq": 10, "pass": 8, "last": 19, "slug": "do-sol", "kind": "deg", "root": 60, "semi": [0, 2, 4, 5, 7], "triad": [0, 4, 7]},HERE=3;
+const T={"start":"להתחיל","again":"לשמוע שוב","diff":"ההבדל","next":"הבא","listen":"מקשיבים…","loading":"הצלילים נטענים…","paused":"עצרנו לרגע","resume":"להמשיך","right":"נכון, {note}","wrong":"התשובה: {note}","picked":"בחרתם","question":"שאלה {n} מתוך {of}, תשובות נכונות: {ok}","score":"{n} מתוך {of}","endGreat":"האוזן שלכם כבר מכירה את זה היטב.","endGood":"עברתם את הפרק.","endMore":"עוד סבב אחד או שניים, וזה יתחיל להישמע מוכר.","mixed":"התבלבלתם הכי הרבה בין {a} ל{b}.","round":"עוד סבב","nextChapter":"לפרק הבא","toBoard":"לכל הפרקים","best":"הכי טוב: {n} מתוך {of}","doneBest":"הושלם · {n} מתוך {of}","new":"עוד לא התחלתם","idleNote":"הקישו על הצלילים כדי להכיר אותם","idleInt":"הקישו על המרווחים כדי להכיר אותם","idleMode":"הקישו כדי לשמוע דוגמה","askNote":"איזה צליל שמעתם?","askInt":"איזה מרווח שמעתם?","askMode":"איזה סולם שמעתם?","askFirst":"מה היה המרווח הראשון?","askSecond":"ומה היה השני?","secNote":"הסולם","secInt":"המרווחים","secMode":"הדוגמאות","pair":"{a} ואז {b}"},C={"nq": 10, "pass": 8, "last": 21, "slug": "do-sol", "move": 0, "kind": "deg", "root": 60, "semi": [0, 2, 4, 5, 7], "triad": [0, 4, 7]},HERE=3;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 const KEY='rediez-shmia';   // {chapter's slug:{b:best score,r:rounds,m:{answer:mistakes}}}, this device only
@@ -178,16 +178,19 @@ function deal(){const N=B.map((_,i)=>i),m=(load()[C.slug]||{}).m||{},q=[],left=N
     while(i<w.length-1&&(r-=w[i])>0)i++;q.push(ok[i]);left[ok[i]]-=1}return q}
 
 // ---------- what each kind of chapter plays. Every list goes to seq() ----------
-const deg=(i,d,lit=true)=>[C.root+C.semi[i],d,lit?i:null];
+// a scale can start anywhere: the names stay, home moves (C.move 1: every round, 2: every question)
+let home=C.root;const moved=from=>{let r;do r=55+rnd(14);while(r===from||r===C.root);return r};
+if(C.move)home=moved();
+const deg=(i,d,lit=true)=>[home+C.semi[i],d,lit?i:null];
 const rest=d=>[null,d];
 const line=(r,a)=>a.reduce((o,i)=>[...o,o.at(-1)+(C.down?-1:1)*C.sizes[i]],[r]);   // the notes of one interval, or of two in a row
 const tune=(r,a,lit)=>line(r,a).map((m,k)=>[m,k===a.length?1.1:.62,lit?a[Math.max(0,k-1)]:null]);
 const SC=[[0,2,4,5,7,9,11,12],[0,2,3,5,7,8,10,12]],TR=[[0,4,7],[0,3,7]];   // major, natural minor
 const KINDS={
  deg:{   // a note of the scale. After it: the way home to the nearest first note, so its place in the scale is heard
-  make:a=>({a:[a],r:0}),
+  make:a=>({a:[a],r:C.move===2?home=moved(home):home}),
   full:()=>{const u=B.map((_,i)=>i),o=C.semi.at(-1)===12?u:[...u,...u.slice(0,-1).reverse()];return o.map((i,k)=>deg(i,k===o.length-1?.7:.42))},
-  before:()=>[...C.triad,0].map((s,k)=>[C.root+s,k===3?.55:.3,C.semi.indexOf(s)]),
+  before:()=>[...C.triad,0].map((s,k)=>[home+s,k===3?.55:.3,C.semi.indexOf(s)]),
   ask:q=>[deg(q.a[0],1.5,false)],
   right:q=>walk(q.a[0]),
   diff:(g,q)=>[deg(g[0],.8),rest(.15),deg(q.a[0],.9),...walk(q.a[0]).slice(1)],
@@ -217,8 +220,10 @@ async function ask(ref){REF=ref;const id=fresh();clear();got=[];phase('listen',T
   if(id===run)sound(id)}
 const asking=()=>C.two?(got.length?T.askSecond:T.askFirst):W[1];
 async function sound(id){await sounds();if(id!==run)return;phase('ask',asking());seq(KIND.ask(cur),id)}
-function start(){const a=deal(),b=deal();Q=a.map((x,i)=>KIND.make(x,b[i]));n=0;hits=[];mix={};cur=Q[0];$('#fin').hidden=true;$('#play').hidden=false;t0=Date.now();ask(KIND.full());$('#main').focus({preventScroll:true})}
-function next(ref=KIND.before()){n++;if(n>=C.nq)return finish();cur=Q[n];ask(ref)}
+let rounds=0;
+const put=q=>{cur=q;if(K==='deg')home=q.r};
+function start(){if(C.move&&rounds++)home=moved(home);const a=deal(),b=deal();Q=a.map((x,i)=>KIND.make(x,b[i]));n=0;hits=[];mix={};put(Q[0]);$('#fin').hidden=true;$('#play').hidden=false;t0=Date.now();ask(KIND.full());$('#main').focus({preventScroll:true})}
+function next(ref){n++;if(n>=C.nq)return finish();put(Q[n]);ask(ref||KIND.before())}
 const said=a=>a.length>1?fill(T.pair,{a:name(a[0]),b:name(a[1])}):name(a[0]);
 async function answer(i){got.push(i);
   if(got.length<cur.a.length){B[i].classList.add('sel');B[i].querySelector('.mk').textContent=got.length;$('#msg').textContent=asking();return}   // the first of two: nothing is judged yet
@@ -240,12 +245,12 @@ function finish(){fresh();ph='end';X.dataset.ph='end';const g=hits.filter(Boolea
 function tap(s){if(ph==='ask')answer(s);else if(ph==='idle'||ph==='wrong'){const id=fresh();seq(KIND.demo(s),id)}}   // before the start and after a mistake: free listening
 function main(){if(Date.now()-t0<500)return;   // a double tap on 'start' must not skip the scale
   if(ph==='idle')start();else if(ph==='wrong'||ph==='right')next();else if(ph==='listen')ask(REF);else if(ph==='ask')sound(fresh());else if(ph==='paused')ask(KIND.full())}
-function sec(){if(ph==='wrong')seq(KIND.diff(got,cur),fresh());else if(ph==='idle')seq(KIND.full(),fresh());else if(ph==='right')next(KIND.full());else if(ph!=='end')ask(KIND.full())}
+function sec(){if(ph==='wrong')seq(KIND.diff(got,cur),fresh());else if(ph==='idle')seq(KIND.full(),fresh());else if(ph==='right'){if(n+1<C.nq)put(Q[n+1]);next(KIND.full())}else if(ph!=='end')ask(KIND.full())}
 B.forEach(b=>b.addEventListener('click',()=>tap(+b.dataset.s)));$('#main').addEventListener('click',main);$('#sec').addEventListener('click',sec);$('#round').addEventListener('click',start);
 addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;
   if(e.key>='1'&&e.key<=String(B.length)&&ph!=='end'){tap(+e.key-1);e.preventDefault()}
   else if(e.key===' '&&!e.target.closest('button,a')&&ph!=='end'){main();e.preventDefault()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&(ph==='listen'||ph==='right')){const r=ph==='right';fresh();if(r){n++;if(n>=C.nq){finish();return}cur=Q[n]}phase('paused',T.paused);clear();prog()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(ph==='listen'||ph==='right')){const r=ph==='right';fresh();if(r){n++;if(n>=C.nq){finish();return}put(Q[n])}phase('paused',T.paused);clear();prog()}});
 phase('idle',W[0]);prog();
 })();
 
