@@ -4,7 +4,7 @@
 // into list.js). Session = the same supabase-js session as the hall of fame (storageKey 'ma-hatav-auth'): a player who already has
 // an anonymous hall-of-fame user keeps it — the e-mail is added to that user (email_change), so the hall-of-fame row stays theirs.
 // Another device: the code signs in to the existing user (type 'email'). Merge (both ways): the game's progress = the copy with more
-// notes answered; profile = the higher number per stat, medals + rounds joined; settings = the newest choice per key; my songs = joined.
+// notes answered; rhythm book (Mali 25.12) = the best score per exercise, the newest tempo per chapter; profile = the higher number per stat, medals + rounds joined; settings = the newest choice per key; my songs = joined.
 const ACCT=(()=>{
 const URL_='https://orxehylrjaegqfxiurzd.supabase.co',KEY_='sb_publishable_-zf5H0Z4Gzu2qb8bM8q5qw_B8cmSLuo';
 const BETA=/\/beta\//.test(location.pathname),GK='ma-hatav'+(BETA?'-beta':''),OK_=GK+(BETA?'-opt2':'-opt');   // the game's keys (beta and the main version keep separate progress)
@@ -18,8 +18,15 @@ function lib(){return new Promise((ok,no)=>{if(window.supabase)return ok();const
 async function client(){if(C)return C;await lib();C=C||window.supabase.createClient(URL_,KEY_,{auth:{persistSession:true,storageKey:'ma-hatav-auth'}});return C}
 const hasSession=()=>{const s=J('ma-hatav-auth',null);return !!(s&&s.user&&s.user.email)};   // signed in with an e-mail (not only the anonymous hall-of-fame user)
 // ---- what is saved: a snapshot of this device, and how two snapshots join
+// the rhythm book (dev/rhythm_book.js): p = {chapter:{exercise:best %}}, b = {chapter:{v:tempo,t:when}}; book2 / bpm2 = the numbering before 25.12
+const RP='rediez-ketzev-book3',RB='rediez-ketzev-bpm3',RT='rediez-ketzev-bpm-t',mv=o=>{const n={};for(const c in o||{})n[+c<4?c:+c<6?+c+1:+c+2]=o[c];return n};
+function rbook(){const p=J(RP,null)||mv(J('rediez-ketzev-book2',{})),v=J(RB,null)||mv(J('rediez-ketzev-bpm2',{})),t=J(RT,{}),b={};for(const c in v)b[c]={v:v[c],t:t[c]||0};return{p,b}}
+function mergeRb(a,b){a=a||{};b=b||{};const p={},o={...(b.b||{})};[b.p,a.p].forEach(q=>{for(const c in q||{}){p[c]=p[c]||{};for(const e in q[c])p[c][e]=Math.max(+p[c][e]||0,+q[c][e]||0)}});
+  for(const c in a.b||{})if(!o[c]||(a.b[c].t||0)>(o[c].t||0))o[c]=a.b[c];return{p,b:o}}
+function applyRb(r){if(!r)return;const v={},t={};for(const c in r.b||{}){v[c]=r.b[c].v;t[c]=r.b[c].t||0}
+  if(Object.keys(r.p||{}).length)ls.set(RP,JSON.stringify(r.p));if(Object.keys(v).length){ls.set(RB,JSON.stringify(v));ls.set(RT,JSON.stringify(t))}}
 function snap(){const st=J('rediez-set-t',{}),set={};SET.forEach(k=>{const v=ls.get(k);if(v!==null&&!(k==='rediez-metro'&&!/^[01]$/.test(v)))set[k]={v,t:st[k]||0}});
-  return{v:1,game:J(GK,null),prof:J(GK+'-prof',null),opt:J(OK_,null),inst:ls.get(GK+'-inst'),set,mine:J('rediez-mine',{})}}   // the notation writer's pieces have their own table since 17.12 (public.pieces, dev/kotev_page.js)
+  return{v:1,game:J(GK,null),prof:J(GK+'-prof',null),opt:J(OK_,null),inst:ls.get(GK+'-inst'),set,mine:J('rediez-mine',{}),rhythm:rbook()}}   // the notation writer's pieces have their own table since 17.12 (public.pieces, dev/kotev_page.js)
 function mergeProf(a,b){if(!a)return b;if(!b)return a;const o={...a};
   ['rounds','best','streak','days','dayBest','perfect','best30'].forEach(k=>o[k]=Math.max(+a[k]||0,+b[k]||0));
   o.since=Math.min(+a.since||Date.now(),+b.since||Date.now());o.got=[...new Set([...(a.got||[]),...(b.got||[])])];
@@ -30,18 +37,20 @@ function merge(a,b){if(!b||b.v!==1)return a;const o={v:1};
   o.prof=mergeProf(a.prof,b.prof);const fromB=o.game===b.game&&b.game!==a.game;o.opt=fromB?b.opt||a.opt:a.opt||b.opt;o.inst=a.inst||b.inst;
   o.set={...(b.set||{})};Object.entries(a.set||{}).forEach(([k,x])=>{if(!o.set[k]||(x.t||0)>=(o.set[k].t||0))o.set[k]=x});
   o.mine={...(b.mine||{})};Object.entries(a.mine||{}).forEach(([id,x])=>{const y=o.mine[id];o.mine[id]=!y?x:{t:Math.max(x.t||0,y.t||0),at:Math.max(x.at||0,y.at||0),...((x.l||y.l)?{l:1}:{}),...((x.p||y.p)?{p:1}:{})}});
-  return o}
+  o.rhythm=mergeRb(a.rhythm,b.rhythm);return o}
 function apply(o){const w=(k,v)=>ls.set(k,v==null?null:JSON.stringify(v));
   if(o.game)w(GK,o.game);if(o.prof)w(GK+'-prof',o.prof);if(o.opt)w(OK_,o.opt);if(o.inst)ls.set(GK+'-inst',o.inst);
-  const st=J('rediez-set-t',{});Object.entries(o.set||{}).forEach(([k,x])=>{if(SET.includes(k)&&!(k==='rediez-metro'&&!/^[01]$/.test(x.v))){ls.set(k,x.v);st[k]=x.t||0}});w('rediez-set-t',st);w('rediez-mine',o.mine||{})}
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const st=J('rediez-set-t',{});Object.entries(o.set||{}).forEach(([k,x])=>{if(SET.includes(k)&&!(k==='rediez-metro'&&!/^[01]$/.test(x.v))){ls.set(k,x.v);st[k]=x.t||0}});w('rediez-set-t',st);w('rediez-mine',o.mine||{});applyRb(o.rhythm)}
+const canon=x=>Array.isArray(x)?x.map(canon):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;   // the database returns the keys in its own order
+const same=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
+const DIRTY='rediez-acct-dirty',tell=()=>document.dispatchEvent(new CustomEvent('rediez:acct'));   // DIRTY = something here has not reached the account yet (survives leaving the page)
 // ---- pull, join, write here, push back
 async function sync(why){if(!ON||busy)return false;busy=true;try{const c=await client(),{data:{session}}=await c.auth.getSession();if(!session||!session.user.email)return false;
   const r=await c.from('account_data').select('data,updates').eq('user_id',session.user.id).maybeSingle();if(r.error)throw r.error;
   const here=snap(),all=merge(here,r.data&&r.data.data);const changed=!same(here,all);
   if(changed)apply(all);
   if(!r.data||!same(r.data.data,all)){const u=await c.from('account_data').upsert({user_id:session.user.id,data:all,updated_at:new Date().toISOString(),...(r.data?{}:{updates:!!ACCT.wantUpdates})});if(u.error)throw u.error}
-  ls.set('rediez-acct-sync',String(Date.now()));if(changed)subs.forEach(f=>{try{f(why)}catch(e){}});return true}
+  ls.set('rediez-acct-sync',String(Date.now()));if(same(snap(),all))ls.set(DIRTY,null);tell();if(changed)subs.forEach(f=>{try{f(why)}catch(e){}});return true}
   catch(e){console.warn('account sync',e);return false}finally{busy=false}}   // true = really saved (the panel never says 'saved' otherwise)
 // ---- the panel ('החשבון שלי'): mounted into the game's gear menu and the site's settings sheet
 const css=`.acct{text-align:right}.acct p{margin:4px 0 10px;font-size:14px;line-height:1.5;opacity:.8}.acct .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -61,7 +70,7 @@ function mount(box){if(!box||box.dataset.acct)return;box.dataset.acct=1;if(!docu
       box.innerHTML=`<b class="t">מחובר</b><small class="mail">${E(em)}</small>
         <label class="upd"><input type="checkbox" class="up"${up?' checked':''}> אשמח לקבל עדכונים במייל מרה-דיאז</label><div class="row" style="margin-top:10px"><button type="button" class="out">התנתקות</button></div><div class="msg" role="status"></div>`;
       box.querySelector('.up').addEventListener('change',async e=>{try{const c=await client(),{error}=await c.from('account_data').update({updates:e.target.checked}).eq('user_id',s.user.id);if(error)throw error;say('')}catch(x){e.target.checked=!e.target.checked;say('לא הצלחנו לשמור. אפשר לנסות שוב.',true)}});
-            box.querySelector('.out').addEventListener('click',async()=>{try{const c=await client();await c.auth.signOut({scope:'local'})}catch(e){}ls.set('ma-hatav-auth',null);paint()});return}
+            box.querySelector('.out').addEventListener('click',async()=>{try{const c=await client();await c.auth.signOut({scope:'local'})}catch(e){}ls.set('ma-hatav-auth',null);tell();paint()});return}
     if(mode==='code'){box.innerHTML=`<b class="t">הקוד שנשלח למייל</b><small class="mail">${E(mail)}</small>
         <div class="row"><input class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" aria-label="הקוד מהמייל" placeholder="––––––"><button type="button" class="acGo">אישור</button></div>
         <div class="row" style="margin-top:6px"><button type="button" class="ln again">לשלוח קוד חדש</button><button type="button" class="ln other">מייל אחר</button></div><div class="msg" role="status"></div>`;
@@ -88,12 +97,15 @@ function mount(box){if(!box||box.dataset.acct)return;box.dataset.acct=1;if(!docu
       if(r.error)throw r.error;mode='code';paint()}
     catch(e){const m=(e&&e.message)||'';say(/rate|seconds|too many/i.test(m)?'נשלחו כבר כמה קודים. אפשר לנסות שוב בעוד כמה דקות.':'לא הצלחנו לשלוח את הקוד. אפשר לנסות שוב.',true);console.warn('account send',e)}}
   paint()}
-// signed in: join with the saved copy when a page opens (at most every 2 minutes) and when the page is left
-let autoOn=false;
-function auto(){if(!ON||!hasSession()||autoOn)return;autoOn=true;   // started on page open, or right after signing inconst t=+ls.get('rediez-acct-sync')||0;if(Date.now()-t>120000)setTimeout(()=>sync('open'),1500);
-  let last=JSON.stringify(snap()),bad=false;const push=async()=>{if(!hasSession())return;const now=JSON.stringify(snap());if(now!==last||bad){last=now;bad=!(await sync('auto'))}};   // every minute of activity: only when something changed (or the last try failed)
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)push()});setInterval(push,60000)}
-return{mount,sync,client,auto,signedIn:hasSession,onChange:f=>subs.push(f),wantUpdates:false,_new:false}})();
+// signed in: join with the saved copy when a page opens or comes back to the front, and when the page is left
+let autoOn=false,last='',tt=0;
+const stale=()=>!!ls.get(DIRTY)||Date.now()-(+ls.get('rediez-acct-sync')||0)>20000;
+async function push(){if(!hasSession())return;const now=JSON.stringify(snap());if(now===last&&!ls.get(DIRTY))return;ls.set(DIRTY,'1');if(await sync('auto'))last=JSON.stringify(snap())}   // only when something changed (or the last try failed)
+function auto(){if(!ON||!hasSession()||autoOn)return;autoOn=true;last=JSON.stringify(snap());   // started on page open, or right after signing in
+  const pull=()=>{if(hasSession()&&stale())sync('open').then(ok=>{if(ok)last=JSON.stringify(snap())})};
+  setTimeout(pull,600);document.addEventListener('visibilitychange',()=>document.hidden?push():pull());setInterval(push,60000)}
+function touch(){if(!ON||!hasSession())return;ls.set(DIRTY,'1');clearTimeout(tt);tt=setTimeout(push,1200)}   // a page saved something worth sending now (the rhythm book: a passed exercise)
+return{mount,sync,client,auto,touch,signedIn:hasSession,onChange:f=>subs.push(f),wantUpdates:false,_new:false}})();
 ACCT.auto();
 // shared by the song pages and the songs list: the list of songs, the side list ("השיר הבא / שירים נוספים") chosen for this visitor,
 // and "השירים שלי" - the songs this visitor played, kept on this device only (localStorage). Built by dev/song_pages.py - don't edit by hand.
@@ -141,6 +153,7 @@ let back=null;
 const open=()=>{back=document.activeElement;paint();if(typeof ACCT!=='undefined')ACCT.mount(document.getElementById('acctBox'));V.hidden=false;V.scrollTop=0;G.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden';C.querySelector('.setX').focus()};
 const close=()=>{if(V.hidden)return;V.hidden=true;G.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';if(back&&back.focus)back.focus()};
 G.addEventListener('click',()=>V.hidden?open():close());
+document.addEventListener('rediez:open-account',()=>{open();const b=document.getElementById('acctBox');if(b)b.scrollIntoView({block:'center'})});   // a link on a page (the rhythm book) opens the sheet at 'החשבון שלי'
 // 'החשבון שלי': choices that came from another device show at once — the sheet repaints and an open song page follows them (Mali 12.12)
 if(typeof ACCT!=='undefined')ACCT.onChange(()=>{paint();ROWS.flatMap(r=>r[1]).forEach(([k])=>document.dispatchEvent(new CustomEvent('rediez:set',{detail:{k,v:cur(k)}})))});C.querySelector('.setX').addEventListener('click',close);
 V.addEventListener('pointerdown',e=>{if(e.target===V)close()});
