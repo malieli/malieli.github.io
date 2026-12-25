@@ -48,37 +48,27 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .guide picture{display:block}.guide .top{display:block;width:100%;height:auto;border-radius:10px;margin-top:22px;margin-bottom:20px}
 .guide .trks{list-style:none;margin-top:14px;margin-bottom:0;padding:0}.trk{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 28px;align-items:center}.trk h3{margin:0;font-size:18px}.trk p{margin:0;grid-column:1;font-size:16px;line-height:1.55}.trk audio{width:100%;height:42px;grid-column:2;grid-row:1/3}.tbs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .tb{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:4px 16px;border-radius:999px;border:1.5px solid #1f234040;color:#1f2340;font-weight:600;font-size:15px;text-decoration:none}.tb:hover{border-color:#1f234090}.tb svg{width:17px;height:17px;flex:none}
-.guide .ask{padding-inline-start:22px;margin-top:0;margin-bottom:16px}.ask li{margin:5px 0}.qa{margin-top:10px;margin-bottom:0}.qa dt{font-weight:700;margin:22px 0 4px}.qa dd{margin:0 0 6px}
-@media (max-width:600px){.guide{font-size:16.5px}.hero .hin{padding-bottom:16px}.guide .top{margin-top:16px}.trk{grid-template-columns:minmax(0,1fr)}.trk audio{grid-column:1;grid-row:auto}}
+.guide .chap{display:flex;flex-wrap:wrap;gap:8px;margin-top:0}.guide .chap a{padding:7px 15px;border-radius:999px;background:#fff;color:#1f2340;text-decoration:none;font-weight:500;font-size:15px;box-shadow:inset 0 0 0 1.5px #1f23402e;transition:background .3s ease-in-out}.guide .chap a:hover{background:#ffc92840}
+.guide [id]{scroll-margin-top:78px}.guide .bk{padding-inline-start:22px;margin-top:0;margin-bottom:0}.bk li{margin:9px 0}
+.guide .spark{margin-top:44px;padding:26px 24px 28px;background:#fff;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);text-align:center}.guide .spark h2{margin:0 0 10px}.tip{font-size:20px;line-height:1.55;min-height:3.1em;max-width:520px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;transition:opacity .26s ease-in-out}.tip.off{opacity:0}
+#spk{font:inherit;font-weight:700;font-size:18px;min-height:52px;padding:0 38px;border:0;border-radius:999px;background:#ffc928;color:#1f2340;cursor:pointer;transition:background .3s ease-in-out}#spk:hover{background:#f7bd0f}#spk:focus-visible,.guide a:focus-visible{outline:2px solid #1a6f9a;outline-offset:3px}
+.qa{margin-top:10px;margin-bottom:0}.qa dt{font-weight:700;margin:22px 0 4px}.qa dd{margin:0 0 6px}
+@media (max-width:600px){.guide{font-size:16.5px}.guide .chap{gap:7px}.guide .chap a{font-size:14.5px;padding:7px 12px}.tip{font-size:18.5px;min-height:4.7em}.guide .spark{padding:22px 16px 24px}.hero .hin{padding-bottom:16px}.guide .top{margin-top:16px}.trk{grid-template-columns:minmax(0,1fr)}.trk audio{grid-column:1;grid-row:auto}}
 </style></head><body>
 <header class="bar"><a class="brand" href="./"><img src="../../logo-clef.png" alt="" width="38" height="40"><span><b>רה דיאז</b><small>מדברים מוזיקה</small></span></a><nav><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg><span>משחק קריאת תווים</span></a><a href="tavim.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5H9V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>תווים לשירים</span></a><button type="button" class="gearB" id="gear" data-feature="settings" aria-label="הגדרות" title="הגדרות" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav></header>
 <section class="hero" aria-labelledby="pageTitle"><div class="hin"><div><h1 id="pageTitle">כתיבת שיר – טיפים לכתיבת שירים</h1></div></div></section>
 <main class="guide">
+<nav class="chap" aria-label="הפרקים בעמוד"><a href="#ideas">השראה</a><a href="#tools">כלים לפלייבק</a><a href="#playbacks">פלייבקים לתרגול</a><a href="#suno">Suno</a><a href="#interview">ראיון</a><a href="#books">ספרים</a><a href="#spark">כפתור ההשראה</a></nav>
 <picture><source media="(max-width:600px)" srcset="img/ktivat-shir-m.jpg" width="1000" height="750"><img class="top" src="img/ktivat-shir.jpg" width="1210" height="474" alt="שולחן עץ ישן ועליו מיקרופון עם אוזניות, מחברת, עיפרון וכוס תה, ולידו גיטרה"></picture>
 <p>לקחתי על עצמי את האתגר לנסות לייצר מתכון לאיך כותבים שיר: מאיפה להתחיל, מה המרכיבים, כמה זמן לערבב. אספתי כמה טיפים וכלים שיעזרו בהמשך הדרך, ואפילו איזה תרגיל קטן, ככה להתחלה.</p>
 
 <h2 id="ideas">איך מקבלים השראה?</h2>
-<p>לפעמים הכי קשה זה פשוט להתחיל. אז קחו טיימר, כוונו אותו לרבע שעה והתחילו לכתוב. פשוט לכתוב. אפשר אפילו לעשות את זה כל יום.</p>
-<p>שיר לא חייב להיות על משהו משמעותי. לפעמים המשמעות מסתתרת דווקא בפרטים הקטנים, בדברים שנראים שוליים.</p>
-<p><b>לא יודעים על מה לכתוב? בחרו שאלה אחת והתחילו ממנה:</b></p>
-<ul class="ask">
-<li>מה רציתם להגיד למישהו ועדיין לא אמרתם?</li>
-<li>איזה משפט שמעתם היום? התחילו איתו את השיר.</li>
-<li>איזה חפץ נמצא לידכם עכשיו? מה הוא היה מספר עליכם?</li>
-<li>איזה חדר אתם זוכרים היטב? תארו אותו בלי לספר מה הרגשתם בו.</li>
-<li>מה השתנה בשנה האחרונה, ומה נשאר בדיוק אותו דבר?</li>
-<li>מה תהיה השורה האחרונה של השיר? כתבו אותה קודם.</li>
-<li>יש לכם כבר פלייבק? שירו מעליו בלי מילים, ואז חפשו מילים שנשמעות כמו מה ששרתם.</li>
-</ul>
-<p><b>כותבים שיר למישהו?</b></p>
-<ul class="ask">
-<li>איזה פרט קטן אתם יודעים עליו שאחרים לא יודעים?</li>
-<li>איפה נפגשתם, ומה היה הדבר הראשון שאמרתם?</li>
-<li>על מה אתם תמיד צוחקים יחד?</li>
-<li>יש מילה שרק שניכם משתמשים בה? התחילו ממנה.</li>
-</ul>
+<p>השראה, נו, זה באמת אתגר. לפעמים זה החלק הכי קשה, אבל צריך פשוט להתחיל. יש כל מיני רעיונות וכל מיני <a href="#books">ספרים</a>.</p>
+<p>אפשר לקחת משפט שהדהד לכם בראש, לרשום אותו, ולהמשיך למשפט הבא. או אולי לדמיין חדר שאתם זוכרים: קירות, חלונות, אולי היה שם ריח מיוחד. או לבחור חפץ שנמצא לידכם. מה הוא בשבילכם? מה הוא מספר עליכם? יש משהו שרציתם להגיד ולא אמרתם?</p>
+<p>אתם יכולים ללחוץ על <a href="#spark">כפתור ההשראה</a> שלנו בסוף העמוד, אולי יש לו עוד רעיונות.</p>
+<p>כותבים שיר למישהו? חפשו פרט קטן שרק אתם יודעים עליו.</p>
 
-<h2>כלי עזר ליצירת פלייבק</h2>
+<h2 id="tools">כלי עזר ליצירת פלייבק</h2>
 <p>כל כותב שיר שר את המנגינה שלו מעל פלייבק, ויש מעטים שמסתפקים בנגינת הליווי לשיר בעצמם.</p>
 <p>את הפלייבק הבסיסי אפשר לייצר בקיובייס או ב־<bdi>Pro Tools</bdi>, אפשר לייצר ב־<bdi>Audacity</bdi>, ויש כאלו שבעזרת <a href="https://apps.apple.com/il/app/garageband/id408709785" target="_blank" rel="noopener"><bdi>GarageBand</bdi></a>, לאייפון ולאייפד. אין לכם? אפשר לנסות את <a href="https://www.bandlab.com/" target="_blank" rel="noopener"><bdi>BandLab</bdi></a>, ישר מהדפדפן.</p>
 
@@ -96,12 +86,25 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 <p>כדאי להתייחס לתוצאה כמו לסקיצה: להקשיב לפזמון, לבדוק אם המילים יושבות טוב על המנגינה, ולנסות סגנונות שונים.</p>
 <p>ההגייה וההטעמה בעברית לא תמיד מדויקות. בתוכנית החינמית השיר שנוצר שייך ל־<bdi>Suno</bdi> ומותר לשימוש אישי בלבד, לא מסחרי. המילים שכתבתם נשארות שלכם.</p>
 
-<h2>איך לכתוב שיר?</h2>
+<h2 id="interview">איך לכתוב שיר?</h2>
 <p><b>ראיון עם שיר סברוני על תהליך היצירה של שיר חדש</b></p>
 <dl class="qa"><dt>מה תהליך כתיבת השיר? איך זה הולך? איפה הכי נוח לכתוב? כמה זמן? לבד? ביחד?</dt><dd>אצלי, אני פשוט מחליטה לשבת כמה דקות ולכתוב.</dd><dd>אם זה למילים של מישהו אחר, אז אני חושבת על רעיון לליין מגניב של בס או גרוב, ומלבישה על זה אחר כך מנגינה.</dd><dd>משתדלת שלא יהיה קיטשי מדי, שיהיה בזה משהו מיוחד ומעניין, אפילו קטן. עם טאץ׳ שלי.</dd><dt>באיזה תוכנות משתמשים? על איזה כלי מנגנים? ספרי עזר?</dt><dd>בהתחלה מקליטה פסנתר ועליו שירה בקיובייס, ואחר כך כותבת את העיבוד ההתחלתי בקיובייס.</dd><dt>אתן מושפעות מהמוזיקה שאתן שומעות? מעתיקים רעיונות?</dt><dd>אם לקחת רעיונות, אז גרובים או ליין תופים, למשל ליין היי־האט מגניב.</dd><dd>למשל, בשיר שכתבתי, "תני לי יד", לקחתי רעיון מהליין של ה"רדיפה" או ה"רכבת" של פט מתיני, בקטע שלו <bdi>Last Train Home</bdi>.</dd><dt>איך מלחינים את המנגינה? ואת ההרמוניה? חושבות גם על העיבוד תוך כדי? על הסגנון? האם זה עוזר שלמדתן מוזיקה? איזה עזרים יש?</dt><dd>הידע שלי במוזיקה עוזר לי רק בתנאי שהוא מוטבע עמוק מספיק כדי להיות חלק מהאינטואיציה שלי.</dd><dd>אני אף פעם לא משתמשת בידע "בכוח", כלומר: בוא ננסה לקחת משהו מתוחכם שלמדתי ולהלביש אותו על שיר. זה אף פעם לא. מעדיפה לעבוד דרך אינטואיציה ולא דרך ידע.</dd><dt>איך בוחרים מילים?</dt><dd>שיהיו מרגשות, רגישות, אינטליגנטיות, והכי חשוב – לא יותר מדי <bdi>obvious</bdi>, לא יותר מדי קיטש ולא יותר מדי משתפך. עדיף שיהיה מרומז.</dd><dt>אתן כותבות את המילים בעצמכן?</dt><dd>רק אם אין ברירה :) כלומר, אם יש לי לחן מגניב שאין לי מילים בשבילו. כמו שקרה ב"חלקה מוארת".</dd><dt>זה נהיה יותר קל במשך הזמן? יותר מהיר? כל כמה זמן אתן כותבות קטע?</dt><dd>לא נהיה יותר קל. בעיקר אם אני לא רוצה לחזור על עצמי, ושהיצירה תהפוך להיות משהו שבלוני.</dd><dt>האם תהליך העבודה על השיר מסתיים? או שהוא כל הזמן ממשיך?</dt><dd>מגיע לסוג מסוים של מוגמרות כאשר אני מופיעה איתו עם להקה ומרוצה.</dd><dd>הוא באמת מסתיים רק כאשר הוא מוקלט ומופק בצורה מוגמרת, עם כל הפרטים. זה מבחינתי הדבר הכי קשה, הליטוש וההפקה הסופיים. זה הרבה יותר קשה מכתיבת השיר עצמו, ולוקח הרבה יותר זמן.</dd><dt>יש שירים שאתן אוהבות יותר או פחות? למה?</dt><dd>יש כאלה שיותר "מגניבים" וכאלה שיותר מרגשים אותי. את אלה שיותר מרגשים אותי אני אוהבת יותר, למשל "פרפרים".</dd><dt>יותר קל לכתוב לבד או ביחד?</dt><dd>הכתיבה עצמה יותר קלה לי לבד. ההפקה עצמה קלה יותר עם עוד מישהו.</dd><dt>ומה החלום?</dt><dd>שתהיה כמות מסוימת של אנשים שמתחברים אל השירים ואוהבים אותם. שיהיה לי קהל כלשהו. שישמיעו חלק מהשירים ברדיו.</dd><dt>טיפים לכותב המתחיל?</dt><dd>פשוט להתחיל! בלי שיפוטיות, בלי מבוכה, בלי פחד ובלי עכבות. השיפור והגיבוש העצמי יגיעו רק תוך כדי עשייה.</dd></dl>
+
+<h2 id="books">ספרים על כתיבה</h2>
+<ul class="bk">
+<li><b>לטפס על ההר, או: איך לכתוב</b> / ארנה קזין (אחוזת בית). ספר מעולה על כתיבה בכלל, לא רק של שירים. <a href="https://www.ynet.co.il/articles/mobile/0,7340,L-4621504,00.html" target="_blank" rel="noopener">ראיון איתה על הספר</a></li>
+<li><b><bdi>How to Write One Song</bdi></b> / ג׳ף טווידי, הסולן של <bdi>Wilco</bdi>. באנגלית. איך לכתוב שיר אחד, ואחריו עוד אחד. <a href="https://www.penguinrandomhouse.com/books/670253/how-to-write-one-song-by-jeff-tweedy/9780593183533" target="_blank" rel="noopener">לעמוד הספר</a></li>
+<li><b><bdi>Songwriting Without Boundaries</bdi></b> / פט פטיסון. באנגלית. תרגילי כתיבה עם טיימר, לכל יום. <a href="https://penguinrandomhouse.com/books/632748/songwriting-without-boundaries-by-pat-pattison" target="_blank" rel="noopener">לעמוד הספר</a></li>
+</ul>
+
+<section class="spark" id="spark" aria-labelledby="h-spark"><h2 id="h-spark">כפתור ההשראה</h2>
+<p class="tip" id="tip" role="status" aria-live="polite">לחצו, ותקבלו רעיון להתחיל ממנו.</p>
+<button type="button" id="spk">השראה</button></section>
 </main>
 <footer><div class="fi"><nav class="fl" aria-label="קישורים"><div class="fg"><p class="fh">תווים</p><a href="tavim.html">תווים לשירים</a><a href="halilit.html" data-feature="recorder">תווים לחלילית</a><a href="gitara.html" data-feature="guitar">טאבים לגיטרה</a><a href="psanter.html" data-feature="piano">תווים לפסנתר</a><a href="blank.html" data-feature="blank">דפי תווים ריקים</a></div><div class="fg"><p class="fh">ללמוד</p><a href="../">משחק קריאת תווים</a><a href="kriat-tavim.html" data-feature="learnlink">מדריך קריאת תווים</a><a href="kriat-ketzev.html">קריאת קצב</a><a href="kriat-tavim-fa.html">קריאת תווים במפתח פה</a></div><div class="fg"><p class="fh">כלים</p><a href="metronom.html" data-feature="metrolink">מטרונום אונליין</a><a href="tuner.html" data-feature="tunerlink">טיונר אונליין</a><a href="akordim.html" data-feature="chordslink">טבלת אקורדים לגיטרה</a><a href="kotev.html" data-feature="kotevlink">כותב תווים</a></div></nav><div class="fb"><nav class="fs" aria-label="מידע על האתר"><a href="contact.html" data-feature="contact">צור קשר</a><a href="access.html">הצהרת נגישות</a><a href="terms.html" data-feature="legal">תקנון</a><a href="privacy.html" data-feature="legal">פרטיות</a></nav><p class="fc">© רה דיאז – מדברים מוזיקה · כל הזכויות שמורות</p></div></div></footer>
 <script src="list.js?v=957f0499" defer></script>
 <script>
-document.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(b=>{if(b!==a)b.pause()})));</script>
+document.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(b=>{if(b!==a)b.pause()})));
+const TIPS=["קחו טיימר, כוונו אותו לרבע שעה והתחילו לכתוב. פשוט לכתוב. נסו לעשות את זה כל יום.", "אל תחפשו משהו משמעותי. כתבו על פרט קטן, משהו שנראה שולי.", "קחו משפט ששמעתם היום, והתחילו איתו את השיר.", "בחרו חפץ שנמצא לידכם עכשיו. מה הוא היה מספר עליכם?", "דמיינו חדר שאתם זוכרים היטב. תארו אותו, בלי לספר מה הרגשתם בו.", "חשבו על משהו שרציתם להגיד למישהו ולא אמרתם. כתבו אותו עכשיו.", "חשבו על השנה האחרונה. מה השתנה, ומה נשאר בדיוק אותו דבר?", "כתבו קודם את השורה האחרונה של השיר.", "תארו מזג אוויר במקום רגש.", "כתבו בית שכולו שאלות.", "היזכרו בנסיעה אחת. מאיפה, לאן, ומי לא היה שם?", "כתבו פזמון של ארבע מילים בלבד.", "שירו בלי מילים מעל אחד הפלייבקים, ואז חפשו מילים שנשמעות כמו מה ששרתם.", "חשבו על מישהו שאתם נורא אוהבים. מה אתם יודעים עליו שאף אחד אחר לא יודע?", "חשבו על אהבה נכזבת שהייתה לכם. ממה הייתם צוחקים ביחד?", "חשבו על מישהו שהתגעגעתם אליו. איפה נפגשתם, ומה היה הדבר הראשון שאמרתם?", "חשבו על מילה שרק אתם ועוד מישהו משתמשים בה. התחילו ממנה.", "דמיינו פתק על המקרר, למישהו שגר איתכם. מה כתוב בו?"];
+let bag=[],last=-1;const tip=document.getElementById('tip');document.getElementById('spk').onclick=()=>{if(!bag.length){bag=TIPS.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}if(bag[bag.length-1]===last)bag.reverse()}last=bag.pop();tip.classList.add('off');setTimeout(()=>{tip.textContent=TIPS[last];tip.classList.remove('off')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:260)};</script>
 </body></html>
