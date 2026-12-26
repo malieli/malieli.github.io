@@ -4,11 +4,11 @@
 // into list.js). Session = the same supabase-js session as the hall of fame (storageKey 'ma-hatav-auth'): a player who already has
 // an anonymous hall-of-fame user keeps it — the e-mail is added to that user (email_change), so the hall-of-fame row stays theirs.
 // Another device: the code signs in to the existing user (type 'email'). Merge (both ways): the game's progress = the copy with more
-// notes answered; rhythm book (Mali 25.12) = the best score per exercise, the newest tempo per chapter; profile = the higher number per stat, medals + rounds joined; settings = the newest choice per key; my songs = joined.
+// notes answered; rhythm book (Mali 25.12) = the best score per exercise, the newest tempo per chapter; ear training = the best score per chapter; profile = the higher number per stat, medals + rounds joined; settings = the newest choice per key; my songs = joined.
 const ACCT=(()=>{
 const URL_='https://orxehylrjaegqfxiurzd.supabase.co',KEY_='sb_publishable_-zf5H0Z4Gzu2qb8bM8q5qw_B8cmSLuo';
 const BETA=/\/beta\//.test(location.pathname),GK='ma-hatav'+(BETA?'-beta':''),OK_=GK+(BETA?'-opt2':'-opt');   // the game's keys (beta and the main version keep separate progress)
-const SET=['rediez-snd','rediez-col','rediez-nm','rediez-speed','rediez-metro','rediez-tr','rediez-marks','rediez-zoom','rediez-zoom-fs'];
+const SET=['rediez-snd','rediez-col','rediez-nm','rediez-speed','rediez-metro','rediez-tr','rediez-marks','rediez-zoom','rediez-zoom-fs','rediez-shmia-sort'];
 const ON=/github\.io$|(^|\.)rediez\.co\.il$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 let C=null,ready=null,busy=false;const subs=[];
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -25,8 +25,12 @@ function mergeRb(a,b){a=a||{};b=b||{};const p={},o={...(b.b||{})};[b.p,a.p].forE
   for(const c in a.b||{})if(!o[c]||(a.b[c].t||0)>(o[c].t||0))o[c]=a.b[c];return{p,b:o}}
 function applyRb(r){if(!r)return;const v={},t={};for(const c in r.b||{}){v[c]=r.b[c].v;t[c]=r.b[c].t||0}
   if(Object.keys(r.p||{}).length)ls.set(RP,JSON.stringify(r.p));if(Object.keys(v).length){ls.set(RB,JSON.stringify(v));ls.set(RT,JSON.stringify(t))}}
+// the ear training (dev/shmia.js, Mali 26.12): {chapter's slug:{b:best score,r:rounds}}, both joined by the higher number; m (which answers get mixed up) stays on the device
+const EK='rediez-shmia',ears=()=>{const o=J(EK,{}),n={};for(const c in o||{})if(o[c]&&typeof o[c]==='object'&&!/^\d/.test(c))n[c]={b:+o[c].b||0,r:+o[c].r||0};return n};
+function mergeEar(a,b){const o={};[a,b].forEach(q=>{for(const c in q||{}){const x=o[c]||{b:0,r:0};o[c]={b:Math.max(x.b,+q[c].b||0),r:Math.max(x.r,+q[c].r||0)}}});return o}
+function applyEar(e){if(!e||!Object.keys(e).length)return;const o=J(EK,{})||{};for(const c in e)o[c]={m:{},...(o[c]||{}),b:e[c].b,r:e[c].r};ls.set(EK,JSON.stringify(o))}
 function snap(){const st=J('rediez-set-t',{}),set={};SET.forEach(k=>{const v=ls.get(k);if(v!==null&&!(k==='rediez-metro'&&!/^[01]$/.test(v)))set[k]={v,t:st[k]||0}});
-  return{v:1,game:J(GK,null),prof:J(GK+'-prof',null),opt:J(OK_,null),inst:ls.get(GK+'-inst'),set,mine:J('rediez-mine',{}),rhythm:rbook()}}   // the notation writer's pieces have their own table since 17.12 (public.pieces, dev/kotev_page.js)
+  return{v:1,game:J(GK,null),prof:J(GK+'-prof',null),opt:J(OK_,null),inst:ls.get(GK+'-inst'),set,mine:J('rediez-mine',{}),rhythm:rbook(),ear:ears()}}   // the notation writer's pieces have their own table since 17.12 (public.pieces, dev/kotev_page.js)
 function mergeProf(a,b){if(!a)return b;if(!b)return a;const o={...a};
   ['rounds','best','streak','days','dayBest','perfect','best30'].forEach(k=>o[k]=Math.max(+a[k]||0,+b[k]||0));
   o.since=Math.min(+a.since||Date.now(),+b.since||Date.now());o.got=[...new Set([...(a.got||[]),...(b.got||[])])];
@@ -37,10 +41,10 @@ function merge(a,b){if(!b||b.v!==1)return a;const o={v:1};
   o.prof=mergeProf(a.prof,b.prof);const fromB=o.game===b.game&&b.game!==a.game;o.opt=fromB?b.opt||a.opt:a.opt||b.opt;o.inst=a.inst||b.inst;
   o.set={...(b.set||{})};Object.entries(a.set||{}).forEach(([k,x])=>{if(!o.set[k]||(x.t||0)>=(o.set[k].t||0))o.set[k]=x});
   o.mine={...(b.mine||{})};Object.entries(a.mine||{}).forEach(([id,x])=>{const y=o.mine[id];o.mine[id]=!y?x:{t:Math.max(x.t||0,y.t||0),at:Math.max(x.at||0,y.at||0),...((x.l||y.l)?{l:1}:{}),...((x.p||y.p)?{p:1}:{})}});
-  o.rhythm=mergeRb(a.rhythm,b.rhythm);return o}
+  o.rhythm=mergeRb(a.rhythm,b.rhythm);o.ear=mergeEar(a.ear,b.ear);return o}
 function apply(o){const w=(k,v)=>ls.set(k,v==null?null:JSON.stringify(v));
   if(o.game)w(GK,o.game);if(o.prof)w(GK+'-prof',o.prof);if(o.opt)w(OK_,o.opt);if(o.inst)ls.set(GK+'-inst',o.inst);
-  const st=J('rediez-set-t',{});Object.entries(o.set||{}).forEach(([k,x])=>{if(SET.includes(k)&&!(k==='rediez-metro'&&!/^[01]$/.test(x.v))){ls.set(k,x.v);st[k]=x.t||0}});w('rediez-set-t',st);w('rediez-mine',o.mine||{});applyRb(o.rhythm)}
+  const st=J('rediez-set-t',{});Object.entries(o.set||{}).forEach(([k,x])=>{if(SET.includes(k)&&!(k==='rediez-metro'&&!/^[01]$/.test(x.v))){ls.set(k,x.v);st[k]=x.t||0}});w('rediez-set-t',st);w('rediez-mine',o.mine||{});applyRb(o.rhythm);applyEar(o.ear)}
 const canon=x=>Array.isArray(x)?x.map(canon):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;   // the database returns the keys in its own order
 const same=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
 const DIRTY='rediez-acct-dirty',tell=()=>document.dispatchEvent(new CustomEvent('rediez:acct'));   // DIRTY = something here has not reached the account yet (survives leaving the page)
