@@ -44,28 +44,28 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .doc{line-height:1.7;font-size:17px;padding-bottom:34px}.doc>*{max-width:720px}.doc h2{font-size:21px;margin:26px 0 8px;display:block}.doc h2::before{display:none}.doc ul{padding-inline-start:22px;margin:0}.doc li{margin:4px 0}.doc a{color:#1a6f9a}
 
 /* teachers and students, mock-up (dev/morim.py). Only start / end. Frame, colours and pills as in the rhythm book and the ear training */
-.mt{max-width:1040px;padding:16px 18px 40px}.mt h2::before,.mdl h2::before{display:none}.mt [hidden],.mdl [hidden]{display:none!important}.mt h1:focus,.mt h2:focus,.mdl h2:focus{outline:0}
+.mt{max-width:1140px;padding:16px 18px 40px}.mt h2::before,.mdl h2::before{display:none}.mt [hidden],.mdl [hidden]{display:none!important}.mt h1:focus,.mt h2:focus,.mdl h2:focus{outline:0}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[dir=rtl] .flip{transform:scaleX(-1)}
 .demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:20px;padding:8px 14px;border:1.5px dashed #1f234033;border-radius:14px}.demo p{margin:0;font-size:14px;color:#575a70}
 .sw{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:#1f23400d}.sw a{padding:8px 16px;border-radius:999px;font-size:15px;font-weight:500;color:#1f2340;text-decoration:none}.sw [aria-current]{background:#fff;font-weight:600;box-shadow:0 1px 4px #1f234026}
 .hd h1{font-size:clamp(28px,4vw,38px);margin:0 0 6px}.hd p{margin:0;font-size:17px}
 .frame{margin-top:16px;background:#fff;border-radius:16px;box-shadow:0 2px 14px #1f234012}
-.two{display:grid;grid-template-columns:330px minmax(0,1fr);align-items:start}.ls{padding:14px 14px 18px}.one{padding:22px 32px 26px;border-inline-start:1px solid #1f234014;min-height:100%}
+.two{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}.ls{padding:14px 14px 18px}.one{padding:26px 40px 26px;border-inline-start:1px solid #1f234014;min-height:100%}
 .bg{list-style:none;margin:0;padding:0}.sl{margin-bottom:12px}
-.sl [aria-current]{background:#fff4d3!important;box-shadow:inset 0 0 0 1.5px #1f234055!important}
+.sl [aria-current]{background:#ffc92833!important}.sl li a{border-radius:12px;border-bottom:0;padding:11px 14px}
 .sl b{font-size:18px;font-weight:600}.sl em,.one h2 em{font-style:normal;font-weight:400;font-size:15px;color:#575a70;opacity:1}.sl small{display:block;font-size:14px;line-height:1.5;color:#575a70}.sl svg,.bg svg{width:20px;height:20px;flex:none;color:#575a70}
 .bk{display:none;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 14px;margin-bottom:10px;border-radius:999px;background:#2fa6d81f;color:#125e8c;font-weight:600;font-size:15px;text-decoration:none}.bk svg{width:18px;height:18px}
-.one h2{display:flex;align-items:center;gap:10px;font-size:26px;margin:0}.su{margin:0 0 16px;font-size:15px;color:#575a70}.mt h3{font-size:20px;margin:26px 0 8px}
-/* the one row of both pages: students, songs, exercises. Done = the whole row green, as a finished tile in the rhythm book */
-.bg li{position:relative}.bg li+li{margin-top:8px}.bg a{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #1f234022;font-size:16px;line-height:1.35;color:#1f2340;text-decoration:none;transition:box-shadow .25s,background .4s cubic-bezier(.45,0,.2,1)}.bg a:hover{box-shadow:inset 0 0 0 1.5px #1f234066}.bg a>span{flex:1;min-width:0}.bg b{font-size:17.5px;font-weight:600}.bg small{display:block;font-size:14px;line-height:1.5;color:#575a70}.bg svg{width:20px;height:20px;flex:none;color:#575a70}.bg a>svg:first-child{width:24px;height:24px;color:#1a6f9a}
-.bg .ok a{background:#27793b;box-shadow:none;color:#fff}.bg .ok a:hover{background:#226b34}.bg .ok svg{color:#fff;stroke-width:3}.bg:not(.sl) li:has(.rm) a{padding-inline-end:58px}.bg .rm{position:absolute;inset-inline-end:8px;inset-block-start:calc(50% - 22px)}.bg .ok .rm:hover{background:#ffffff26}.bg .rm svg{width:18px;height:18px;stroke-width:2.2}
+.one h2{display:block;font-size:26px;margin:0}.su{margin:0 0 16px;font-size:15px;color:#575a70}.mt h3{font-size:18px;margin:24px 0 4px}
+/* thin rows with a line between them, on both pages (the teacher's first design, Mali 26.12). Done = the light green row + tick of an exercise in the rhythm book */
+.bg li{position:relative}.bg:not(.sl) li{border-bottom:1px solid #1f234014}.bg a{display:flex;align-items:center;gap:12px;min-height:50px;padding:7px 8px;font-size:16.5px;line-height:1.4;color:#1f2340;text-decoration:none;transition:background .3s cubic-bezier(.45,0,.2,1)}.bg a:hover{background:#1f23400a}.bg a>span{flex:1;min-width:0}.bg:not(.sl) b{font-weight:500}.bg small{display:block;font-size:14px;line-height:1.5;color:#575a70}.bg:not(.sl) small{display:inline;margin-inline-start:9px}.bg svg{width:18px;height:18px;flex:none;color:#575a70}
+.bg:not(.sl) .ok{border-bottom-color:#fff}.bg .ok a{background:#3fae5a1f;border-radius:8px}.bg .ok a:hover{background:#3fae5a33}.bg .ok a>svg{width:21px;height:21px;color:#2e8a46;stroke-width:3}.bg:not(.sl) li:has(.rm) a{padding-inline-end:52px}.bg .rm{position:absolute;inset-inline-end:4px;inset-block-start:calc(50% - 22px)}
 .rm{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:none;color:#575a70;cursor:pointer}.rm:hover{background:#1f23400d;color:#1f2340}.rm svg{width:18px;height:18px}
 .b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 20px;border:0;border-radius:999px;font:600 16px Rubik,system-ui,sans-serif;color:#1f2340;text-decoration:none;cursor:pointer;transition:background .2s,opacity .2s}.b svg{width:19px;height:19px}.y{background:#ffc928}.y:hover{background:#ffbf00}.y:disabled{background:#1f234014;color:#575a70;cursor:default}.q{background:#fff;box-shadow:inset 0 0 0 1.5px #1f234033}.q:hover{background:#f4f5f8}.ls .b{width:100%}
 .tx{min-height:44px;padding:0 4px;border:0;background:none;font:500 15px Rubik,system-ui,sans-serif;color:#1a6f9a;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lk{margin-top:28px;padding-top:4px;border-top:1px solid #1f234014}.lk h3{margin-top:14px}.lk p{margin:0 0 12px;font-size:15.5px}.bs{display:flex;flex-wrap:wrap;gap:8px 12px}.bs+.bs{margin-top:8px;gap:4px 22px}
 .mt h1,.mt h2,.mt b,.mt p,.mt .b,.mdl h2{overflow-wrap:anywhere;min-width:0}.sl a>span,.one,.ls{min-width:0}
 .none{color:#575a70;margin:14px 0;font-size:16px}
-.st{max-width:680px;margin-inline:auto;padding:26px 32px 24px}.st h1{font-size:clamp(28px,4vw,36px);margin:0 0 4px}.st>p{margin:0;font-size:17px}
+.st{padding:10px 40px 24px}.st.msg{padding-top:24px}.st.msg h1{font-size:28px;margin:0 0 6px}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}.cols.c1{grid-template-columns:minmax(0,1fr)}
 .st .au{margin-top:18px;font-size:15px;color:#575a70}
 .mt a:focus-visible,.mt button:focus-visible,.mdl a:focus-visible,.mdl button:focus-visible,.mdl input:focus-visible{outline:2.5px solid #1a6f9a;outline-offset:2px}
 /* the sheet: at the end side on a computer, from the bottom on a phone */
@@ -74,12 +74,12 @@ footer{margin-top:44px;border-top:1px solid #1f234014;background:#fff}.fi{max-wi
 .mdl .ft{display:flex;gap:10px;margin:0;padding:12px 22px max(14px,env(safe-area-inset-bottom));border-top:1px solid #1f234014}.ft .y{flex:1}
 .bd label:not(.ck,.ig label){display:block;margin:8px 0 14px;font-weight:500}.bd input:not([type=checkbox],[type=radio]){display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;border:1.5px solid #7f8496;border-radius:12px;background:#fff;font:400 17px Rubik,system-ui,sans-serif;color:#1f2340}.er{color:#b23a2e;font-size:15px}.er:empty{display:none}
 .tb{display:flex;gap:3px;padding:3px;margin-bottom:12px;border-radius:999px;background:#1f23400d}.tb button{flex:1;min-height:42px;border:0;border-radius:999px;background:none;font:500 16px Rubik,system-ui,sans-serif;color:#1f2340;cursor:pointer}.tb [aria-selected=true]{background:#fff;font-weight:600;box-shadow:0 1px 4px #1f234026}.tb i{font-style:normal;font-size:13px;font-weight:600;margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:#ffc928}.tb i:empty{display:none}
-.ins{width:30px;height:30px;flex:none}.bg a>.ins:first-child{width:32px;height:32px}.one h2 .ins{width:36px;height:36px;color:#1a6f9a}
-.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ig legend{margin-bottom:4px;font-weight:500!important}.ig label{position:relative;display:block}.ig input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.ig label span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:80px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #1f234022;font-size:15px;transition:background .25s,box-shadow .25s}.ig .ins{color:#1a6f9a}.ig input:checked+span{background:#fff4d3;box-shadow:inset 0 0 0 2px #1f2340;font-weight:600}.ig input:focus-visible+span{outline:2.5px solid #1a6f9a;outline-offset:2px}
+.ins,.bg .ins{width:20px;height:20px;flex:none;color:#1a6f9a;vertical-align:-4px;margin-inline-end:5px}.mt em{white-space:nowrap}.mt .one h2 .ins{width:22px;height:22px}
+.ig legend{font-weight:500!important}.ig label{position:relative;display:block}.ig input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.ig label span{display:flex;align-items:center;gap:7px;min-height:44px;padding:4px 10px;border-radius:8px;font-size:16.5px;transition:background .25s}.ig .ins{width:23px;height:23px}.ig input:hover+span{background:#1f23400d}.ig input:checked+span{background:#ffc92833;font-weight:600}.ig input:focus-visible+span{outline:2.5px solid #1a6f9a;outline-offset:-1px}
 #ch{margin-top:8px}.ck{display:flex;align-items:center;gap:12px;min-height:50px;padding:5px 2px;border-bottom:1px solid #1f234014;font-size:16.5px;line-height:1.35;cursor:pointer}.ck input{width:22px;height:22px;flex:none;margin:0;accent-color:#1f2340}.ck small{display:block;font-size:14px;color:#575a70}.bd fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}.bd legend{padding:6px 0 2px;font-weight:600}
 .toast{position:fixed;inset-block-end:max(20px,env(safe-area-inset-bottom));inset-inline:0;z-index:9;width:fit-content;max-width:calc(100vw - 28px);margin-inline:auto;display:flex;align-items:center;gap:14px;padding:10px 20px;border-radius:14px;background:#1f2340;color:#fff;font-size:15.5px;overflow-wrap:anywhere;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s cubic-bezier(.45,0,.2,1),transform .35s cubic-bezier(.45,0,.2,1),visibility .35s}.toast.on{opacity:1;visibility:visible;transform:none}.toast button{min-height:36px;border:0;background:none;color:#ffc928;font:600 15.5px Rubik,system-ui,sans-serif;cursor:pointer}
-@media (max-width:899px){.two{display:block}.one{display:none;padding:16px 16px 22px;border:0}.open .ls{display:none}.open .one{display:block}.deep .hd{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bk{display:inline-flex}}
-@media (max-width:600px){.mt{padding:10px 12px 32px}.demo{margin-bottom:14px}.sw{display:flex;width:100%}.sw a{flex:1;text-align:center}.hd p{font-size:16px}.ls{padding:8px 8px 14px}.st{padding:20px 16px}.one .y{width:100%}.bs .b{flex:1 1 auto}
+@media (max-width:899px){.cols{grid-template-columns:minmax(0,1fr)}.two{display:block}.one{display:none;padding:16px 16px 22px;border:0}.open .ls{display:none}.open .one{display:block}.deep .hd{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bk{display:inline-flex}}
+@media (max-width:600px){.mt{padding:10px 12px 32px}.demo{margin-bottom:14px}.sw{display:flex;width:100%}.sw a{flex:1;text-align:center}.hd p{font-size:16px}.ls{padding:8px 8px 14px}.st{padding:2px 12px 18px}.one .y{width:100%}.bs .b{flex:1 1 auto}
  .mdl{inset-block:auto 0;inset-inline:0;width:100%;height:auto;max-height:92dvh;border-radius:18px 18px 0 0}.mdl.tall{height:92dvh}.mdl form{max-height:92dvh}}
 @media (prefers-reduced-motion:reduce){.mdl[open]{animation:none}.toast{transition:none}}
 </style></head><body>
@@ -100,11 +100,10 @@ let seen=S[0].id;   // the student shown when the strip switches to the student'
 const by=id=>S.find(s=>s.id===id),info=x=>CAT[x.k].find(c=>c[0]===x.i),url=(k,i)=>k==='song'?i+'/':(k==='rhythm'?'ketzev-':'shmia-')+i+'.html';
 const of=(s,k)=>s.items.filter(x=>x.k===k),ex=s=>s.items.filter(x=>x.k!=='song');
 const svg=(p,c='')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const I={go:svg('<path d="M9.5 6l6 6-6 6"/>','flip'),back:svg('<path d="M14.5 6l-6 6 6 6"/>','flip'),x:svg('<path d="M7 7l10 10M17 7L7 17"/>'),plus:svg('<path d="M12 5v14M5 12h14"/>'),ok:svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
-  note:svg('<path d="M10 17.5V5.5l8-1.5v11.5"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="15.5" cy="15.5" r="2.5"/>')};
+const I={go:svg('<path d="M9.5 6l6 6-6 6"/>','flip'),back:svg('<path d="M14.5 6l-6 6 6 6"/>','flip'),x:svg('<path d="M7 7l10 10M17 7L7 17"/>'),plus:svg('<path d="M12 5v14M5 12h14"/>'),ok:svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>')};
 const iname=i=>(T.insts.find(x=>x.id===i)||{name:''}).name,ipic=i=>`<svg class="ins" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${INST[i]}</svg>`;
 // one row for both pages: a song (note + composer) or an exercise (all green once it is done). x = the teacher's remove button
-const item=(x,rm)=>{const c=info(x),song=x.k==='song';return `<li class="${x.d?'ok':''}"><a href="${url(x.k,x.i)}" target="_blank" rel="noopener" data-k="${x.k}" data-i="${x.i}"${song||rm?'':' data-a="exercise"'}>${song?I.note:''}<span><b>${esc(c[1])}</b>${song?`<small>${esc(c[2])}</small>`:`<span class="vh"> ${esc(x.d?T.done:T.notYet)}</span>`}<span class="vh"> (${esc(T.newTab)})</span></span>${x.d?I.ok:rm?'':I.go}</a>${rm?`<button type="button" class="rm" data-a="remove" data-k="${x.k}" data-i="${x.i}" aria-label="${esc(fill(T.remove,{name:c[1]}))}">${I.x}</button>`:''}</li>`};
+const item=(x,rm)=>{const c=info(x),song=x.k==='song';return `<li class="${x.d?'ok':''}"><a href="${url(x.k,x.i)}" target="_blank" rel="noopener" data-k="${x.k}" data-i="${x.i}"${song||rm?'':' data-a="exercise"'}><span><b>${esc(c[1])}</b>${song?`<small>${esc(c[2])}</small>`:`<span class="vh"> ${esc(x.d?T.done:T.notYet)}</span>`}<span class="vh"> (${esc(T.newTab)})</span></span>${x.d?I.ok:rm?'':I.go}</a>${rm?`<button type="button" class="rm" data-a="remove" data-k="${x.k}" data-i="${x.i}" aria-label="${esc(fill(T.remove,{name:c[1]}))}">${I.x}</button>`:''}</li>`};
 const group=(s,k,h,rm)=>{const l=of(s,k);return l.length?`<h3>${esc(h)}</h3><ul class="bg">${l.map(x=>item(x,rm)).join('')}</ul>`:''};
 const count=s=>{const e=ex(s);return e.length?fill(T.count,{n:e.filter(x=>x.d).length,of:e.length}):T.noEx};
 const last=s=>s.last?fill(T.last,{when:s.last}):T.never;
@@ -112,24 +111,24 @@ const last=s=>s.last?fill(T.last,{when:s.last}):T.never;
 function strip(st){return `<div class="demo"><p>${esc(T.demo)}</p><nav class="sw" aria-label="${esc(T.views)}"><a href="#${st&&by(seen)?'t/'+seen:''}"${st?'':' aria-current="page"'}>${esc(T.viewTeacher)}</a><a href="#s/${by(seen)?by(seen).code:S[0]?S[0].code:''}"${st?' aria-current="page"':''}>${esc(T.viewStudent)}</a></nav></div>`}
 function teacher(id){
   const s=by(id);if(s)seen=id;
-  const list=S.length?`<ul class="sl bg">${S.map(x=>`<li><a href="#t/${x.id}"${x===s?' aria-current="true"':''}>${ipic(x.inst)}<span><b><bdi>${esc(x.name)}</bdi></b> <em>${esc(iname(x.inst))}</em><small>${esc(count(x))}</small>${ex(x).length?`<small>${esc(last(x))}</small>`:''}</span>${I.go}</a></li>`).join('')}</ul>`:`<p class="none">${esc(T.noStudents)}</p>`;
+  const list=S.length?`<ul class="sl bg">${S.map(x=>`<li><a href="#t/${x.id}"${x===s?' aria-current="true"':''}><span><b><bdi>${esc(x.name)}</bdi></b> <em>${ipic(x.inst)}${esc(iname(x.inst))}</em><small>${esc(count(x))}</small>${ex(x).length?`<small>${esc(last(x))}</small>`:''}</span>${I.go}</a></li>`).join('')}</ul>`:`<p class="none">${esc(T.noStudents)}</p>`;
   return `<div class="hd"><h1 id="pageTitle" tabindex="-1">${esc(T.teacherH)}</h1><p>${esc(T.teacherP)}</p></div>
   <div class="frame two${s?' open':''}"><section class="ls" aria-label="${esc(T.teacherH)}">${list}<button type="button" class="b q" data-a="newStudent">${I.plus}${esc(T.addStudent)}</button></section>
   <section class="one"${s?' aria-labelledby="who"':''}>${s?card(s):`<p class="none">${esc(T.pick)}</p>`}</section></div>`}
 function card(s){
   const n={name:s.name};
-  return `<a class="bk" href="#">${I.back}${esc(T.back)}</a><h2 id="who" tabindex="-1">${ipic(s.inst)}<span><bdi>${esc(s.name)}</bdi> <em>${esc(iname(s.inst))}</em></span></h2><p class="su">${esc(count(s))}${ex(s).length?` · ${esc(last(s))}`:''}</p>
+  return `<a class="bk" href="#">${I.back}${esc(T.back)}</a><h2 id="who" tabindex="-1"><bdi>${esc(s.name)}</bdi> <em>${ipic(s.inst)}${esc(iname(s.inst))}</em></h2><p class="su">${esc(count(s))}${ex(s).length?` · ${esc(last(s))}`:''}</p>
   <button type="button" class="b y" data-a="pick">${I.plus}${esc(T.addItems)}</button>
   ${s.items.length?KINDS.map(k=>group(s,k,HEAD[k],1)).join(''):`<p class="none">${esc(T.empty)}</p>`}
   <div class="lk"><h3>${esc(T.linkH)}</h3><p>${esc(fill(T.linkP,n))}</p><div class="bs"><button type="button" class="b q" data-a="copy">${esc(T.copy)}</button><a class="b q" href="#s/${s.code}">${esc(fill(T.openPage,n))}</a></div><div class="bs"><button type="button" class="tx" data-a="replace">${esc(T.replace)}</button><button type="button" class="tx" data-a="del">${esc(T.del)}</button></div></div>`}
 function student(c){
   const s=S.find(x=>x.code===c);
-  if(!S.length)return `<div class="frame st"><h1 id="pageTitle" tabindex="-1">${esc(T.viewStudent)}</h1><p>${esc(T.noStudents)}</p></div>`;
-  if(!s)return `<div class="frame st"><h1 id="pageTitle" tabindex="-1">${esc(T.deadH)}</h1><p>${esc(T.deadP)}</p></div>`;
+  if(!S.length)return `<div class="frame st msg"><h1 id="pageTitle" tabindex="-1">${esc(T.viewStudent)}</h1><p>${esc(T.noStudents)}</p></div>`;
+  if(!s)return `<div class="frame st msg"><h1 id="pageTitle" tabindex="-1">${esc(T.deadH)}</h1><p>${esc(T.deadP)}</p></div>`;
   seen=s.id;const e=ex(s);
-  return `<div class="frame st"><h1 id="pageTitle" tabindex="-1">${esc(fill(T.hello,{name:s.name}))}</h1><p>${esc(s.items.length?T.studentP:T.studentEmpty)}</p>
-  <h2 class="vh">${esc(T.viewStudent)}</h2>${KINDS.map(k=>group(s,k,k==='song'?T.mySong:HEAD[k])).join('')}
-  ${e.length?`<p class="au">${esc(e.every(x=>x.d)?T.allDone:T.auto)}</p>`:''}</div>`}
+  const g=k=>group(s,k,k==='song'?T.mySong:HEAD[k]),so=of(s,'song').length;
+  return `<div class="hd"><h1 id="pageTitle" tabindex="-1">${esc(fill(T.hello,{name:s.name}))}</h1><p>${esc(s.items.length?T.studentP:T.studentEmpty)}</p></div>
+  ${s.items.length?`<div class="frame st"><h2 class="vh">${esc(T.viewStudent)}</h2><div class="cols${so&&e.length?'':' c1'}">${so?`<div>${g('song')}</div>`:''}${e.length?`<div>${g('rhythm')}${g('ear')}<p class="au">${esc(e.every(x=>x.d)?T.allDone:T.auto)}</p></div>`:''}</div></div>`:''}`}
 function route(){const m=location.hash.match(/^#(t|s)\/(.*)$/);return m?[m[1],m[2]]:['t','']}
 function draw(){const [v,id]=route();const b=v==='s'?student(id):teacher(id||(matchMedia('(min-width:900px)').matches&&S[0]?S[0].id:''));M.className='mt'+(v==='t'&&id&&by(id)?' deep':'');M.innerHTML=strip(v==='s')+b}
 let first=true;
