@@ -141,6 +141,7 @@ let back=null;
 const open=()=>{back=document.activeElement;paint();if(typeof ACCT!=='undefined')ACCT.mount(document.getElementById('acctBox'));V.hidden=false;V.scrollTop=0;G.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden';C.querySelector('.setX').focus()};
 const close=()=>{if(V.hidden)return;V.hidden=true;G.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';if(back&&back.focus)back.focus()};
 G.addEventListener('click',()=>V.hidden?open():close());
+document.addEventListener('rediez:open-account',()=>{open();const b=document.getElementById('acctBox');if(b)b.scrollIntoView({block:'center'})});   // a link on a page (the rhythm book) opens the sheet at 'החשבון שלי'
 // 'החשבון שלי': choices that came from another device show at once — the sheet repaints and an open song page follows them (Mali 12.12)
 if(typeof ACCT!=='undefined')ACCT.onChange(()=>{paint();ROWS.flatMap(r=>r[1]).forEach(([k])=>document.dispatchEvent(new CustomEvent('rediez:set',{detail:{k,v:cur(k)}})))});C.querySelector('.setX').addEventListener('click',close);
 V.addEventListener('pointerdown',e=>{if(e.target===V)close()});
