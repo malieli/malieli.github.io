@@ -82,10 +82,10 @@ main.rw{max-width:1100px;display:grid;grid-template-columns:190px minmax(0,1fr);
 norm=function(s){return (s||'').replace(/[֑-ׇ"'׳״\-–]/g,'').replace(/\s+/g,' ').toLowerCase().trim()};
 R.forEach(function(li){li._s=norm(li.dataset.s)});
 function run(){var w=norm(q.value).split(' ').filter(Boolean),k=0;
- R.forEach(function(li){var a=li,ok=(tag=='*'||a.dataset.hol===tag)&&(!lvf||a.dataset.lv===lvf)&&(!whf||a.dataset.wh===whf)&&w.every(function(x){return li._s.indexOf(x)>=0});li.hidden=!ok;if(ok)k++});
+ R.forEach(function(li){var a=li,ok=(tag=='*'||a.dataset.hol===tag)&&(!lvf||a.dataset.lv===lvf)&&w.every(function(x){return li._s.indexOf(x)>=0});li.hidden=!ok;if(ok)k++});
  document.querySelectorAll('.tbl section[data-hol]').forEach(function(s){s.hidden=!!by||!s.querySelector('li:not([hidden])')});
  document.querySelector('.none').hidden=!!k;
- document.getElementById('shown').textContent=(tag=='*'&&!w.length&&!lvf&&!whf)?'':k+' שירים'+(tag!='*'?' · '+(tag||'נוספים'):'');
+ document.getElementById('shown').textContent=(tag=='*'&&!w.length&&!lvf)?'':k+' שירים'+(tag!='*'?' · '+(tag||'נוספים'):'');
  document.querySelectorAll('[data-hall]').forEach(function(a){a.hidden=a.dataset.hall!==tag});document.getElementById('untag').hidden=tag=='*'}
 /* a tag inside a row = the same as choosing it in the side column; × in the line above the rows goes back to all songs */
 document.querySelector('.tbl').addEventListener('click',function(e){var b=e.target.closest('button.tgb');if(!b)return;e.preventDefault();var t=T.filter(function(x){return x.dataset.tag===b.dataset.tag})[0];if(t&&tag!==b.dataset.tag)t.click();var top=document.querySelector('.tbl').getBoundingClientRect().top;if(top<0)scrollBy({top:top-90,behavior:'smooth'})});
@@ -98,9 +98,6 @@ var lvf='',LN=document.querySelector('.lvls.rlv');
 function setLv(l){lvf=l||'';if(LN)LN.querySelectorAll('[data-lvf]').forEach(function(a){var on=!!lvf&&a.dataset.lvf===lvf;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});run()}
 if(LN){LN.addEventListener('click',function(e){var a=e.target.closest('[data-lvf]');if(!a)return;e.preventDefault();var l=a.dataset.lvf;if(l===lvf)l='';setLv(l);history.replaceState(null,'',l?'?lv='+encodeURIComponent(l):location.pathname)});
  setLv(new URLSearchParams(location.search).get('lv')||'')}
-/* guitar page: only arrangements / only melodies (Mali 30.12); works together with the level and the tag */
-var whf='',WN=document.querySelector('.whf');if(WN)WN.addEventListener('click',function(e){var b=e.target.closest('[data-whf]');if(!b)return;whf=whf===b.dataset.whf?'':b.dataset.whf;
- WN.querySelectorAll('[data-whf]').forEach(function(x){var on=x.dataset.whf===whf;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});run()});
 /* sort by a column (Mali 15.12, desktop): 1st click ascending, 2nd descending, 3rd back to the holiday order */
 var by='',dir=1,S=document.getElementById('sorted'),H=[].slice.call(document.querySelectorAll('.thead [data-sort]')),home=R.map(function(li){return li.parentNode});
 H.forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.sort;if(by!==k){by=k;dir=1}else if(dir===1)dir=-1;else by='';
