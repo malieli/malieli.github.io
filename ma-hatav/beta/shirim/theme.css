@@ -2,34 +2,32 @@
    Which song pages use it: THEME_PAGES in dev/song_pages.py. The home page (dev/home_mozart.py) uses the same colours and header.
    Linked with media="screen": printing and the PDFs stay as they are. It comes after song.css and only changes looks, never what a page says. */
 :root{
- --brand:#fbd205;        /* the yellow: home page, play button */
- --bar:var(--brand);     /* the header; song pages have their own value below */
+ --brand:#fbd205;        /* the yellow: header, home page, play button */
  --brand-soft:#fff3b0;   /* a row under the mouse (home page) */
  --ink:#17130a;          /* text, dark strip */
  --ink-2:#5f5a4c;        /* quieter text */
- --paper:#fff;           /* page */
+ --paper:#fff;           /* what lies on the page: sheet, chosen tab */
  --line:#d9d4c2;         /* thin lines and frames */
- --page:#f7f5ee;         /* song pages: the second tone, around the white sheet */
+ --page:#f7f5ee;         /* the page itself, home and songs alike */
  --track:#eae6da;        /* the strip behind the instrument / key tabs */
- --foot:#f0ece0;         /* song pages: the footer, one step deeper */
+ --foot:#f0ece0;         /* the footer, one step deeper */
  --tint:#efece4;         /* a switched-on button */
  --round:14px;
 }
 
 /* ---- every page: page, header, footer ---- */
-body{background:var(--paper);color:var(--ink)}
-.bar{background:var(--bar);border-bottom:0}.bar .brand,.bar nav a,.bar nav .gearB{color:var(--ink)}.bar small{opacity:1}
+body{background:var(--page);color:var(--ink)}
+.bar{background:var(--brand);border-bottom:0}.bar .brand,.bar nav a,.bar nav .gearB{color:var(--ink)}.bar small{opacity:1}
 .bar nav a:hover,.bar nav .gearB:hover,.bar nav .gearB[aria-expanded=true]{background:#17130a14}
 .bar a:focus-visible,.bar nav .gearB:focus-visible{outline:2px solid var(--ink)}
 .fl a,.fs a{color:var(--ink)}.fl a:hover,.fs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.fh{color:var(--ink-2)}footer{border-top-color:var(--line)}.fb{border-top-color:var(--line)}
+.fh{color:var(--ink-2)}footer{border-top-color:var(--line);background:var(--foot)}.fb{border-top-color:var(--line)}
 
 /* ---- song pages (body has #stage) ----
    Mali 1.1.2027: a yellow title band was too much; all white was missing something. So two close warm tones, like the old blue-grey + white:
-   the page is --page, the header, the sheet and the chosen tab are white. Yellow only on the play button (asked Gemini too: no Mozart here,
+   the page is --page, the sheet and the chosen tab are white. Yellow only on the thin header (2.1: the same as on the home page, so it
+   feels like one site) and the play button (asked Gemini too: no Mozart here,
    switched-on buttons stay grey, so nothing mixes with the coloured notes). */
-body:has(#stage){--bar:var(--paper);background:var(--page)}body:has(#stage) footer{background:var(--foot)}
-body:has(#stage) .bar{border-bottom:1px solid var(--line)}
 main>h1{font-size:clamp(30px,3.2vw,44px);line-height:1.1}
 main>.sub{color:var(--ink-2);margin-bottom:10px}
 main>.sub+p.noprint{margin:0;font-size:17px}
